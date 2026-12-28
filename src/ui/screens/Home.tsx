@@ -89,7 +89,7 @@ function StationSign({ network }: { network: Network }) {
   )
 }
 
-/** Dialoghi e letture non fanno parte della coda di carte: si prendono quando si vuole. */
+/** Dialoghi, letture e scrittura non fanno parte della coda di carte: si prendono quando si vuole. */
 function Connections() {
   const { settings } = useApp()
   const dialogue = dialogues.find((d) => !settings.doneDialogues.includes(d.id))
@@ -103,6 +103,7 @@ function Connections() {
       href: reading ? `#testo-${reading.id}` : '#leggi', native: '読解', title: 'Leggi',
       detail: reading?.title ?? 'Testi tutti letti', done: settings.readTexts.length, total: readings.length,
     },
+    { href: '#scrittura', native: '書取', title: 'Scrivi', detail: 'Kana, kanji e parole a mano' },
   ]
   return (
     <section className="connections" aria-labelledby="coincidenze">
@@ -113,7 +114,9 @@ function Connections() {
             <a href={l.href}>
               <span lang="ja" aria-hidden="true">{l.native}</span>
               <span><b>{l.title}</b><span>{l.detail}</span></span>
-              <span className="count" aria-label={`${l.done} completati su ${l.total}`}>{l.done}<span>/{l.total}</span></span>
+              {l.total === undefined
+                ? <span />
+                : <span className="count" aria-label={`${l.done} completati su ${l.total}`}>{l.done}<span>/{l.total}</span></span>}
               <Icon name="next" />
             </a>
           </li>

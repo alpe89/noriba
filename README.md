@@ -4,7 +4,8 @@ PWA per studiare giapponese verso il JLPT, partendo da zero. *Noriba* è il punt
 
 Il primo tratto copre l'N5: 208 kana, 716 vocaboli con traduzione italiana, 79 kanji, 27 lezioni di grammatica con 162
 frasi da comporre e dire ad alta voce, 8 dialoghi (konbini, ristorante, stazione e altri), 10 testi da leggere in cui
-ogni parola e ogni kanji si tocca per vederne la lettura. Le carte tornano con la
+ogni parola e ogni kanji si tocca per vederne la lettura, esercizi di scrittura a mano che controllano forma, ordine e
+verso dei tratti. Chi non può parlare in quel momento compone le frasi invece di dirle. Le carte tornano con la
 ripetizione spaziata [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Funziona offline e i progressi restano
 sul dispositivo.
 
@@ -31,7 +32,7 @@ Esagonale, con le dipendenze che puntano verso il dominio.
 
 | Cartella | Contenuto |
 | --- | --- |
-| `src/domain` | Regole pure: piano del giorno, coda, risposte, linee e stazioni, unione dei backup |
+| `src/domain` | Regole pure: piano del giorno, coda, risposte, giudizio sui tratti scritti, linee e stazioni, unione dei backup |
 | `src/ports` | Interfacce verso l'esterno: `Scheduler`, `ReviewStore`, `Speaker`, `Recognizer` |
 | `src/application` | `StudyService`, i casi d'uso |
 | `src/adapters` | FSRS, IndexedDB (Dexie), memoria, sintesi e riconoscimento vocale del browser |
@@ -67,6 +68,7 @@ Traduzioni, spiegazioni, frasi, dialoghi e testi sono stati scritti da un'IA e n
 
 ## Limiti noti
 
+- La scrittura giudica un tratto alla volta e segue l'ordine di KanjiVG: due tratti uniti in uno non vengono accettati.
 - I testi sono brevi e le domande sono in italiano: all'esame sono in giapponese.
 - Il tasto «Microfono» usa il riconoscimento vocale del browser, che invia l'audio a Google o Apple. Non dà voti.
 - Nessuna sincronizzazione tra dispositivi: c'è un backup da esportare e importare.

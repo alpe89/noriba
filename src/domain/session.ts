@@ -85,7 +85,7 @@ export function buildQueue({ due, fresh }: Plan): StudyItem[] {
 }
 
 /** Rimette una carta nella coda dopo `gap` altre. */
-export function reinsert(queue: StudyItem[], item: StudyItem, gap: number): StudyItem[] {
+export function reinsert<T>(queue: T[], item: T, gap: number): T[] {
   const next = [...queue]
   next.splice(Math.min(gap, next.length), 0, item)
   return next

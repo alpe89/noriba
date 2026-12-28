@@ -136,6 +136,8 @@ export interface Settings {
   /** Testi di cui si sono già risolte le domande. */
   readTexts: string[]
   doneDialogues: string[]
+  /** Carte scritte a mano senza aiuti: caratteri e parole. */
+  written: string[]
   /** Ultima lezione aperta, per riprendere da lì. */
   lastLesson: string | null
 }
@@ -148,5 +150,6 @@ export const DEFAULT_SETTINGS: Settings = {
   showRomaji: true,
   readTexts: [],
   doneDialogues: [],
+  written: [],
   lastLesson: null,
 }

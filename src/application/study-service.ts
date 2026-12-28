@@ -99,6 +99,7 @@ export class StudyService {
     await this.updateSettings({
       readTexts: union(settings.readTexts, backup.settings?.readTexts),
       doneDialogues: union(settings.doneDialogues, backup.settings?.doneDialogues),
+      written: union(settings.written, backup.settings?.written),
     })
     this.set({ cards: new Map(cards.map((c) => [c.id, c])) })
     return backup.cards.length

@@ -3,14 +3,16 @@ import { decks, lessons, phrases } from '../../content/ja/index.ts'
 import { isPhraseCorrect, isRomajiCorrect, phraseTiles } from '../../domain/answer.ts'
 import { buildNetwork, stationCode } from '../../domain/route.ts'
 import { buildQueue, DAY, pickNew, planToday, reinsert, startOfTomorrow } from '../../domain/session.ts'
-import type { DeckId, Grade, PhraseItem, StudyItem, Token } from '../../domain/types.ts'
+import type { DeckId, Grade, PhraseItem, StudyItem } from '../../domain/types.ts'
+import { Builder, Verdict } from '../components/Builder.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { Focus } from '../components/layout.tsx'
 import { StationCode } from '../components/rail.tsx'
 import { StrokeOrder } from '../components/StrokeOrder.tsx'
 import { Display, Japanese, Mixed, plainText } from '../components/text.tsx'
-import { AudioButton, MicButton, MicResult, useMic } from '../components/voice.tsx'
+import { AudioButton, MicButton, MicResult, SilenceButton, useMic } from '../components/voice.tsx'
 import { useApp } from '../context.ts'
+import { useSilence } from '../silence.ts'
 
 const GRADES: { grade: Grade; label: string }[] = [
   { grade: 'again', label: 'Sbagliata' },
@@ -49,13 +51,14 @@ export function Study() {
   const [turn, setTurn] = useState(0)
   const input = useRef<HTMLInputElement>(null)
   const busy = useRef(false)
+  const [silent] = useSilence()
 
   const item = queue[0]
   const isIntro = item !== undefined && !cards.has(item.id) && !introduced.has(item.id)
   const showBack = isIntro || revealed
-  // Finché la frase è in apprendimento si compone; quando è un ripasso si dice a memoria.
+  // Finché la frase è in apprendimento si compone; quando è un ripasso si dice a memoria, se si può parlare.
   const builds =
-    item?.kind === 'phrase' && item.tokens.length >= 3 && cards.get(item.id)?.phase !== 'review'
+    item?.kind === 'phrase' && item.tokens.length >= 3 && (silent || cards.get(item.id)?.phase !== 'review')
   const correct = item?.kind === 'kana' && isRomajiCorrect(item, typed)
 
   const reset = () => {
@@ -245,11 +248,16 @@ export function Study() {
               <Icon name="strokes" />Tratti
             </button>
           )}
-          {phrase && (showBack || !builds) && <MicButton mic={mic} />}
+          {phrase && !silent && (showBack || !builds) && <MicButton mic={mic} />}
         </div>
 
         <div className="detail">
-          {phrase && <MicResult mic={mic} />}
+          {phrase && (
+            <div className="speech-row">
+              <MicResult mic={mic} />
+              {(silent || showBack || !builds) && mic.phase === 'idle' && !mic.result && <SilenceButton />}
+            </div>
+          )}
           {quiz && (
             <form id="risposta" onSubmit={(e) => { e.preventDefault(); check() }}>
               <label htmlFor="romaji">Come si legge?</label>
@@ -264,10 +272,10 @@ export function Study() {
             </form>
           )}
           {phrase && builds && !isIntro && (revealed
-            ? <Verdict ok={built}>{built ? 'Giusto. Ora dilla ad alta voce' : 'Non proprio. Leggila, poi dilla ad alta voce'}</Verdict>
+            ? <Verdict ok={built}>{built ? 'Giusto' : 'Non proprio'}{silent ? (built ? '' : '. Rileggila con calma') : '. Ora dilla ad alta voce'}</Verdict>
             : <Builder tiles={tiles} picked={picked} onChange={setPicked} />)}
           {!showBack && !builds && item.kind !== 'kana' && (
-            <p className="ask">{item.kind === 'phrase' ? 'Dillo in giapponese, ad alta voce.' : item.kind === 'vocab' ? 'Che cosa significa?' : 'Significato e letture?'}</p>
+            <p className="ask">{item.kind === 'phrase' ? (silent ? 'Pensala in giapponese, poi controlla.' : 'Dillo in giapponese, ad alta voce.') : item.kind === 'vocab' ? 'Che cosa significa?' : 'Significato e letture?'}</p>
           )}
           {phrase && showBack && <PhraseNotes key={turn} item={phrase} intro={isIntro} />}
           {item.kind === 'kanji' && showBack && (
@@ -291,14 +299,6 @@ export function Study() {
   )
 }
 
-function Verdict({ ok, children }: { ok: boolean | undefined; children: React.ReactNode }) {
-  return (
-    <p className="verdict" role="status" data-ok={ok}>
-      {ok !== undefined && <><Icon name={ok ? 'check' : 'close'} /><span>{children}</span></>}
-    </p>
-  )
-}
-
 function PhraseNotes({ item, intro }: { item: PhraseItem; intro: boolean }) {
   const lesson = lessons.find((l) => l.id === item.lesson)!
   const firstOfLesson = phrases.find((p) => p.lesson === item.lesson) === item
@@ -316,31 +316,6 @@ function PhraseNotes({ item, intro }: { item: PhraseItem; intro: boolean }) {
         <summary>Grammatica: {lesson.title}</summary>
         {lesson.grammar.map((g) => <p key={g.title}><b><Mixed>{g.title}</Mixed>.</b> <Mixed>{g.text}</Mixed></p>)}
       </details>
-    </div>
-  )
-}
-
-function Builder({ tiles, picked, onChange }: { tiles: Token[]; picked: number[]; onChange: (picked: number[]) => void }) {
-  const { settings } = useApp()
-  const tile = (t: Token) => (
-    <>
-      <span lang="ja">{t.text}</span>
-      <small lang={settings.showRomaji ? 'ja-Latn' : 'ja'}>{settings.showRomaji ? t.romaji : t.kana}</small>
-    </>
-  )
-  return (
-    <div className="builder">
-      <div className="slots" role="group" aria-label="La tua frase">
-        {picked.length === 0 && <p>Tocca le parole nell’ordine giusto</p>}
-        {picked.map((i) => (
-          <button type="button" key={i} onClick={() => onChange(picked.filter((p) => p !== i))}>{tile(tiles[i]!)}</button>
-        ))}
-      </div>
-      <div className="tiles-pick" role="group" aria-label="Parole disponibili">
-        {tiles.map((t, i) => (
-          <button type="button" key={i} disabled={picked.includes(i)} onClick={() => onChange([...picked, i])}>{tile(t)}</button>
-        ))}
-      </div>
     </div>
   )
 }

@@ -9,6 +9,7 @@ import { ReadingScreen, Readings } from './screens/Read.tsx'
 import { SettingsScreen } from './screens/SettingsScreen.tsx'
 import { Speak } from './screens/Speak.tsx'
 import { Study } from './screens/Study.tsx'
+import { Writing, WritingRound } from './screens/Writing.tsx'
 
 const TABS = [
   { id: 'oggi', label: 'Oggi', native: '今日' },
@@ -20,14 +21,15 @@ const TABS = [
 
 const readRoute = () => {
   const hash = location.hash.slice(1)
-  const known = ['studio', 'ascolto', 'opzioni', ...TABS.map((t) => t.id)].includes(hash)
-  return known || /^(lezione|dialogo|testo)-/.test(hash) ? hash : 'oggi'
+  const known = ['studio', 'ascolto', 'scrittura', 'opzioni', ...TABS.map((t) => t.id)].includes(hash)
+  return known || /^(lezione|dialogo|testo|scrittura)-/.test(hash) ? hash : 'oggi'
 }
 
 /** La scheda da evidenziare quando si è in una pagina interna. */
 const tabOf = (route: string) =>
   route.startsWith('lezione-') ? 'grammatica'
   : route.startsWith('testo-') ? 'leggi'
+  : route.startsWith('scrittura') ? 'elenchi'
   : route.startsWith('dialogo-') || route === 'ascolto' ? 'parla'
   : route
 
@@ -37,6 +39,7 @@ function Screen({ route }: { route: string }) {
   if (route === 'grammatica') return <Grammar />
   if (route === 'elenchi') return <Lists />
   if (route === 'ascolto') return <Listening />
+  if (route === 'scrittura') return <Writing />
   if (route === 'opzioni') return <SettingsScreen />
   if (route.startsWith('lezione-')) return <LessonScreen key={route} id={route.slice(8)} />
   if (route.startsWith('testo-')) return <ReadingScreen key={route} id={route.slice(6)} />
@@ -63,6 +66,7 @@ export function App() {
 
   if (route === 'studio') return <Study />
   if (route.startsWith('dialogo-')) return <DialogueScreen key={route} id={route.slice(8)} />
+  if (route.startsWith('scrittura-')) return <WritingRound key={route} line={route.slice(10)} />
   return (
     <>
       <header className="bar">

@@ -78,6 +78,11 @@ export function Lists() {
       </ul>
       {settings.knownDecks.includes(deckId) && <p className="note">Hai segnato questa linea come già nota: le sue carte non entrano nello studio.</p>}
       <p className="note" role="status">{q ? `${items.length} risultati. ` : ''}Tocca una voce per ascoltarla.</p>
+      <a className="side-link" href={`#scrittura-${deckId}`}>
+        <span lang="ja" aria-hidden="true">書取</span>
+        <span><b>Scrivi a mano</b><span>{deckId === 'vocab' ? 'Le parole, in kana' : `${deck.name}, tratto per tratto`}</span></span>
+        <Icon name="next" />
+      </a>
 
       {isKana && !q && SECTIONS.map((s) => (
         <section key={s.title}>

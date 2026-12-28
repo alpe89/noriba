@@ -197,7 +197,9 @@ const glossary = [...kanji, ...lines('data/it/kanji-extra.txt').map((line) => {
 
 const strokesFile = `${OUT}/strokes.json`
 const strokes = existsSync(strokesFile) ? JSON.parse(readFileSync(strokesFile, 'utf8')) : {}
-const wanted = [...hiraganaChars, ...katakanaChars, ...glossary.map((k) => k.char)].filter((c) => [...c].length === 1)
+// I kana piccoli e il segno di vocale lunga servono per scrivere le parole.
+const smallKana = [...'ゃゅょっャュョッァィゥェォー']
+const wanted = [...hiraganaChars, ...katakanaChars, ...smallKana, ...glossary.map((k) => k.char)].filter((c) => [...c].length === 1)
 for (const char of wanted) {
   if (strokes[char]) continue
   const code = char.codePointAt(0).toString(16).padStart(5, '0')

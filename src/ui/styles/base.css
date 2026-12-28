@@ -100,9 +100,9 @@ h1:focus { outline: none; }
 }
 /* Da qui il titolo resta fermo a sinistra e il contenuto scorre a destra */
 @media (min-width: 1000px) {
-  .page:is([data-route='parla'], [data-route='leggi'], [data-route='grammatica']),
+  .page:is([data-route='parla'], [data-route='leggi'], [data-route='grammatica'], [data-route='scrittura']),
   .lists, .settings, .listening, .lesson { display: grid; grid-template-columns: 296px minmax(0, 1fr); column-gap: 64px; align-items: start; align-content: start; }
-  .page:is([data-route='parla'], [data-route='leggi'], [data-route='grammatica']) > *,
+  .page:is([data-route='parla'], [data-route='leggi'], [data-route='grammatica'], [data-route='scrittura']) > *,
   .lists > *, .settings > *, .listening > *, .lesson > * { grid-column: 2; }
   .page .page-head, .lesson > .lesson-head { grid-column: 1; grid-row: 1 / span 40; position: sticky; top: calc(var(--bar) + 48px); }
   .listening > .bar-action, .lesson > .bar-action { grid-column: 1 / -1; justify-self: start; margin-top: -24px; margin-bottom: 16px; }

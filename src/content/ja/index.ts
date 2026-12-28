@@ -9,7 +9,7 @@ import readingsData from './generated/readings.json'
 import vocabData from './generated/vocab.json'
 
 
-/** Tracciati dei tratti, uno per carattere: le combinazioni come きゃ usano ゃ in piccolo e non li hanno. */
+/** Tracciati dei tratti, uno per carattere. Le combinazioni come きゃ si scrivono con ゃ in piccolo. */
 let strokes: Promise<Record<string, string[]>> | undefined
 /** I tratti pesano quanto un quinto dell'app e servono solo per disegnare: si caricano a parte. */
 export const loadStrokes = () => (strokes ??= import('./generated/strokes.json').then((m) => m.default as Record<string, string[]>))

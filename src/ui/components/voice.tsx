@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { heardMatches } from '../../domain/answer.ts'
 import type { Token } from '../../domain/types.ts'
 import { useApp, useJapaneseVoice } from '../context.ts'
+import { useSilence } from '../silence.ts'
 import { Icon } from './Icon.tsx'
 
 export function useSpeaking() {
@@ -80,5 +81,15 @@ export function MicResult({ mic }: { mic: Mic }) {
         </>
       )}
     </p>
+  )
+}
+
+/** Passa agli esercizi silenziosi, o torna a quelli a voce. */
+export function SilenceButton() {
+  const [silent, setSilent] = useSilence()
+  return (
+    <button type="button" className="link" onClick={() => setSilent(!silent)}>
+      {silent ? 'Ora posso parlare' : 'Non posso parlare ora'}
+    </button>
   )
 }

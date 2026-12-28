@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { dialogues } from '../../content/ja/index.ts'
+import { isPhraseCorrect, sentenceTiles } from '../../domain/answer.ts'
+import { Builder, Verdict } from '../components/Builder.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { Focus } from '../components/layout.tsx'
 import { Japanese, plainText } from '../components/text.tsx'
-import { MicButton, MicResult, useMic, useSpeaking } from '../components/voice.tsx'
+import { MicButton, MicResult, SilenceButton, useMic, useSpeaking } from '../components/voice.tsx'
 import { useApp, useJapaneseVoice } from '../context.ts'
+import { useSilence } from '../silence.ts'
 
 const plus = (set: ReadonlySet<number>, i: number) => new Set(set).add(i)
 
@@ -21,11 +24,19 @@ export function DialogueScreen({ id }: { id: string }) {
   const lines = dialogue?.lines ?? []
   const line = lines[at]
   const done = dialogue !== undefined && at >= lines.length
+  const [silent] = useSilence()
+  const [picked, setPicked] = useState<number[]>([])
+  const [built, setBuilt] = useState<boolean>()
+  // Chi non può parlare compone la battuta; se è di una o due parole basta pensarla.
+  const tiles = useMemo(
+    () => (line?.mine ? sentenceTiles(line.tokens, lines.flatMap((l) => (l.mine && l !== line ? l.tokens : []))) : []),
+    [line],
+  )
   const mic = useMic(line?.mine ? line.tokens : undefined)
 
   useEffect(() => {
     if (at >= 0) end.current?.scrollIntoView({ block: 'end' })
-  }, [at, revealed, mic.phase])
+  }, [at, revealed, mic.phase, silent])
 
   const exit = { href: '#parla', label: 'Dialoghi' }
   if (!dialogue)
@@ -37,6 +48,8 @@ export function DialogueScreen({ id }: { id: string }) {
     const next = at + 1
     setAt(next)
     setRevealed(false)
+    setPicked([])
+    setBuilt(undefined)
     if (lines[next] && !lines[next].mine) say(next)
     if (next === lines.length && !settings.doneDialogues.includes(id))
       service.updateSettings({ doneDialogues: [...settings.doneDialogues, id] })
@@ -53,10 +66,12 @@ export function DialogueScreen({ id }: { id: string }) {
   }
 
   const myTurn = line?.mine === true && !revealed
+  const composes = myTurn && silent && line.tokens.length >= 3
   const turn = done ? 'Dialogo completato'
     : at < 0 ? 'Quando sei pronto, comincia'
-    : myTurn ? 'Tocca a te: dillo in giapponese'
-    : line?.mine ? 'Confronta con quello che hai detto'
+    : composes ? 'Tocca a te: componi la risposta'
+    : myTurn ? (silent ? 'Tocca a te: pensala in giapponese' : 'Tocca a te: dillo in giapponese')
+    : line?.mine ? (silent ? 'Confronta con la tua risposta' : 'Confronta con quello che hai detto')
     : 'Ascolta l’altra persona'
 
   return (
@@ -71,6 +86,18 @@ export function DialogueScreen({ id }: { id: string }) {
               <button type="button" className="secondary" onClick={restart}>Ricomincia</button>
               <a className="primary" href="#parla">Altri dialoghi</a>
             </>
+          ) : composes ? (
+            <>
+              <button type="button" className="secondary" onClick={reveal}>Non lo so</button>
+              <button
+                type="button" className="primary" disabled={!picked.length}
+                onClick={() => { setBuilt(isPhraseCorrect(line, picked.map((i) => tiles[i]!))); reveal() }}
+              >
+                Controlla
+              </button>
+            </>
+          ) : myTurn && silent ? (
+            <button type="button" className="primary" onClick={reveal}>Mostra</button>
           ) : myTurn ? (
             <>
               <MicButton mic={mic} />
@@ -102,13 +129,16 @@ export function DialogueScreen({ id }: { id: string }) {
                     <Icon name={speaking === text ? 'playing' : 'speaker'} />
                   </button>
                 )}
-                {hidden && (hinted.has(i)
+                {hidden && composes && <Builder tiles={tiles} picked={picked} onChange={setPicked} />}
+                {i === at && built !== undefined && <Verdict ok={built}>{built ? 'Giusto' : 'Non proprio: confronta l’ordine'}</Verdict>}
+                {hidden && !composes && (hinted.has(i)
                   ? <p className="hint">Comincia con <b lang="ja">{l.tokens[0]!.text.replace('、', '')}</b> <span lang="ja-Latn">{l.tokens[0]!.romaji.replace(',', '')}</span></p>
                   : <button type="button" className="link" onClick={() => setHinted(plus(hinted, i))}>Suggerimento</button>)}
                 {!l.mine && (translated.has(i)
                   ? <p className="translation">{l.it}</p>
                   : <button type="button" className="link" onClick={() => setTranslated(plus(translated, i))}>Traduci</button>)}
-                {i === at && l.mine && <MicResult mic={mic} />}
+                {hidden && mic.phase === 'idle' && <SilenceButton />}
+                {i === at && l.mine && !silent && <MicResult mic={mic} />}
               </li>
             )
           })}
