@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { createDexieStore } from '../src/adapters/dexie-store.ts'
 import { createFsrsScheduler } from '../src/adapters/fsrs-scheduler.ts'
 import { createMemoryStore } from '../src/adapters/memory-store.ts'
+import { pickJapaneseVoice } from '../src/adapters/web-speaker.ts'
 import { StudyService } from '../src/application/study-service.ts'
 import { allVocab, decks, dialogues, lessons, phrases as allPhrases, strokesOf } from '../src/content/ja/index.ts'
 import { toRomaji } from '../src/content/ja/romaji.ts'
@@ -93,6 +94,16 @@ describe('piano di oggi', () => {
   it('la coda contiene ogni carta una volta sola', () => {
     const plan = { due: hiragana.items.slice(0, 7), fresh: katakana.items.slice(0, 3) }
     expect(new Set(buildQueue(plan)).size).toBe(10)
+  })
+})
+
+describe('voce', () => {
+  const pick = (...names: string[]) => pickJapaneseVoice(names.map((name) => ({ name, lang: 'ja-JP' })))?.name
+  it('preferisce una voce naturale a quelle caricaturali di macOS', () => {
+    expect(pick('Eddy (Japanese (Japan))', 'Kyoko', 'Rocko (Japanese (Japan))')).toBe('Kyoko')
+    expect(pick('Kyoko', 'Kyoko (Enhanced)')).toBe('Kyoko (Enhanced)')
+    expect(pick('Eddy (Japanese (Japan))')).toBe('Eddy (Japanese (Japan))')
+    expect(pickJapaneseVoice([{ name: 'Alice', lang: 'it-IT' }])).toBeUndefined()
   })
 })
 

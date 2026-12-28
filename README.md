@@ -7,6 +7,8 @@ frasi da comporre e dire ad alta voce, 8 dialoghi (konbini, ristorante, stazione
 ripetizione spaziata [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Funziona offline e i progressi restano
 sul dispositivo.
 
+Online su https://noriba-theta.vercel.app: ogni push su `main` va in produzione con Vercel.
+
 ## Avvio
 
 ```sh

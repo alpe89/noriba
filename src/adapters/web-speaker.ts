@@ -1,8 +1,21 @@
 import type { Speaker } from '../ports/index.ts'
 
+// Voci caricaturali di macOS e iOS: parlano giapponese, ma non sono un buon modello di pronuncia.
+const NOVELTY = /^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/
+const NATURAL = /premium|enhanced|natural|siri/i
+const KNOWN = /Kyoko|O-?Ren|Hattori|Otoya|Nanami|Keita|Google/i
+
+const score = (name: string) => (NOVELTY.test(name) ? -1 : NATURAL.test(name) ? 2 : KNOWN.test(name) ? 1 : 0)
+
+export function pickJapaneseVoice<T extends { name: string; lang: string }>(voices: T[]): T | undefined {
+  return voices
+    .filter((v) => v.lang.replace('_', '-').startsWith('ja'))
+    .sort((a, b) => score(b.name) - score(a.name))[0]
+}
+
 export function createWebSpeaker(): Speaker {
   const synth = typeof window === 'undefined' ? undefined : window.speechSynthesis
-  const japanese = () => synth?.getVoices().find((v) => v.lang.replace('_', '-').startsWith('ja'))
+  const japanese = () => pickJapaneseVoice(synth?.getVoices() ?? [])
   return {
     async available() {
       if (!synth) return false
