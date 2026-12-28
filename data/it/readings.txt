@@ -1,0 +1,104 @@
+# io | Mi presento | Facile | わたし
+- Buongiorno. | こんにちは。{konnichiwa}=buongiorno
+- Io sono Anna. | わたし=io *は=argomento アンナ=Anna です。=essere
+- Vengo dall'Italia. | イタリア=Italia *から=da きました。=sono venuta
+- Mi piace il Giappone. | にほん=Giappone *が=ciò che piace すき=che piace です。=essere
+- Mi piace anche il sushi. | すし=sushi *も=anche すき=che piace です。=essere
+- Piacere. | よろしく=con favore おねがいします。=la prego
+? Da dove viene Anna? | Dall'Italia | Dal Giappone | Dalla Francia
+? Che cosa le piace? | Il Giappone e il sushi | Solo il sushi | Il caffè
+
+# famiglia | La mia famiglia | Facile | 私[わたし] の 家族[かぞく]
+- Siamo una famiglia di quattro persone. | 私[わたし]=io *の=di 家族[かぞく]=famiglia *は=argomento 四人[よにん]=quattro persone です。=essere
+- Ci sono mio padre, mia madre e mia sorella minore. | 父[ちち]=mio padre *と=e 母[はは]=mia madre *と=e 妹[いもうと]=sorella minore *が=soggetto います。=esserci
+- Mio padre è un insegnante. | 父[ちち]=mio padre *は=argomento 先生[せんせい]=insegnante です。=essere
+- Mia madre lavora in ospedale. | 母[はは]=mia madre *は=argomento 病院[びょういん]=ospedale *で=in 働いています。[はたらいています]=lavorare
+- Mia sorella ha dieci anni. | 妹[いもうと]=sorella minore *は=argomento 十歳[じゅっさい]=dieci anni です。=essere
+- A casa c'è anche un gatto. | 家[いえ]=casa *に=in 猫[ねこ]=gatto *も=anche います。=esserci
+- Il gatto si chiama Kuro. | 猫[ねこ]=gatto *の=di 名前[なまえ]=nome *は=argomento クロ=Kuro (nero) です。=essere
+? Dove lavora la madre? | In ospedale | A scuola | In banca
+? Chi ha dieci anni? | La sorella minore | Il gatto | Il fratello
+
+# giornata | La mia giornata | Facile | 私[わたし] の 一日[いちにち]
+- Ogni mattina mi alzo alle sei. | 毎朝[まいあさ]=ogni mattina 六時[ろくじ]=le sei *に=a 起きます。[おきます]=alzarsi
+- Per colazione mangio pane e un uovo. | 朝ご飯[あさごはん]=colazione *は=argomento パン=pane *と=e 卵[たまご]=uovo *を=oggetto 食べます。[たべます]=mangiare
+- Vado in azienda in treno. | 電車[でんしゃ]=treno *で=con 会社[かいしゃ]=azienda *に=verso 行きます。[いきます]=andare
+- Lavoro dalle nove alle cinque. | 九時[くじ]=le nove *から=da 五時[ごじ]=le cinque *まで=fino a 働きます。[はたらきます]=lavorare
+- La sera leggo un libro a casa. | 夜[よる]=sera *は=argomento 家[いえ]=casa *で=in 本[ほん]=libro *を=oggetto 読みます。[よみます]=leggere
+- Vado a dormire alle undici. | 十一時[じゅういちじ]=le undici *に=a 寝ます。[ねます]=dormire
+? Come va al lavoro? | In treno | In macchina | A piedi
+? A che ora finisce di lavorare? | Alle cinque | Alle nove | Alle undici
+
+# citta | La mia città | Facile | 私[わたし] の 町[まち]
+- La mia città è piccola. | 私[わたし]=io *の=di 町[まち]=città *は=argomento 小さい[ちいさい]=piccolo です。=essere
+- Davanti alla stazione c'è una vecchia caffetteria. | 駅[えき]=stazione *の=di 前[まえ]=davanti *に=in 古い[ふるい]=vecchio 喫茶店[きっさてん]=caffetteria *が=soggetto あります。=esserci
+- Il caffè lì è buono e costa poco. | そこ=lì *の=di コーヒー=caffè *は=argomento 安くて[やすくて]=economico e おいしい=buono です。=essere
+- Accanto alla caffetteria c'è una libreria. | 喫茶店[きっさてん]=caffetteria *の=di 隣[となり]=accanto *は=argomento 本屋[ほんや]=libreria です。=essere
+- Dietro la stazione c'è un grande parco. | 駅[えき]=stazione *の=di 後ろ[うしろ]=dietro *に=in 大きい[おおきい]=grande 公園[こうえん]=parco *が=soggetto あります。=esserci
+- In primavera i fiori sono belli. | 春[はる]=primavera *は=argomento 花[はな]=fiore *が=soggetto きれい=bello です。=essere
+? Che cosa c'è accanto alla caffetteria? | Una libreria | Un parco | La stazione
+? Com'è il caffè? | Economico e buono | Caro ma buono | Economico ma cattivo
+
+# weekend | Il fine settimana | Medio | 週末[しゅうまつ]
+- Sabato sono andato al mare con gli amici. | 土曜日[どようび]=sabato *に=in 友達[ともだち]=amici *と=con 海[うみ]=mare *へ=verso 行きました。[いきました]=sono andato
+- Il tempo era bello, ma l'acqua era fredda. | 天気[てんき]=tempo *は=argomento よかった=era buono です=essere *が、=ma 水[みず]=acqua *は=argomento 冷たかった[つめたかった]=era freddo です。=essere
+- Per pranzo abbiamo mangiato pesce. | 昼ご飯[ひるごはん]=pranzo *に=per 魚[さかな]=pesce *を=oggetto 食べました。[たべました]=abbiamo mangiato
+- È stato molto buono. | とても=molto おいしかった=era buono です。=essere
+- Domenica pioveva. | 日曜日[にちようび]=domenica *は=argomento 雨[あめ]=pioggia でした。=era
+- Per questo non sono andato da nessuna parte. | だから、=per questo どこ=nessun posto *へも{e mo}=neppure 行きませんでした。[いきませんでした]=non sono andato
+- Ho guardato un film a casa. | 家[いえ]=casa *で=in 映画[えいが]=film *を=oggetto 見ました。[みました]=ho guardato
+? Com'era il mare? | Bel tempo, acqua fredda | Pioveva | Acqua calda
+? Perché domenica è rimasto a casa? | Pioveva | Era stanco | Lavorava
+
+# messaggio | Il messaggio di Tanaka | Medio | メッセージ
+- Marco, buongiorno. | マルコさん、=Marco こんにちは。{konnichiwa}=buongiorno
+- Domani andiamo a pranzo insieme? | 明日[あした]=domani 一緒に[いっしょに]=insieme 昼ご飯[ひるごはん]=pranzo *を=oggetto 食べません[たべません]=non mangiare か。=domanda
+- Vicino alla stazione c'è un nuovo ristorante di ramen. | 駅[えき]=stazione *の=di 近く[ちかく]=vicinanze *に=in 新しい[あたらしい]=nuovo ラーメン屋[ラーメンや]=ristorante di ramen *が=soggetto あります。=esserci
+- È un po' piccolo, ma è molto buono. | 少し[すこし]=un po' 狭い[せまい]=stretto です=essere *が、=ma とても=molto おいしい=buono です。=essere
+- Vi aspetto a mezzogiorno davanti alla stazione. | 十二時[じゅうにじ]=mezzogiorno *に=a 駅[えき]=stazione *の=di 前[まえ]=davanti *で=in 待っています。[まっています]=stare aspettando
+- Se non hai tempo, telefonami. | 時間[じかん]=tempo *が=soggetto ない=non esserci 時[とき]=quando *は、=argomento 電話して[でんわして]=telefonare ください。=per favore
+- Tanaka | 田中[たなか]=Tanaka
+? Dove si incontrano? | Davanti alla stazione | Al ristorante | A casa di Tanaka
+? Che cosa deve fare Marco se non può? | Telefonare | Mandare una mail | Niente
+
+# avviso | L'avviso del museo | Medio | お知らせ[おしらせ]
+- Il museo è aperto dalle nove e mezza alle cinque. | 美術館[びじゅつかん]=museo d'arte *は=argomento 九時半[くじはん]=le nove e mezza *から=da 五時[ごじ]=le cinque *まで=fino a です。=essere
+- Lunedì è chiuso. | 月曜日[げつようび]=lunedì *は=argomento 休み[やすみ]=chiuso です。=essere
+- Gli adulti pagano ottocento yen. | 大人[おとな]=adulto *は=argomento 八百円[はっぴゃくえん]=800 yen です。=essere
+- I bambini pagano trecento yen. | 子供[こども]=bambino *は=argomento 三百円[さんびゃくえん]=300 yen です。=essere
+- All'interno non fate foto, per favore. | 中[なか]=interno *で=in 写真[しゃしん]=foto *を=oggetto 撮らないで[とらないで]=non scattare ください。=per favore
+- Non si può mangiare né bere. | 食べ物[たべもの]=cibo *や=e simili 飲み物[のみもの]=bevande *は=argomento だめ=vietato です。=essere
+? Quanto spendono un adulto e un bambino? | 1.100 yen | 800 yen | 1.600 yen
+? In che giorno è chiuso? | Lunedì | Domenica | Martedì
+
+# cane | Il cane al parco | Medio | 公園[こうえん] の 犬[いぬ]
+- Ieri nel parco c'era un cane bianco. | 昨日、[きのう]=ieri 公園[こうえん]=parco *に=in 白い[しろい]=bianco 犬[いぬ]=cane *が=soggetto いました。=c'era
+- Il cane era solo. | 犬[いぬ]=cane *は=argomento 一匹[いっぴき]=uno (animale) だけ=solo でした。=era
+- Gli ho dato dell'acqua. | 私[わたし]=io *は=argomento 水[みず]=acqua *を=oggetto あげました。=ho dato
+- Il cane l'ha bevuta tutta. | 犬[いぬ]=cane *は=argomento 全部[ぜんぶ]=tutto 飲みました。[のみました]=ha bevuto
+- Dopo è arrivata una bambina. | それから、=dopo 女の子[おんなのこ]=bambina *が=soggetto 来ました。[きました]=è venuta
+- Ha detto: grazie, è il mio cane. | ありがとう、=grazie 私[わたし]=io *の=di 犬[いぬ]=cane です=essere *と=citazione 言いました。[いいました]=ha detto
+- La bambina e il cane sono tornati a casa insieme. | 女の子[おんなのこ]=bambina *と=e 犬[いぬ]=cane *は=argomento 一緒に[いっしょに]=insieme 帰りました。[かえりました]=sono tornati
+? Di chi è il cane? | Della bambina | Di chi racconta | Di nessuno
+? Che cosa ha dato al cane chi racconta? | Acqua | Cibo | Una palla
+
+# kyoto | Viaggio a Kyoto | Impegnativo | 京都[きょうと] へ の 旅行[りょこう]
+- L'anno scorso in autunno sono andato a Kyoto con la famiglia. | 去年[きょねん]=l'anno scorso *の=di 秋、[あき]=autunno 家族[かぞく]=famiglia *と=con 京都[きょうと]=Kyoto *へ=verso 行きました。[いきました]=sono andato
+- Da Tokyo ci sono volute circa due ore con lo shinkansen. | 東京[とうきょう]=Tokyo *から=da 新幹線[しんかんせん]=shinkansen *で=con 二時間[にじかん]=due ore ぐらい=circa かかりました。=ci sono volute
+- Il primo giorno abbiamo visto un tempio antico. | 一日目[いちにちめ]=primo giorno *は=argomento 古い[ふるい]=antico お寺[おてら]=tempio *を=oggetto 見ました。[みました]=abbiamo visto
+- C'era molta gente, ma dentro il tempio era tranquillo. | 人[ひと]=persone *が=soggetto 多かった[おおかった]=erano molte です=essere *が、=ma お寺[おてら]=tempio *の=di 中[なか]=interno *は=argomento 静か[しずか]=tranquillo でした。=era
+- Il secondo giorno ha piovuto, quindi abbiamo fatto acquisti. | 二日目[ふつかめ]=secondo giorno *は=argomento 雨[あめ]=pioggia *が=soggetto 降りました[ふりました]=è caduta *から、=perché 買い物[かいもの]=acquisti *を=oggetto しました。=abbiamo fatto
+- Ho comprato del tè per mia madre. | 母[はは]=mia madre *に=per お茶[おちゃ]=tè *を=oggetto 買いました。[かいました]=ho comprato
+- Voglio andarci di nuovo in primavera. | また=di nuovo 春[はる]=primavera *に=in 行きたい[いきたい]=voler andare です。=essere
+? Che cosa hanno fatto il secondo giorno? | Acquisti | Visitato un tempio | Sono tornati a Tokyo
+? In che stagione vuole tornare? | Primavera | Autunno | Estate
+
+# giapponese | Perché studio giapponese | Impegnativo | 日本語[にほんご] の 勉強[べんきょう]
+- Ho iniziato a studiare giapponese tre mesi fa. | 私[わたし]=io *は=argomento 三か月[さんかげつ]=tre mesi 前[まえ]=fa *に=in 日本語[にほんご]=giapponese *の=di 勉強[べんきょう]=studio *を=oggetto 始めました。[はじめました]=ho iniziato
+- Ogni sera imparo dieci parole nuove. | 毎晩[まいばん]=ogni sera 新しい[あたらしい]=nuovo 言葉[ことば]=parola *を=oggetto 十[とお]=dieci 覚えます。[おぼえます]=memorizzare
+- I kanji sono difficili, ma interessanti. | 漢字[かんじ]=kanji *は=argomento 難しい[むずかしい]=difficile です=essere *が、=ma 面白い[おもしろい]=interessante です。=essere
+- Non sono ancora bravo a parlare. | まだ=ancora 上手に[じょうずに]=bene 話す[はなす]=parlare こと=il fatto di *が=soggetto できません。=non riuscire
+- Ma so leggere menù semplici. | でも、=ma やさしい=semplice メニュー=menù *は=argomento 読む[よむ]=leggere こと=il fatto di *が=soggetto できます。=riuscire
+- Un giorno voglio parlare con la gente in Giappone. | いつか=un giorno 日本[にほん]=Giappone *で=in 町[まち]=città *の=di 人[ひと]=persone *と=con 話したい[はなしたい]=voler parlare です。=essere
+? Che cosa sa già fare? | Leggere menù semplici | Parlare bene | Scrivere lettere
+? Quante parole impara ogni sera? | Dieci | Tre | Cento

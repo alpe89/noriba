@@ -2,7 +2,8 @@
 // Uso: node scripts/build-content.mjs
 // I tratti vengono scaricati da KanjiVG solo se mancano nel file già generato.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { hiraganaChars, katakanaChars } from '../src/content/ja/kana.ts'
+import { hiraganaChars, katakanaChars, toKatakana } from '../src/content/ja/kana.ts'
+import { align } from './align.mjs'
 import { toRomaji } from '../src/content/ja/romaji.ts'
 
 const OUT = 'src/content/ja/generated'
@@ -97,8 +98,8 @@ const parseTokens = (s) => s.trim().split(new RegExp(` (?=\\*?${JA})`, 'u')).map
 const sections = (file) =>
   readFileSync(file, 'utf8').trim().split(/^# /m).slice(1).map((block) => {
     const [head, ...body] = block.trim().split('\n')
-    const [id, title, goal] = head.split(' | ')
-    return { id, title, goal, body }
+    const [id, title, goal, extra] = head.split(' | ')
+    return { id, title, goal, ...(extra && { extra }), body }
   })
 
 const phrases = []
@@ -126,9 +127,77 @@ const dialogues = sections('data/it/dialogues.txt').map(({ body, goal: scene, ..
   }),
 }))
 
+const sourceReadings = new Map(
+  lines('data/source/kanjidic-readings.txt').map((line) => {
+    const [char, on, kun] = line.split('|')
+    const split = (s) => (s ? s.split(' ') : [])
+    return [char, { on: split(on), kun: split(kun) }]
+  }),
+)
+const readingsOf = (char) => {
+  const r = sourceReadings.get(char)
+  if (!r) throw new Error(`Kanji senza letture in data/: ${char}`)
+  // 日 si legge に solo in 日本: KANJIDIC la elenca tra le letture dei nomi.
+  return [...r.on, ...r.kun, ...(char === '日' ? ['に'] : [])]
+}
+// Ogni token dei testi porta anche la lettura carattere per carattere.
+const withChars = (token) => {
+  const text = token.text.replace(/[。、]$/, '')
+  const chars = align(text, token.kana, readingsOf)
+  if (!chars) whole.push(`${text} ${token.kana}`)
+  if (!chars) return { ...token, chars: [...text].map((char) => ({ char })) }
+  const units = joinKana(chars)
+  const particle = token.romaji.replace(/[.,]$/, '') !== toRomaji(token.kana)
+  return {
+    ...token,
+    chars: units.map(([char, kana], i) => {
+      const next = units[i + 1]?.[1] ?? ''
+      // Una っ finale raddoppia la consonante dopo: 一匹 è i-p + piki.
+      const romaji = kana.endsWith('っ') && next
+        ? toRomaji(kana + next).slice(0, -toRomaji(next).length)
+        : toRomaji(kana, particle)
+      return { char, kana, romaji }
+    }),
+  }
+}
+// In kana, ゃ e ー si leggono con il segno prima, っ con quello dopo.
+function joinKana(chars) {
+  const out = []
+  for (const [char, kana] of chars) {
+    const prev = out.at(-1)
+    const joins = prev && char === kana && prev[0] === prev[1] && (/^[ゃゅょャュョァィゥェォー]$/.test(char) || /^[っッ]$/.test(prev[0]))
+    if (joins) prev[0] = prev[1] += char
+    else out.push([char, kana])
+  }
+  return out
+}
+const whole = []
+const readings = sections('data/it/readings.txt').map(({ id, title, goal: level, extra, body }) => ({
+  id,
+  title,
+  level,
+  heading: parseTokens(extra).map(withChars),
+  sentences: body.filter((l) => l.startsWith('- ')).map((l) => {
+    const [it, ja] = l.slice(2).split(' | ')
+    const tokens = parseTokens(ja)
+    if (tokens.some((t) => !t.gloss)) throw new Error(`Manca una glossa: ${l}`)
+    return { it, tokens: tokens.map(withChars) }
+  }),
+  questions: body.filter((l) => l.startsWith('? ')).map((l) => {
+    const [question, ...options] = l.slice(2).split(' | ')
+    return { question, options }
+  }),
+}))
+
+const glossary = [...kanji, ...lines('data/it/kanji-extra.txt').map((line) => {
+  const [char, it] = line.split('|')
+  const { on, kun } = sourceReadings.get(char)
+  return { char, it, on: on.map(toKatakana), kun: kun.slice(0, 4) }
+})].map(({ char, it, on, kun }) => ({ char, it, on, kun }))
+
 const strokesFile = `${OUT}/strokes.json`
 const strokes = existsSync(strokesFile) ? JSON.parse(readFileSync(strokesFile, 'utf8')) : {}
-const wanted = [...hiraganaChars, ...katakanaChars, ...kanji.map((k) => k.char)].filter((c) => [...c].length === 1)
+const wanted = [...hiraganaChars, ...katakanaChars, ...glossary.map((k) => k.char)].filter((c) => [...c].length === 1)
 for (const char of wanted) {
   if (strokes[char]) continue
   const code = char.codePointAt(0).toString(16).padStart(5, '0')
@@ -144,5 +213,8 @@ write('kanji', kanji)
 write('lessons', lessons)
 write('phrases', phrases)
 write('dialogues', dialogues)
+write('readings', readings)
+write('glossary', glossary)
 writeFileSync(strokesFile, '{\n' + wanted.map((c) => `${JSON.stringify(c)}:${JSON.stringify(strokes[c])}`).join(',\n') + '\n}\n')
-console.log({ vocab: vocab.length, kanji: kanji.length, lessons: lessons.length, phrases: phrases.length, dialogues: dialogues.length, strokes: wanted.length })
+console.log({ vocab: vocab.length, kanji: kanji.length, lessons: lessons.length, phrases: phrases.length, dialogues: dialogues.length, readings: readings.length, glossary: glossary.length, strokes: wanted.length })
+console.log('Parole con lettura solo intera:', [...new Set(whole)].join(', '))

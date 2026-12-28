@@ -5,7 +5,7 @@ import { createFsrsScheduler } from '../src/adapters/fsrs-scheduler.ts'
 import { createMemoryStore } from '../src/adapters/memory-store.ts'
 import { pickJapaneseVoice } from '../src/adapters/web-speaker.ts'
 import { StudyService } from '../src/application/study-service.ts'
-import { allVocab, decks, dialogues, lessons, phrases as allPhrases, strokesOf } from '../src/content/ja/index.ts'
+import { allVocab, decks, dialogues, kanjiInfo, lessons, phrases as allPhrases, readings, strokesOf } from '../src/content/ja/index.ts'
 import { toRomaji } from '../src/content/ja/romaji.ts'
 import { heardMatches, isPhraseCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
 import { buildQueue, DAY, planToday, startOfTomorrow } from '../src/domain/session.ts'
@@ -94,6 +94,26 @@ describe('piano di oggi', () => {
   it('la coda contiene ogni carta una volta sola', () => {
     const plan = { due: hiragana.items.slice(0, 7), fresh: katakana.items.slice(0, 3) }
     expect(new Set(buildQueue(plan)).size).toBe(10)
+  })
+})
+
+describe('letture', () => {
+  const tokens = readings.flatMap((r) => [...r.heading, ...r.sentences.flatMap((s) => s.tokens)])
+  const chars = (text: string) => tokens.find((t) => t.text === text)!.chars.map((c) => [c.char, c.kana, c.romaji])
+  it('i caratteri ricompongono sempre la parola e la sua lettura', () => {
+    for (const t of tokens) {
+      expect(t.chars.map((c) => c.char).join('')).toBe(t.text.replace(/[。、]$/, ''))
+      if (t.chars.every((c) => c.kana)) expect(t.chars.map((c) => c.kana).join('')).toBe(t.kana)
+    }
+  })
+  it('dà la lettura di ogni kanji dentro la parola, anche con i cambi di suono', () => {
+    expect(chars('電車')).toEqual([['電', 'でん', 'den'], ['車', 'しゃ', 'sha']])
+    expect(chars('一匹')).toEqual([['一', 'いっ', 'ip'], ['匹', 'ぴき', 'piki']])
+    expect(chars('明日')).toEqual([['明', undefined, undefined], ['日', undefined, undefined]])
+  })
+  it('conosce il significato di ogni kanji dei testi', () => {
+    const kanji = tokens.flatMap((t) => [...t.text]).filter((c) => /\p{Script=Han}/u.test(c))
+    expect(kanji.filter((c) => !kanjiInfo(c)?.it)).toEqual([])
   })
 })
 

@@ -4,21 +4,22 @@ import { Grammar, LessonScreen } from './Grammar.tsx'
 import { Home } from './Home.tsx'
 import { Lists } from './Lists.tsx'
 import { Listening } from './Listening.tsx'
+import { ReadingScreen, Readings } from './Read.tsx'
 import { SettingsScreen } from './Settings.tsx'
 import { Study } from './Study.tsx'
 
 const TABS = [
   { id: 'oggi', label: 'Oggi', native: '今日' },
   { id: 'parla', label: 'Parla', native: '会話' },
+  { id: 'leggi', label: 'Leggi', native: '読解' },
   { id: 'grammatica', label: 'Grammatica', native: '文法' },
   { id: 'elenchi', label: 'Elenchi', native: '一覧' },
-  { id: 'opzioni', label: 'Opzioni', native: '設定' },
 ] as const
 
 const readRoute = () => {
   const hash = location.hash.slice(1)
-  const known = ['studio', 'ascolto', ...TABS.map((t) => t.id)].includes(hash)
-  return known || /^(lezione|dialogo)-/.test(hash) ? hash : 'oggi'
+  const known = ['studio', 'ascolto', 'opzioni', ...TABS.map((t) => t.id)].includes(hash)
+  return known || /^(lezione|dialogo|testo)-/.test(hash) ? hash : 'oggi'
 }
 
 /** La scheda da evidenziare quando si è in una pagina interna. */
@@ -37,12 +38,14 @@ export function App() {
   }, [])
 
   if (route === 'studio') return <Study />
+  if (route.startsWith('testo-')) return <ReadingScreen key={route} id={route.slice(6)} />
   return (
     <>
       <main>
         {route === 'oggi' && <Home />}
         {route === 'parla' && <Speak />}
         {route.startsWith('dialogo-') && <DialogueScreen key={route} id={route.slice(8)} />}
+        {route === 'leggi' && <Readings />}
         {route === 'grammatica' && <Grammar />}
         {route.startsWith('lezione-') && <LessonScreen id={route.slice(8)} />}
         {route === 'ascolto' && <Listening />}

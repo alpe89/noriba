@@ -47,6 +47,27 @@ export interface PhraseItem extends BaseItem {
 
 export type StudyItem = KanaItem | VocabItem | KanjiItem | PhraseItem
 
+/** Un carattere dentro una parola. Senza `kana` la parola si legge solo tutta intera, come 明日. */
+export interface ReadingChar {
+  char: string
+  kana?: string
+  romaji?: string
+}
+
+export interface ReadingToken extends Token {
+  chars: ReadingChar[]
+}
+
+export interface Reading {
+  id: string
+  title: string
+  level: string
+  heading: ReadingToken[]
+  sentences: { it: string; tokens: ReadingToken[] }[]
+  /** La prima opzione è quella giusta. */
+  questions: { question: string; options: string[] }[]
+}
+
 export interface Lesson {
   id: string
   title: string
@@ -101,6 +122,8 @@ export interface Settings {
   showReading: boolean
   autoSpeak: boolean
   showRomaji: boolean
+  /** Testi di cui si sono già risolte le domande. */
+  readTexts: string[]
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -109,4 +132,5 @@ export const DEFAULT_SETTINGS: Settings = {
   showReading: true,
   autoSpeak: true,
   showRomaji: true,
+  readTexts: [],
 }

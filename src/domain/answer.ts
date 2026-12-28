@@ -5,7 +5,7 @@ export const normalizeRomaji = (s: string) => s.toLowerCase().replace(/[^a-z]/g,
 export const isRomajiCorrect = (item: KanaItem, answer: string) =>
   item.accepted.includes(normalizeRomaji(answer))
 
-function shuffle<T>(xs: T[], random: () => number): T[] {
+export function shuffle<T>(xs: T[], random: () => number = Math.random): T[] {
   const a = [...xs]
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))

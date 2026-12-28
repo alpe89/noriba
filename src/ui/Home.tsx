@@ -30,6 +30,7 @@ export function Home() {
 
   return (
     <>
+      <a className="link corner" href="#opzioni">Opzioni</a>
       <Sign
         deck={here.id}
         left={at > 0 ? line[at - 1]!.name : 'Partenza'}
@@ -53,13 +54,13 @@ export function Home() {
           <p className="warn">Questo browser non permette di salvare: i progressi si perdono chiudendo la pagina.</p>
         )}
 
-        <h2>Parla da subito</h2>
+        <h2>Parla e leggi da subito</h2>
         <p>
           Frasi già viste: {spoken.seen} su {spoken.total}. Entrano nello studio di ogni giorno, anche prima di saper leggere.
         </p>
         <div className="pair links">
           <a className="secondary" href="#parla">Prova un dialogo</a>
-          <a className="secondary" href="#grammatica">Grammatica</a>
+          <a className="secondary" href="#leggi">Leggi un testo</a>
         </div>
 
         <h2>La linea per l'N5</h2>
@@ -90,7 +91,7 @@ export function Home() {
           <p className="note">
             Con {settings.newPerDay} carte nuove al giorno le vedi tutte entro il{' '}
             {arrival.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}.
-            Manca ancora la lettura di testi, che all'esame pesa: per ora esercitala a parte.
+            Conta solo le carte: letture, dialoghi e ascolto si fanno a parte.
           </p>
         )}
       </div>

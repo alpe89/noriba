@@ -3,7 +3,8 @@
 PWA per studiare giapponese verso il JLPT, partendo da zero. *Noriba* è il punto da cui si sale sul treno.
 
 Il primo tratto copre l'N5: 208 kana, 716 vocaboli con traduzione italiana, 79 kanji, 27 lezioni di grammatica con 162
-frasi da comporre e dire ad alta voce, 8 dialoghi (konbini, ristorante, stazione e altri). Le carte tornano con la
+frasi da comporre e dire ad alta voce, 8 dialoghi (konbini, ristorante, stazione e altri), 10 testi da leggere in cui
+ogni parola e ogni kanji si tocca per vederne la lettura. Le carte tornano con la
 ripetizione spaziata [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Funziona offline e i progressi restano
 sul dispositivo.
 
@@ -44,11 +45,14 @@ modifica `data/it/*.txt` e rilancia il comando, senza toccare i JSON. Nei vocabo
 In `lessons.txt` e `dialogues.txt` ogni parola è `漢字[かな]{romaji}=glossa`; lettura e romaji si scrivono solo quando
 servono, l'asterisco davanti segna una particella (`*は` si legge wa).
 
-Traduzioni, spiegazioni, frasi e dialoghi sono stati scritti da un'IA e non sono stati rivisti da un madrelingua.
+Un kanji nuovo in `readings.txt` va aggiunto anche a `kanji-extra.txt` (significato) e a
+`data/source/kanjidic-readings.txt` (letture da KANJIDIC), altrimenti il comando si ferma e lo dice.
+
+Traduzioni, spiegazioni, frasi, dialoghi e testi sono stati scritti da un'IA e non sono stati rivisti da un madrelingua.
 
 ## Limiti noti
 
-- Manca la lettura di testi, che fa parte dell'esame.
+- I testi sono brevi e le domande sono in italiano: all'esame sono in giapponese.
 - «Dillo al microfono» usa il riconoscimento vocale del browser, che invia l'audio a Google o Apple. Non dà voti.
 - Nessuna sincronizzazione tra dispositivi: c'è un backup da esportare e importare.
 - L'audio usa la voce giapponese del dispositivo, quando c'è.

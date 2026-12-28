@@ -38,6 +38,7 @@ export function SettingsScreen() {
 
   return (
     <div className="wrap page">
+      <a className="link" href="#oggi">Oggi</a>
       <h1>Opzioni</h1>
       <label htmlFor="nuove">Carte nuove al giorno: <b>{settings.newPerDay}</b></label>
       <input
@@ -94,8 +95,8 @@ export function SettingsScreen() {
       <p className="note">
         Il JLPT non pubblica liste ufficiali: vocaboli e kanji N5 seguono quelle di Jonathan Waller (tanos.co.uk, CC BY),
         tramite open-anki-jlpt-decks. Letture dei kanji verificate su KANJIDIC dell'EDRDG (CC BY-SA 4.0). Tratti di
-        KanjiVG, Ulrich Apel (CC BY-SA 3.0). Traduzioni, spiegazioni, frasi e dialoghi sono
-        stati scritti da un'IA e non rivisti da un madrelingua: se qualcosa non ti torna, controllalo.
+        KanjiVG, Ulrich Apel (CC BY-SA 3.0). Traduzioni, spiegazioni, frasi, dialoghi e
+        testi sono stati scritti da un'IA e non rivisti da un madrelingua: se qualcosa non ti torna, controllalo.
       </p>
     </div>
   )
