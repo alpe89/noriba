@@ -22,6 +22,9 @@ npm run build    # build di produzione con service worker, in dist/
 
 `npm run build:preview` produce un solo file HTML senza service worker, in `dist-preview/`.
 
+A ogni push e pull request girano i test e Lighthouse CI (`lighthouserc.json`): emulazione mobile su oggi, sessione ed
+elenchi, con un avviso se un punteggio scende sotto 90. Il rapporto è linkato nel workflow.
+
 ## Architettura
 
 Esagonale, con le dipendenze che puntano verso il dominio.
