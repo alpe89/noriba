@@ -1,0 +1,54 @@
+/* Token semantici. I contrasti sono verificati in test/design.test.ts. */
+@font-face { font-family: 'Zen Kaku Display'; src: url('../../fonts/zen-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Noto JP'; src: url('../../fonts/noto-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto JP'; src: url('../../fonts/noto-500.woff2') format('woff2'); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../../fonts/inter-macrons.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+100-17F; }
+@font-face { font-family: 'Plex Mono'; src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plex Mono'; src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+
+  --bg: #111110;
+  --surface: #1c1c1a;
+  --text: #f3f1eb;
+  --text-2: #aaa9a3;
+  --divider: #353532;
+  --control: #6e6d67;
+  --ink: #111110;
+  --ok: #7cc79a;
+  --error: #ff8a80;
+
+  --hiragana: #f45b24;
+  --katakana: #009bcb;
+  --vocab: #9674d9;
+  --kanji: #e34a8e;
+  --phrases: #f4b900;
+  --line: var(--text);
+
+  --latin: 'Inter', system-ui, sans-serif;
+  --jp: 'Noto JP', 'Hiragino Sans', 'Noto Sans CJK JP', sans-serif;
+  --display: 'Zen Kaku Display', 'Hiragino Sans', 'Noto Sans CJK JP', sans-serif;
+  --mono: 'Plex Mono', ui-monospace, monospace;
+
+  --fs-xs: 12px;
+  --fs-s: 14px;
+  --fs-m: 16px;
+  --fs-l: 20px;
+  --fs-xl: 28px;
+
+  --radius: 4px;
+  --margin: 20px;
+  --bar: 56px;
+  --tabs: 74px;
+  --fast: 120ms;
+  --card: 180ms;
+}
+[data-line='hiragana'] { --line: var(--hiragana); }
+[data-line='katakana'] { --line: var(--katakana); }
+[data-line='vocab'] { --line: var(--vocab); }
+[data-line='kanji'] { --line: var(--kanji); }
+[data-line='phrases'] { --line: var(--phrases); }
+[data-line='neutral'] { --line: var(--text); }
+@media (min-width: 420px) { :root { --margin: 24px; } }

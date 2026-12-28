@@ -82,7 +82,17 @@ export interface Dialogue {
   lines: { mine: boolean; it: string; tokens: Token[] }[]
 }
 
+/** Una tappa della linea: un gruppo di carte consecutive del mazzo. */
+export interface StationInfo {
+  /** Nome in giapponese, preso dalle carte della stazione. */
+  name: string
+  label: string
+  items: StudyItem[]
+}
+
 export interface Deck {
+  /** Lettera della linea, usata nei codici di stazione. */
+  code: string
   id: DeckId
   name: string
   native: string
@@ -90,6 +100,7 @@ export interface Deck {
   /** Quante carte nuove prende a ogni giro, rispetto agli altri mazzi. */
   weight: number
   items: StudyItem[]
+  stations: StationInfo[]
 }
 
 /** Memoria di una carta. Le date sono epoch in millisecondi, così lo stato è JSON puro. */
@@ -124,6 +135,9 @@ export interface Settings {
   showRomaji: boolean
   /** Testi di cui si sono già risolte le domande. */
   readTexts: string[]
+  doneDialogues: string[]
+  /** Ultima lezione aperta, per riprendere da lì. */
+  lastLesson: string | null
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -133,4 +147,6 @@ export const DEFAULT_SETTINGS: Settings = {
   autoSpeak: true,
   showRomaji: true,
   readTexts: [],
+  doneDialogues: [],
+  lastLesson: null,
 }

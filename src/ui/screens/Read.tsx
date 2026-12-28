@@ -1,33 +1,40 @@
 import { useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
-import { kanjiInfo, readings } from '../content/ja/index.ts'
-import { toRomaji } from '../content/ja/romaji.ts'
-import { shuffle } from '../domain/answer.ts'
-import type { Reading, ReadingToken } from '../domain/types.ts'
-import { useApp } from './context.ts'
-import { Japanese, plainText } from './Japanese.tsx'
+import { kanjiInfo, readings } from '../../content/ja/index.ts'
+import { toRomaji } from '../../content/ja/romaji.ts'
+import { shuffle } from '../../domain/answer.ts'
+import { stationCode } from '../../domain/route.ts'
+import type { Reading, ReadingToken } from '../../domain/types.ts'
+import { Icon } from '../components/Icon.tsx'
+import { PageHead } from '../components/layout.tsx'
+import { RouteList, StationCode } from '../components/rail.tsx'
+import { isKanji, plainText } from '../components/text.tsx'
+import { AudioButton } from '../components/voice.tsx'
+import { useApp } from '../context.ts'
 
-const isKanji = (c: string) => /\p{Script=Han}/u.test(c)
 /** Toglie la punteggiatura finale, che nel testo serve ma nella scheda della parola no. */
 const bare = (s: string) => s.replace(/[。、.,]$/, '')
 
 export function Readings() {
   const { settings } = useApp()
+  const next = readings.find((r) => !settings.readTexts.includes(r.id))
   return (
-    <div className="wrap page">
-      <h1>Leggi</h1>
-      <p className="lead">Testi brevi, dal più facile. Tocca una parola o un singolo ideogramma per vedere subito come si legge.</p>
-      <ol className="rows">
-        {readings.map((r) => (
-          <li key={r.id}>
-            <a href={`#testo-${r.id}`}>
-              <b lang="ja">{plainText(r.heading)}</b>
-              <span>{r.title}</span>
-              <small>{r.level}{settings.readTexts.includes(r.id) && ', già letto'}</small>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <>
+      <PageHead native="読解" title="Leggi">
+        Testi brevi, dal più facile. Tocca una parola o un singolo ideogramma per vedere come si legge.
+      </PageHead>
+      <RouteList
+        line="neutral"
+        stops={readings.map((r, i) => {
+          const done = settings.readTexts.includes(r.id)
+          return {
+            href: `#testo-${r.id}`, code: stationCode('R', i), detail: `${r.title}. ${r.level}`,
+            title: <span lang="ja">{plainText(r.heading)}</span>,
+            state: done ? 'done' : r === next ? 'here' : 'ahead',
+            status: done ? 'Letto' : r === next ? 'Prossimo' : 'Da leggere',
+          }
+        })}
+      />
+    </>
   )
 }
 
@@ -38,7 +45,7 @@ interface Selection {
 }
 
 export function ReadingScreen({ id }: { id: string }) {
-  const { speaker } = useApp()
+  const { settings } = useApp()
   const index = readings.findIndex((r) => r.id === id)
   const reading = readings[index]
   const [selected, setSelected] = useState<Selection>()
@@ -53,7 +60,7 @@ export function ReadingScreen({ id }: { id: string }) {
     if (word && top !== undefined && word.bottom > top - 12) window.scrollBy(0, word.bottom - top + 60)
   }, [selected])
 
-  if (!reading) return <div className="wrap page"><h1>Testo non trovato</h1><a href="#leggi">Torna ai testi</a></div>
+  if (!reading) return <><h1>Testo non trovato</h1><a href="#leggi">Torna ai testi</a></>
   const next = readings[index + 1]
   const sentence = selected && reading.sentences[selected.sentence]!
   const token = selected && sentence!.tokens[selected.token]!
@@ -65,18 +72,23 @@ export function ReadingScreen({ id }: { id: string }) {
   }
 
   return (
-    <>
-      <main className="wrap page reader">
-        <a className="link" href="#leggi">Tutti i testi</a>
-        <h1><Japanese tokens={reading.heading} /></h1>
-        <p className="lead">{reading.title}</p>
-        <div className="chips" role="group" aria-label="Aiuti">
-          <button type="button" aria-pressed={furigana} onClick={() => setFurigana(!furigana)}>Furigana</button>
-          <button type="button" aria-pressed={translation} onClick={() => setTranslation(!translation)}>Traduzione</button>
-          <button type="button" onClick={() => speaker.speak(reading.sentences.map((s) => plainText(s.tokens)).join(''))}>Ascolta tutto</button>
+    <div className="reader">
+      <article>
+        <a className="bar-action" href="#leggi"><Icon name="back" />Tutti i testi</a>
+        <header className="reader-head">
+          <StationCode code={stationCode('R', index)} line="neutral" size="l" />
+          <h1 lang="ja" tabIndex={-1}>
+            {reading.heading.map((t, i) => <span className="token" key={i}><Word token={t} furigana active={undefined} /></span>)}
+          </h1>
+          <p>{reading.title}. {reading.level}{settings.readTexts.includes(id) && ', già letto'}</p>
+        </header>
+        <div className="tools" role="group" aria-label="Aiuti alla lettura">
+          <button type="button" className="tool" aria-pressed={furigana} onClick={() => setFurigana(!furigana)}>Furigana</button>
+          <button type="button" className="tool" aria-pressed={translation} onClick={() => setTranslation(!translation)}>Traduzione</button>
+          <AudioButton text={reading.sentences.map((s) => plainText(s.tokens)).join('')} label="Ascolta" />
         </div>
 
-        <div className="text">
+        <div className="text" data-furigana={furigana || undefined}>
           {reading.sentences.map((s, si) => (
             <div key={si}>
               <p lang="ja">
@@ -91,30 +103,29 @@ export function ReadingScreen({ id }: { id: string }) {
                   )
                 })}
               </p>
-              {translation && <p className="note">{s.it}</p>}
+              {translation && <p className="translation">{s.it}</p>}
             </div>
           ))}
         </div>
 
         <Questions reading={reading} />
-        {next && <a className="secondary" href={`#testo-${next.id}`}>Prossimo: {next.title}</a>}
-      </main>
+        {next && <a className="secondary" href={`#testo-${next.id}`}>Prossimo testo: {next.title}<Icon name="next" /></a>}
+      </article>
 
-      <aside className="lookup" ref={panel} aria-live="polite">
-        <div className="wrap">
+      <aside className="lookup" ref={panel} aria-live="polite" aria-label="Parola selezionata">
+        <div>
           {token ? (
             <Lookup
               token={token} active={selected.char}
               onPick={(char) => setSelected({ ...selected, char })}
-              onWord={() => speaker.speak(bare(token.text))}
-              onSentence={() => speaker.speak(plainText(sentence!.tokens))}
+              sentence={plainText(sentence!.tokens)} onClose={() => setSelected(undefined)}
             />
           ) : (
             <p className="note">Tocca una parola o un ideogramma nel testo.</p>
           )}
         </div>
       </aside>
-    </>
+    </div>
   )
 }
 
@@ -132,11 +143,11 @@ interface LookupProps {
   token: ReadingToken
   active: number
   onPick: (char: number) => void
-  onWord: () => void
-  onSentence: () => void
+  sentence: string
+  onClose: () => void
 }
 
-function Lookup({ token, active, onPick, onWord, onSentence }: LookupProps) {
+function Lookup({ token, active, onPick, sentence, onClose }: LookupProps) {
   const char = token.chars[active]!
   const info = kanjiInfo(char.char)
   const whole = token.chars.some((c) => !c.kana)
@@ -145,7 +156,7 @@ function Lookup({ token, active, onPick, onWord, onSentence }: LookupProps) {
     <>
       <div className="lookup-word">
         <p><b lang="ja">{bare(token.text)}</b> <span lang="ja">{token.kana !== bare(token.text) && token.kana}</span></p>
-        <p><strong>{bare(token.romaji)}</strong> <span>{token.gloss}</span></p>
+        <p><span className="reading" lang="ja-Latn">{bare(token.romaji)}</span> <span>{token.gloss}</span></p>
       </div>
       {(token.chars.length > 1 || info) && (
         <div className="lookup-chars" role="group" aria-label="Caratteri della parola">
@@ -165,9 +176,10 @@ function Lookup({ token, active, onPick, onWord, onSentence }: LookupProps) {
           {info.kun.length > 0 && <>Kun <span lang="ja">{withRomaji(info.kun)}</span>.</>}
         </p>
       )}
-      <div className="pair">
-        <button type="button" className="secondary" onClick={onWord}>Senti la parola</button>
-        <button type="button" className="secondary" onClick={onSentence}>Senti la frase</button>
+      <div className="tools">
+        <AudioButton text={bare(token.text)} label="Parola" />
+        <AudioButton text={sentence} label="Frase" />
+        <button type="button" className="bar-action" onClick={onClose}><Icon name="close" />Chiudi</button>
       </div>
     </>
   )
@@ -195,6 +207,7 @@ function Questions({ reading }: { reading: Reading }) {
               data-result={answers[i] === undefined ? undefined : o === q.options[0] ? 'ok' : o === answers[i] ? 'no' : undefined}
             >
               {o}
+              {answers[i] !== undefined && (o === q.options[0] ? <Icon name="check" /> : o === answers[i] && <Icon name="close" />)}
             </button>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useApp } from './context.ts'
+import { PageHead } from '../components/layout.tsx'
+import { useApp } from '../context.ts'
 
 const isPreview = import.meta.env.MODE === 'preview'
 
@@ -37,10 +38,11 @@ export function SettingsScreen() {
   })
 
   return (
-    <div className="wrap page">
-      <a className="link" href="#oggi">Oggi</a>
-      <h1>Opzioni</h1>
-      <label htmlFor="nuove">Carte nuove al giorno: <b>{settings.newPerDay}</b></label>
+    <div className="settings">
+      <PageHead native="設定" title="Opzioni" />
+      <section>
+      <h2>Studio</h2>
+      <label className="range-label" htmlFor="nuove">Carte nuove al giorno <span className="count">{settings.newPerDay}</span></label>
       <input
         id="nuove" type="range" min={5} max={40} step={5} value={settings.newPerDay}
         onChange={(e) => service.updateSettings({ newPerDay: Number(e.target.value) })}
@@ -68,6 +70,8 @@ export function SettingsScreen() {
         Pronuncia la carta quando la giri
       </label>
 
+      </section>
+      <section>
       <h2>Backup</h2>
       <p>
         I progressi ({cards.size} carte) stanno solo su questo dispositivo. Per portarli su un altro, esportali qui e
@@ -89,8 +93,10 @@ export function SettingsScreen() {
         </>
       )}
       <button type="button" className="primary" onClick={importText} disabled={!backup.trim()}>Importa e unisci</button>
-      <p role="status" className="verdict">{message}</p>
+      <p role="status" className="message">{message}</p>
 
+      </section>
+      <section>
       <h2>Fonti</h2>
       <p className="note">
         Il JLPT non pubblica liste ufficiali: vocaboli e kanji N5 seguono quelle di Jonathan Waller (tanos.co.uk, CC BY),
@@ -98,6 +104,7 @@ export function SettingsScreen() {
         KanjiVG, Ulrich Apel (CC BY-SA 3.0). Traduzioni, spiegazioni, frasi, dialoghi e
         testi sono stati scritti da un'IA e non rivisti da un madrelingua: se qualcosa non ti torna, controllalo.
       </p>
+      </section>
     </div>
   )
 }

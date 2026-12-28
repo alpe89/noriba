@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { DialogueScreen, Speak } from './Speak.tsx'
-import { Grammar, LessonScreen } from './Grammar.tsx'
-import { Home } from './Home.tsx'
-import { Lists } from './Lists.tsx'
-import { Listening } from './Listening.tsx'
-import { ReadingScreen, Readings } from './Read.tsx'
-import { SettingsScreen } from './Settings.tsx'
-import { Study } from './Study.tsx'
+import { Icon } from './components/Icon.tsx'
+import { DialogueScreen } from './screens/DialogueScreen.tsx'
+import { Grammar, LessonScreen } from './screens/Grammar.tsx'
+import { Home } from './screens/Home.tsx'
+import { Listening } from './screens/Listening.tsx'
+import { Lists } from './screens/Lists.tsx'
+import { ReadingScreen, Readings } from './screens/Read.tsx'
+import { SettingsScreen } from './screens/SettingsScreen.tsx'
+import { Speak } from './screens/Speak.tsx'
+import { Study } from './screens/Study.tsx'
 
 const TABS = [
   { id: 'oggi', label: 'Oggi', native: '今日' },
@@ -24,7 +26,22 @@ const readRoute = () => {
 
 /** La scheda da evidenziare quando si è in una pagina interna. */
 const tabOf = (route: string) =>
-  route.startsWith('lezione-') ? 'grammatica' : route.startsWith('dialogo-') || route === 'ascolto' ? 'parla' : route
+  route.startsWith('lezione-') ? 'grammatica'
+  : route.startsWith('testo-') ? 'leggi'
+  : route.startsWith('dialogo-') || route === 'ascolto' ? 'parla'
+  : route
+
+function Screen({ route }: { route: string }) {
+  if (route === 'parla') return <Speak />
+  if (route === 'leggi') return <Readings />
+  if (route === 'grammatica') return <Grammar />
+  if (route === 'elenchi') return <Lists />
+  if (route === 'ascolto') return <Listening />
+  if (route === 'opzioni') return <SettingsScreen />
+  if (route.startsWith('lezione-')) return <LessonScreen key={route} id={route.slice(8)} />
+  if (route.startsWith('testo-')) return <ReadingScreen key={route} id={route.slice(6)} />
+  return <Home />
+}
 
 export function App() {
   const [route, setRoute] = useState(readRoute)
@@ -32,34 +49,39 @@ export function App() {
     const onChange = () => {
       setRoute(readRoute())
       window.scrollTo(0, 0)
+      // Chi usa tastiera o lettore di schermo riparte dal titolo della nuova schermata.
+      requestAnimationFrame(() => document.querySelector('h1')?.focus({ preventScroll: true }))
     }
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
+  useEffect(() => {
+    const label = TABS.find((t) => t.id === tabOf(route))?.label
+      ?? { studio: 'Sessione', opzioni: 'Opzioni' }[route]
+    document.title = label ? `${label} – Noriba` : 'Noriba'
+  }, [route])
 
   if (route === 'studio') return <Study />
-  if (route.startsWith('testo-')) return <ReadingScreen key={route} id={route.slice(6)} />
+  if (route.startsWith('dialogo-')) return <DialogueScreen key={route} id={route.slice(8)} />
   return (
     <>
-      <main>
-        {route === 'oggi' && <Home />}
-        {route === 'parla' && <Speak />}
-        {route.startsWith('dialogo-') && <DialogueScreen key={route} id={route.slice(8)} />}
-        {route === 'leggi' && <Readings />}
-        {route === 'grammatica' && <Grammar />}
-        {route.startsWith('lezione-') && <LessonScreen id={route.slice(8)} />}
-        {route === 'ascolto' && <Listening />}
-        {route === 'elenchi' && <Lists />}
-        {route === 'opzioni' && <SettingsScreen />}
-      </main>
-      <nav className="tabs" aria-label="Sezioni">
-        {TABS.map((t) => (
-          <a key={t.id} href={`#${t.id}`} aria-current={tabOf(route) === t.id ? 'page' : undefined}>
-            <span lang="ja" aria-hidden="true">{t.native}</span>
-            {t.label}
+      <header className="bar">
+        <div>
+          <a className="wordmark" href="#oggi"><b>Noriba</b> <span lang="ja">乗り場</span></a>
+          <nav className="tabs" aria-label="Sezioni">
+            {TABS.map((t) => (
+              <a key={t.id} href={`#${t.id}`} aria-current={tabOf(route) === t.id ? 'page' : undefined}>
+                <span lang="ja" aria-hidden="true">{t.native}</span>
+                <b>{t.label}</b>
+              </a>
+            ))}
+          </nav>
+          <a className="bar-action" href="#opzioni" aria-current={route === 'opzioni' ? 'page' : undefined}>
+            <Icon name="settings" />Opzioni
           </a>
-        ))}
-      </nav>
+        </div>
+      </header>
+      <main className="page" data-route={route.split('-')[0]}><Screen route={route} /></main>
     </>
   )
 }

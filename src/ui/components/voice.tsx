@@ -1,0 +1,84 @@
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { heardMatches } from '../../domain/answer.ts'
+import type { Token } from '../../domain/types.ts'
+import { useApp, useJapaneseVoice } from '../context.ts'
+import { Icon } from './Icon.tsx'
+
+export function useSpeaking() {
+  const { speaker } = useApp()
+  return useSyncExternalStore(speaker.subscribe, speaker.current)
+}
+
+export function AudioButton({ text, label = 'Ascolta' }: { text: string; label?: string }) {
+  const { speaker } = useApp()
+  const voice = useJapaneseVoice()
+  const playing = useSpeaking() === text
+  return (
+    <button type="button" className="tool" data-active={playing || undefined} disabled={voice === false} onClick={() => speaker.speak(text)}>
+      <Icon name={playing ? 'playing' : 'speaker'} />
+      {voice === false ? 'Voce assente' : label}
+    </button>
+  )
+}
+
+type MicPhase = 'idle' | 'listening' | 'verifying'
+
+/** Prova a voce. È un aiuto, non un voto: il riconoscimento sbaglia spesso. */
+export function useMic(tokens: Token[] | undefined) {
+  const { recognizer } = useApp()
+  const [phase, setPhase] = useState<MicPhase>('idle')
+  const [result, setResult] = useState<{ text: string; heard?: string; ok?: boolean }>()
+  useEffect(() => {
+    setResult(undefined)
+    return () => recognizer.stop()
+  }, [recognizer, tokens])
+
+  const start = async () => {
+    if (!tokens) return
+    setPhase('listening')
+    setResult(undefined)
+    try {
+      const heard = await recognizer.listen(() => setPhase('verifying'))
+      if (!heard) setResult({ text: 'Non ho sentito nulla, riprova.' })
+      else if (heardMatches(tokens, heard)) setResult({ text: 'Corrisponde:', heard, ok: true })
+      else setResult({ text: 'Ho capito:', heard })
+    } catch (e) {
+      setResult({ text: (e as Error).message })
+    } finally {
+      setPhase('idle')
+    }
+  }
+  return { available: recognizer.available, phase, result, start, stop: () => recognizer.stop() }
+}
+
+type Mic = ReturnType<typeof useMic>
+
+export function MicButton({ mic }: { mic: Mic }) {
+  if (!mic.available) return null
+  const label = { idle: 'Microfono', listening: 'Parla ora', verifying: 'Verifico' }[mic.phase]
+  return (
+    <button
+      type="button" className="tool" data-recording={mic.phase === 'listening' || undefined}
+      data-active={mic.phase !== 'idle' || undefined} disabled={mic.phase === 'verifying'}
+      onClick={mic.phase === 'listening' ? mic.stop : mic.start}
+    >
+      <Icon name="mic" />
+      {label}
+    </button>
+  )
+}
+
+export function MicResult({ mic }: { mic: Mic }) {
+  return (
+    <p className="mic-result" role="status">
+      {mic.phase === 'listening' && 'Registrazione in corso. Tocca di nuovo per fermare.'}
+      {mic.phase === 'verifying' && 'Confronto con la frase…'}
+      {mic.phase === 'idle' && mic.result && (
+        <>
+          {mic.result.ok && <Icon name="check" />}
+          {mic.result.text} {mic.result.heard && <span lang="ja">{mic.result.heard}</span>}
+        </>
+      )}
+    </p>
+  )
+}

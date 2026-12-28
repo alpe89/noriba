@@ -16,8 +16,11 @@ export interface ReviewStore {
 
 export interface Recognizer {
   readonly available: boolean
-  /** Ascolta una frase e restituisce la trascrizione, vuota se non ha sentito nulla. */
-  listen(): Promise<string>
+  /**
+   * Ascolta una frase e restituisce la trascrizione, vuota se non ha sentito nulla.
+   * `onVerifying` scatta quando la voce è finita e si attende il testo.
+   */
+  listen(onVerifying?: () => void): Promise<string>
   stop(): void
 }
 
@@ -25,4 +28,7 @@ export interface Speaker {
   /** false se il dispositivo non ha una voce giapponese. */
   available(): Promise<boolean>
   speak(text: string): void
+  /** Il testo in riproduzione, se c'è. */
+  current(): string | undefined
+  subscribe(listener: () => void): () => void
 }

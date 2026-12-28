@@ -94,6 +94,12 @@ export class StudyService {
     const cards = mergeCards(this.snapshot.cards.values(), backup.cards)
     await this.store.importAll(cards, backup.reviews)
     this.last = undefined
+    const { settings } = this.snapshot
+    const union = (a: string[], b: string[] | undefined) => [...new Set([...a, ...(b ?? [])])]
+    await this.updateSettings({
+      readTexts: union(settings.readTexts, backup.settings?.readTexts),
+      doneDialogues: union(settings.doneDialogues, backup.settings?.doneDialogues),
+    })
     this.set({ cards: new Map(cards.map((c) => [c.id, c])) })
     return backup.cards.length
   }

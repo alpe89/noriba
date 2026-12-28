@@ -1,5 +1,8 @@
 import type { CardState, Deck, DeckId, Settings, StudyItem } from './types.ts'
 
+/** Oltre questi giorni di stabilità stimata una carta è consolidata. */
+export const SOLID_DAYS = 21
+
 export type Cards = ReadonlyMap<string, CardState>
 
 export const DAY = 86_400_000
@@ -102,7 +105,7 @@ export function deckProgress(deck: Deck, cards: Cards): DeckProgress {
     const c = cards.get(i.id)
     if (!c) continue
     seen++
-    if (c.stability >= 21) solid++
+    if (c.stability >= SOLID_DAYS) solid++
   }
   return { total: deck.items.length, seen, solid }
 }

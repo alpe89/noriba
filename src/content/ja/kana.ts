@@ -40,8 +40,13 @@ const ALTERNATIVES: Record<string, string[]> = {
 export const toKatakana = (s: string) =>
   s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
 
+const rowChars = (kana: string) => (kana.includes(' ') ? kana.split(' ') : [...kana])
+
+/** Le righe come nella tabella tradizionale, con la romanizzazione del primo suono. */
+export const kanaRows = TABLE.map(([kana, romaji]) => ({ chars: rowChars(kana), first: romaji.split(' ')[0]! }))
+
 const base = TABLE.flatMap(([kana, romaji]) => {
-  const chars = kana.includes(' ') ? kana.split(' ') : [...kana]
+  const chars = rowChars(kana)
   return romaji.split(' ').map((r, i) => {
     const char = chars[i]!
     return { char, romaji: r, accepted: [r, ...(ALTERNATIVES[char] ?? [])] }

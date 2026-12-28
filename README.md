@@ -16,6 +16,7 @@ Online su https://noriba-theta.vercel.app: ogni push su `main` va in produzione 
 npm install
 npm run dev      # sviluppo
 npm test         # test di dominio, servizio e store
+npm run fonts    # riduce i font giapponesi ai caratteri usati, da rilanciare se cambiano i testi
 npm run build    # build di produzione con service worker, in dist/
 ```
 
@@ -27,14 +28,25 @@ Esagonale, con le dipendenze che puntano verso il dominio.
 
 | Cartella | Contenuto |
 | --- | --- |
-| `src/domain` | Regole pure: piano del giorno, coda, risposte, unione dei backup |
+| `src/domain` | Regole pure: piano del giorno, coda, risposte, linee e stazioni, unione dei backup |
 | `src/ports` | Interfacce verso l'esterno: `Scheduler`, `ReviewStore`, `Speaker`, `Recognizer` |
 | `src/application` | `StudyService`, i casi d'uso |
 | `src/adapters` | FSRS, IndexedDB (Dexie), memoria, sintesi e riconoscimento vocale del browser |
 | `src/content/ja` | Mazzi giapponesi |
-| `src/ui` | Schermate React |
+| `src/ui` | `styles` (token e CSS), `components` (codici, tratte, icone, voce), `screens` |
 
 Solo `src/main.tsx` conosce gli adapter concreti. Un backend di sincronizzazione sarebbe un altro `ReviewStore`.
+
+## Sistema grafico
+
+La segnaletica ferroviaria non è un tema, è il modello di navigazione. Ogni mazzo è una linea con lettera e colore
+(H hiragana, K katakana, V vocaboli, J kanji, F frasi) e si divide in stazioni numerate: una riga di kana, 20 vocaboli,
+8 kanji, una lezione di grammatica. `src/domain/route.ts` ricava la posizione dalle carte già viste, senza salvare
+altro. D01 e R01 sono i codici di dialoghi e letture.
+
+Un segno pieno è percorso, un anello è la posizione, un segno vuoto è ancora da fare. Il colore è sempre accompagnato
+da un codice, un'etichetta o un simbolo. I token stanno in `src/ui/styles/tokens.css`; `test/design.test.ts` ne verifica
+i contrasti WCAG AA e controlla che i font ridotti contengano tutti i caratteri usati.
 
 ## Contenuti
 
@@ -53,7 +65,7 @@ Traduzioni, spiegazioni, frasi, dialoghi e testi sono stati scritti da un'IA e n
 ## Limiti noti
 
 - I testi sono brevi e le domande sono in italiano: all'esame sono in giapponese.
-- «Dillo al microfono» usa il riconoscimento vocale del browser, che invia l'audio a Google o Apple. Non dà voti.
+- Il tasto «Microfono» usa il riconoscimento vocale del browser, che invia l'audio a Google o Apple. Non dà voti.
 - Nessuna sincronizzazione tra dispositivi: c'è un backup da esportare e importare.
 - L'audio usa la voce giapponese del dispositivo, quando c'è.
 

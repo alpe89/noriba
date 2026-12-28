@@ -1,5 +1,5 @@
-import type { Deck, DeckId, Dialogue, KanaItem, KanjiItem, Lesson, PhraseItem, Reading, VocabItem } from '../../domain/types.ts'
-import { hiragana, katakana } from './kana.ts'
+import type { Deck, DeckId, Dialogue, KanaItem, KanjiItem, Lesson, PhraseItem, Reading, StationInfo, StudyItem, VocabItem } from '../../domain/types.ts'
+import { hiragana, kanaRows, katakana } from './kana.ts'
 import dialoguesData from './generated/dialogues.json'
 import glossaryData from './generated/glossary.json'
 import kanjiData from './generated/kanji.json'
@@ -43,12 +43,57 @@ export const dialogues: Dialogue[] = dialoguesData
 // Nessun prerequisito: si parla dal primo giorno, con l'aiuto del romaji.
 export const phrases: PhraseItem[] = phrasesData.map((p) => ({ ...p, kind: 'phrase', deck: 'phrases', requires: [] }))
 
+/** Divide le carte in stazioni di `size` elementi. */
+function chunk(items: StudyItem[], size: number, describe: (group: StudyItem[], from: number) => Omit<StationInfo, 'items'>) {
+  const out: StationInfo[] = []
+  for (let i = 0; i < items.length; i += size) {
+    const group = items.slice(i, i + size)
+    out.push({ ...describe(group, i + 1), items: group })
+  }
+  return out
+}
+
+function kanaStations(items: KanaItem[]): StationInfo[] {
+  let at = 0
+  return kanaRows.map(({ chars, first }) => {
+    const group = items.slice(at, (at += chars.length))
+    return { name: group.map((k) => k.char).join(''), label: `Riga ${first}`, items: group }
+  })
+}
+
+const hiraganaItems = kana('hiragana', hiragana, [])
+const katakanaItems = kana('katakana', katakana, ['hiragana'])
+
 export const decks: Deck[] = [
-  { id: 'phrases', name: 'Frasi', native: 'かいわ', romaji: 'kaiwa', weight: 1, items: phrases },
-  { id: 'hiragana', name: 'Hiragana', native: 'ひらがな', romaji: 'hiragana', weight: 2, items: kana('hiragana', hiragana, []) },
-  { id: 'katakana', name: 'Katakana', native: 'カタカナ', romaji: 'katakana', weight: 2, items: kana('katakana', katakana, ['hiragana']) },
-  { id: 'vocab', name: 'Vocaboli', native: 'たんご', romaji: 'tango', weight: 2, items: vocab },
-  { id: 'kanji', name: 'Kanji', native: 'かんじ', romaji: 'kanji', weight: 1, items: kanji },
+  {
+    id: 'phrases', code: 'F', name: 'Frasi', native: '会話', romaji: 'kaiwa', weight: 1, items: phrases,
+    stations: lessons.map((l) => {
+      const items = phrases.filter((p) => p.lesson === l.id)
+      return { name: items[0]!.tokens[0]!.text, label: l.title, items }
+    }),
+  },
+  {
+    id: 'hiragana', code: 'H', name: 'Hiragana', native: 'ひらがな', romaji: 'hiragana', weight: 2,
+    items: hiraganaItems, stations: kanaStations(hiraganaItems),
+  },
+  {
+    id: 'katakana', code: 'K', name: 'Katakana', native: 'カタカナ', romaji: 'katakana', weight: 2,
+    items: katakanaItems, stations: kanaStations(katakanaItems),
+  },
+  {
+    id: 'vocab', code: 'V', name: 'Vocaboli', native: '単語', romaji: 'tango', weight: 2, items: vocab,
+    stations: chunk(vocab, 20, (group, from) => ({
+      name: (group[0] as VocabItem).word.replace('～', ''),
+      label: `Parole ${from}–${from + group.length - 1}`,
+    })),
+  },
+  {
+    id: 'kanji', code: 'J', name: 'Kanji', native: '漢字', romaji: 'kanji', weight: 1, items: kanji,
+    stations: chunk(kanji, 8, (group, from) => ({
+      name: group.slice(0, 4).map((k) => (k as KanjiItem).char).join(''),
+      label: `Kanji ${from}–${from + group.length - 1}`,
+    })),
+  },
 ]
 
 export const allVocab = vocab

@@ -8,7 +8,7 @@ export function createWebRecognizer(): Recognizer {
   let current: any
   return {
     available: Boolean(Api),
-    listen() {
+    listen(onVerifying) {
       current?.abort()
       return new Promise((resolve, reject) => {
         const session = new Api()
@@ -20,6 +20,7 @@ export function createWebRecognizer(): Recognizer {
         session.onresult = (e: any) => {
           heard = Array.from(e.results, (r: any) => r[0].transcript).join('')
         }
+        session.onspeechend = () => onVerifying?.()
         session.onerror = (e: any) => {
           if (e.error === 'no-speech' || e.error === 'aborted') resolve('')
           else if (e.error === 'not-allowed') reject(new Error('Il microfono è bloccato: consentilo nelle impostazioni del browser.'))

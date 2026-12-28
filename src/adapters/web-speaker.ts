@@ -15,6 +15,13 @@ export function pickJapaneseVoice<T extends { name: string; lang: string }>(voic
 
 export function createWebSpeaker(): Speaker {
   const synth = typeof window === 'undefined' ? undefined : window.speechSynthesis
+  const listeners = new Set<() => void>()
+  let playing: string | undefined
+  let latest: SpeechSynthesisUtterance | undefined
+  const setPlaying = (text: string | undefined) => {
+    playing = text
+    listeners.forEach((l) => l())
+  }
   const japanese = () => pickJapaneseVoice(synth?.getVoices() ?? [])
   return {
     async available() {
@@ -35,7 +42,22 @@ export function createWebSpeaker(): Speaker {
       utterance.lang = 'ja-JP'
       utterance.voice = voice
       utterance.rate = 0.85
+      // `cancel` fa scattare gli eventi della voce precedente: conta solo l'ultima richiesta.
+      const finish = () => {
+        if (latest === utterance) setPlaying(undefined)
+      }
+      latest = utterance
+      utterance.onstart = () => {
+        if (latest === utterance) setPlaying(text)
+      }
+      utterance.onend = finish
+      utterance.onerror = finish
       synth.speak(utterance)
+    },
+    current: () => playing,
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => void listeners.delete(listener)
     },
   }
 }
