@@ -7,7 +7,7 @@ import { pickJapaneseVoice } from '../src/adapters/web-speaker.ts'
 import { StudyService } from '../src/application/study-service.ts'
 import { allVocab, decks, dialogues, kanjiInfo, lessons, phrases as allPhrases, loadStrokes, readings } from '../src/content/ja/index.ts'
 import { toRomaji } from '../src/content/ja/romaji.ts'
-import { heardMatches, isPhraseCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
+import { heardMatches, isPhraseCorrect, isSentenceRomajiCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
 import { buildQueue, DAY, planToday, startOfTomorrow } from '../src/domain/session.ts'
 import { DEFAULT_SETTINGS, type CardState, type KanaItem } from '../src/domain/types.ts'
 
@@ -185,5 +185,31 @@ describe.each([
     expect(service.getSnapshot().cards.get(a.id)).toEqual(newer)
     await expect(service.importBackup('{"app":"altro"}')).rejects.toThrow('Noriba')
     await expect(service.importBackup('ciao')).rejects.toThrow('valido')
+  })
+})
+
+describe('frasi scritte in romaji', () => {
+  const mine = [...allPhrases, ...dialogues.flatMap((d) => d.lines)].map((l) => l.tokens)
+  const t = (...pairs: [string, string][]) => pairs.map(([kana, romaji]) => ({ text: kana, kana, romaji }))
+  it('ogni frase accetta il romaji mostrato, anche senza spazi e punteggiatura', () => {
+    const refused = mine.filter((tokens) => {
+      const shown = tokens.map((x) => x.romaji)
+      return !isSentenceRomajiCorrect(tokens, shown.join(' ')) || !isSentenceRomajiCorrect(tokens, shown.join('').replace(/[^a-z]/g, '').toUpperCase())
+    })
+    expect(refused).toEqual([])
+  })
+  it('accetta le particelle scritte come in kana e le grafie equivalenti', () => {
+    const where = t(['トイレ', 'toire'], ['は', 'wa'], ['どこ', 'doko'], ['です', 'desu'], ['か', 'ka?'])
+    expect(isSentenceRomajiCorrect(where, 'Toire ha doko desu ka')).toBe(true)
+    expect(isSentenceRomajiCorrect(t(['こんにちは', 'konnichiwa']), 'konnichiha')).toBe(true)
+    expect(isSentenceRomajiCorrect(t(['ありがとう', 'arigatou']), 'arigatō')).toBe(true)
+    expect(isSentenceRomajiCorrect(t(['しゅっちょう', 'shucchou']), 'syuttyou')).toBe(true)
+    expect(isSentenceRomajiCorrect(t(['まって', 'matte']), 'matte')).toBe(true)
+    expect(isSentenceRomajiCorrect(t(['みず', 'mizu'], ['を', 'o']), 'mizu wo')).toBe(true)
+  })
+  it('rifiuta parole sbagliate, vocali corte e risposte vuote', () => {
+    expect(isSentenceRomajiCorrect(t(['おばあさん', 'obaasan']), 'obasan')).toBe(false)
+    expect(isSentenceRomajiCorrect(t(['これ', 'kore'], ['は', 'wa']), 'sore wa')).toBe(false)
+    expect(isSentenceRomajiCorrect(t(['はい', 'hai']), ' ')).toBe(false)
   })
 })

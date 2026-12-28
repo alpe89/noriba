@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { decks, lessons, phrases } from '../../content/ja/index.ts'
-import { isPhraseCorrect, isRomajiCorrect, phraseTiles } from '../../domain/answer.ts'
+import { isPhraseCorrect, isRomajiCorrect, isSentenceRomajiCorrect, phraseTiles } from '../../domain/answer.ts'
 import { buildNetwork, stationCode } from '../../domain/route.ts'
 import { buildQueue, DAY, pickNew, planToday, reinsert, startOfTomorrow } from '../../domain/session.ts'
 import type { DeckId, Grade, PhraseItem, StudyItem } from '../../domain/types.ts'
 import { Builder, Verdict } from '../components/Builder.tsx'
 import { Icon } from '../components/Icon.tsx'
+import { ROMAJI_FORM, RomajiForm } from '../components/RomajiForm.tsx'
 import { Focus } from '../components/layout.tsx'
 import { StationCode } from '../components/rail.tsx'
 import { StrokeOrder } from '../components/StrokeOrder.tsx'
-import { Display, Japanese, Mixed, plainText } from '../components/text.tsx'
+import { Display, Japanese, Mixed, plainText, romajiOf } from '../components/text.tsx'
 import { AudioButton, MicButton, MicResult, SilenceButton, useMic } from '../components/voice.tsx'
 import { useApp } from '../context.ts'
 import { useSilence } from '../silence.ts'
@@ -56,10 +57,14 @@ export function Study() {
   const item = queue[0]
   const isIntro = item !== undefined && !cards.has(item.id) && !introduced.has(item.id)
   const showBack = isIntro || revealed
-  // Finché la frase è in apprendimento si compone; quando è un ripasso si dice a memoria, se si può parlare.
+  // Finché la frase è in apprendimento si compone; quando è un ripasso si dice a memoria.
   const builds =
-    item?.kind === 'phrase' && item.tokens.length >= 3 && (silent || cards.get(item.id)?.phase !== 'review')
-  const correct = item?.kind === 'kana' && isRomajiCorrect(item, typed)
+    item?.kind === 'phrase' && item.tokens.length >= 3 && cards.get(item.id)?.phase !== 'review'
+  // Chi non può parlare scrive in romaji la frase che dovrebbe dire.
+  const writes = item?.kind === 'phrase' && silent && !builds && !isIntro
+  const quiz = item?.kind === 'kana' ? !isIntro : writes
+  const correct =
+    item?.kind === 'kana' ? isRomajiCorrect(item, typed) : item?.kind === 'phrase' && isSentenceRomajiCorrect(item.tokens, typed)
 
   const reset = () => {
     setRevealed(false)
@@ -130,7 +135,7 @@ export function Study() {
       }
       if (isIntro) {
         if (e.key === ' ' || e.key === 'Enter') act(continueIntro)
-      } else if (item.kind === 'kana') {
+      } else if (quiz) {
         if (revealed && e.key === 'Enter') act(() => answer(correct ? 'good' : 'again'))
       } else if (builds) {
         if (revealed && (e.key === ' ' || e.key === 'Enter')) act(() => answer(built ? 'good' : 'again'))
@@ -144,7 +149,7 @@ export function Study() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [item, isIntro, revealed, builds, built, correct, answer, continueIntro])
+  }, [item, isIntro, revealed, builds, quiz, built, correct, answer, continueIntro])
 
   const phrase = item?.kind === 'phrase' ? item : undefined
   const tiles = useMemo(() => (phrase ? phraseTiles(phrase, phrases) : []), [phrase, turn])
@@ -161,7 +166,6 @@ export function Study() {
   const station = deck.stations.findIndex((s) => s.items.includes(item))
   const phase = cards.get(item.id)?.phase
   const state = isIntro ? 'Carta nuova' : phase === 'review' ? 'Ripasso' : phase === 'relearning' ? 'Da riprendere' : 'In studio'
-  const quiz = !isIntro && item.kind === 'kana'
   const check = () => {
     if (revealed) {
       // Dentro il gesto dell'utente, così sul telefono la tastiera non si chiude tra una carta e l'altra.
@@ -179,7 +183,7 @@ export function Study() {
     <>
       {!revealed && <button type="button" className="secondary" onClick={() => setRevealed(true)}>Non lo so</button>}
       {revealed && !correct && <button type="button" className="secondary" onClick={() => answer('good')}>Era una svista</button>}
-      <button type="submit" form="risposta" className="primary" aria-disabled={!revealed && !typed.trim()}>{revealed ? 'Avanti' : 'Controlla'}</button>
+      <button type="submit" form={ROMAJI_FORM} className="primary" aria-disabled={!revealed && !typed.trim()}>{revealed ? 'Avanti' : 'Controlla'}</button>
     </>
   ) : phrase && builds ? (
     revealed ? (
@@ -255,27 +259,23 @@ export function Study() {
           {phrase && (
             <div className="speech-row">
               <MicResult mic={mic} />
-              {(silent || showBack || !builds) && mic.phase === 'idle' && !mic.result && <SilenceButton />}
+              {(builds || !revealed) && (silent || showBack || !builds) && mic.phase === 'idle' && !mic.result && <SilenceButton />}
             </div>
           )}
           {quiz && (
-            <form id="risposta" onSubmit={(e) => { e.preventDefault(); check() }}>
-              <label htmlFor="romaji">Come si legge?</label>
-              <input
-                id="romaji" ref={input} value={typed} readOnly={revealed} autoFocus
-                onChange={(e) => setTyped(e.target.value)}
-                data-result={revealed ? (correct ? 'ok' : 'no') : undefined}
-                autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="go"
-                placeholder="in romaji, per esempio ka"
-              />
-              <Verdict ok={revealed ? correct : undefined}>{correct ? 'Giusto' : 'Da rivedere'}</Verdict>
-            </form>
+            <RomajiForm
+              ref={input} value={typed} onChange={setTyped} onSubmit={check}
+              label={writes ? 'Come si dice? Scrivilo in romaji' : 'Come si legge?'}
+              placeholder={writes ? 'in romaji' : 'in romaji, per esempio ka'}
+              result={revealed ? correct : undefined}
+              verdict={correct ? 'Giusto' : phrase && !settings.showRomaji ? <span lang="ja-Latn">{romajiOf(phrase.tokens)}</span> : 'Da rivedere'}
+            />
           )}
           {phrase && builds && !isIntro && (revealed
             ? <Verdict ok={built}>{built ? 'Giusto' : 'Non proprio'}{silent ? (built ? '' : '. Rileggila con calma') : '. Ora dilla ad alta voce'}</Verdict>
             : <Builder tiles={tiles} picked={picked} onChange={setPicked} />)}
-          {!showBack && !builds && item.kind !== 'kana' && (
-            <p className="ask">{item.kind === 'phrase' ? (silent ? 'Pensala in giapponese, poi controlla.' : 'Dillo in giapponese, ad alta voce.') : item.kind === 'vocab' ? 'Che cosa significa?' : 'Significato e letture?'}</p>
+          {!showBack && !builds && !quiz && (
+            <p className="ask">{item.kind === 'phrase' ? 'Dillo in giapponese, ad alta voce.' : item.kind === 'vocab' ? 'Che cosa significa?' : 'Significato e letture?'}</p>
           )}
           {phrase && showBack && <PhraseNotes key={turn} item={phrase} intro={isIntro} />}
           {item.kind === 'kanji' && showBack && (

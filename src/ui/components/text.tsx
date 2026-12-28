@@ -8,6 +8,8 @@ const JAPANESE_RUN = /([\u3005-\u30ff\u3400-\u9fff～]+)/
 export const isKanji = (c: string) => KANJI.test(c)
 export const plainText = (tokens: Token[]) => tokens.map((t) => t.text).join('')
 
+export const romajiOf = (tokens: Token[]) => tokens.map((t) => t.romaji).join(' ')
+
 /** Testo italiano che contiene parole giapponesi: ogni tratto giapponese dichiara la sua lingua. */
 export function Mixed({ children }: { children: string }) {
   return (
@@ -41,7 +43,7 @@ export function Japanese({ tokens, romaji = true }: { tokens: Token[]; romaji?: 
           </span>
         ))}
       </span>
-      {romaji && settings.showRomaji && <span className="romaji" lang="ja-Latn">{tokens.map((t) => t.romaji).join(' ')}</span>}
+      {romaji && settings.showRomaji && <span className="romaji" lang="ja-Latn">{romajiOf(tokens)}</span>}
     </span>
   )
 }
