@@ -1,0 +1,21 @@
+import type { CardState, Grade, ReviewEntry, Settings } from '../domain/types.ts'
+
+export interface Scheduler {
+  /** `previous` è undefined la prima volta che si risponde alla carta. */
+  review(id: string, previous: CardState | undefined, grade: Grade, now: number): CardState
+}
+
+export interface ReviewStore {
+  load(): Promise<{ cards: CardState[]; settings: Settings | undefined }>
+  saveReview(card: CardState, entry: ReviewEntry): Promise<void>
+  undoReview(previous: CardState | undefined, entry: ReviewEntry): Promise<void>
+  saveSettings(settings: Settings): Promise<void>
+  allReviews(): Promise<ReviewEntry[]>
+  importAll(cards: CardState[], reviews: ReviewEntry[]): Promise<void>
+}
+
+export interface Speaker {
+  /** false se il dispositivo non ha una voce giapponese. */
+  available(): Promise<boolean>
+  speak(text: string): void
+}

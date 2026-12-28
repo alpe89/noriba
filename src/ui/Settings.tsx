@@ -1,0 +1,95 @@
+import { useState } from 'react'
+import { useApp } from './context.ts'
+
+const isPreview = import.meta.env.MODE === 'preview'
+
+export function SettingsScreen() {
+  const { service, settings, cards } = useApp()
+  const [backup, setBackup] = useState('')
+  const [message, setMessage] = useState('')
+
+  const run = (job: () => Promise<string>) => () =>
+    job().then(setMessage, (e: Error) => setMessage(e.message))
+
+  const exportText = run(async () => {
+    const text = await service.exportBackup()
+    setBackup(text)
+    try {
+      await navigator.clipboard.writeText(text)
+      return 'Backup copiato negli appunti. Incollalo in un posto sicuro.'
+    } catch {
+      return 'Il browser ha negato gli appunti: copia il testo dal riquadro.'
+    }
+  })
+  const importText = run(async () => {
+    const n = await service.importBackup(backup)
+    setBackup('')
+    return `Importate ${n} carte. Dove c'era un ripasso più recente è rimasto quello.`
+  })
+  const download = run(async () => {
+    const url = URL.createObjectURL(new Blob([await service.exportBackup()], { type: 'application/json' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `noriba-${new Date().toLocaleDateString('sv')}.json`
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    return 'File scaricato.'
+  })
+
+  return (
+    <div className="wrap page">
+      <h1>Opzioni</h1>
+      <label htmlFor="nuove">Carte nuove al giorno: <b>{settings.newPerDay}</b></label>
+      <input
+        id="nuove" type="range" min={5} max={40} step={5} value={settings.newPerDay}
+        onChange={(e) => service.updateSettings({ newPerDay: Number(e.target.value) })}
+      />
+      <p className="note">Ogni carta nuova si porta dietro molti ripassi nei giorni dopo. Oltre 20 il carico cresce in fretta.</p>
+      <label className="check">
+        <input
+          type="checkbox" id="lettura" checked={settings.showReading}
+          onChange={(e) => service.updateSettings({ showReading: e.target.checked })}
+        />
+        Mostra la lettura in kana sotto i vocaboli
+      </label>
+      <label className="check">
+        <input
+          type="checkbox" id="voce" checked={settings.autoSpeak}
+          onChange={(e) => service.updateSettings({ autoSpeak: e.target.checked })}
+        />
+        Pronuncia la carta quando la giri
+      </label>
+
+      <h2>Backup</h2>
+      <p>
+        I progressi ({cards.size} carte) stanno solo su questo dispositivo. Per portarli su un altro, esportali qui e
+        importali là.
+      </p>
+      <div className="pair">
+        <button type="button" className="secondary" onClick={exportText}>Copia il backup</button>
+        {!isPreview && <button type="button" className="secondary" onClick={download}>Scarica il file</button>}
+      </div>
+      <label htmlFor="backup">Testo del backup da importare</label>
+      <textarea id="backup" rows={4} value={backup} onChange={(e) => setBackup(e.target.value)} spellCheck={false} />
+      {!isPreview && (
+        <>
+          <label htmlFor="file">oppure un file</label>
+          <input id="file" type="file" accept="application/json,.json" onChange={async (e) => {
+            const file = e.target.files?.[0]
+            if (file) setBackup(await file.text())
+          }} />
+        </>
+      )}
+      <button type="button" className="primary" onClick={importText} disabled={!backup.trim()}>Importa e unisci</button>
+      <p role="status" className="verdict">{message}</p>
+
+      <h2>Fonti</h2>
+      <p className="note">
+        Il JLPT non pubblica liste ufficiali: vocaboli e kanji N5 seguono quelle di Jonathan Waller (tanos.co.uk, CC BY),
+        tramite open-anki-jlpt-decks. Letture dei kanji verificate su KANJIDIC dell'EDRDG (CC BY-SA 4.0). Tratti di
+        KanjiVG, Ulrich Apel (CC BY-SA 3.0). Le traduzioni italiane sono state scritte da un'IA e non riviste da un
+        madrelingua: se una non ti torna, controllala.
+      </p>
+    </div>
+  )
+}

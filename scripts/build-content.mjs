@@ -1,0 +1,98 @@
+// Genera i JSON di src/content/ja/generated a partire da data/.
+// Uso: node scripts/build-content.mjs
+// I tratti vengono scaricati da KanjiVG solo se mancano nel file già generato.
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { hiraganaChars, katakanaChars } from '../src/content/ja/kana.ts'
+
+const OUT = 'src/content/ja/generated'
+mkdirSync(OUT, { recursive: true })
+const lines = (file) => readFileSync(file, 'utf8').trim().split('\n')
+
+function parseCsv(text) {
+  const rows = []
+  let row = [], cell = '', quoted = false
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++ }
+      else if (c === '"') quoted = false
+      else cell += c
+    } else if (c === '"') quoted = true
+    else if (c === ',') { row.push(cell); cell = '' }
+    else if (c === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = '' }
+    else cell += c
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row) }
+  return rows.slice(1)
+}
+
+// Voci della lista di partenza sbagliate, doppie o inutilizzabili così come sono.
+const FIX = {
+  40: { word: 'ある', reading: 'ある' }, // di norma si scrive in kana
+  70: { word: 'いる', reading: 'いる' },
+  210: { word: 'きれい', reading: 'きれい' },
+  43: { word: 'いい', reading: 'いい' },
+  109: { word: '叔父さん', reading: 'おじさん' },
+  127: { word: '叔母さん', reading: 'おばさん' },
+  211: { word: 'キロ', reading: 'キロ', key: 'キログラム' },
+  212: { word: 'キロメートル', reading: 'キロメートル' },
+  450: { word: '十', reading: 'とお' },
+  487: { word: '何', reading: 'なに・なん', key: 'なに' },
+  48: { word: '行く', reading: 'いく' },
+  681: { word: 'ゆっくり', reading: 'ゆっくり' },
+  696: { word: 'ラジカセ', reading: 'ラジカセ' },
+}
+
+const source = parseCsv(readFileSync('data/source/n5.csv', 'utf8'))
+const first = (s) => s.split(';')[0].trim()
+const seen = new Set()
+const words = []
+for (const line of lines('data/it/vocab-n5.txt')) {
+  const [, index, theme, priority, it] = line.match(/^(\d+) (\w) (\d) (.+)$/)
+  if (theme === 'X') continue
+  const [expression, rawReading] = source[index]
+  const fix = FIX[index] ?? {}
+  const word = fix.word ?? first(expression)
+  const reading = fix.reading ?? first(rawReading).replace(/\s*\(する\)/, '')
+  const id = `ja:vocab:${word}:${fix.key ?? reading}`
+  if (seen.has(id)) throw new Error(`Id doppio: ${id}`)
+  seen.add(id)
+  words.push({ id, word, reading, it, theme, priority: Number(priority) })
+}
+
+// Prima le parole essenziali, alternando i temi: parole troppo simili
+// studiate insieme (tutti i giorni, tutti i colori) si confondono tra loro.
+const ordered = []
+for (const priority of [1, 2, 3]) {
+  const byTheme = Map.groupBy(words.filter((w) => w.priority === priority), (w) => w.theme)
+  const queues = [...byTheme.values()]
+  while (queues.some((q) => q.length)) for (const q of queues) if (q.length) ordered.push(q.shift())
+}
+const vocab = ordered.map(({ priority, ...w }) => w)
+
+const kanji = lines('data/it/kanji-n5.txt').map((line) => {
+  const [char, it, on, kun] = line.split('|')
+  const split = (s) => (s ? s.split(' ') : [])
+  const examples = ordered
+    .filter((w) => w.word.includes(char) && w.word !== char && !w.word.includes('～'))
+    .slice(0, 3).map(({ word, reading, it }) => ({ word, reading, it }))
+  return { id: `ja:kanji:${char}`, char, it, on: split(on), kun: split(kun), examples }
+})
+
+const strokesFile = `${OUT}/strokes.json`
+const strokes = existsSync(strokesFile) ? JSON.parse(readFileSync(strokesFile, 'utf8')) : {}
+const wanted = [...hiraganaChars, ...katakanaChars, ...kanji.map((k) => k.char)].filter((c) => [...c].length === 1)
+for (const char of wanted) {
+  if (strokes[char]) continue
+  const code = char.codePointAt(0).toString(16).padStart(5, '0')
+  const res = await fetch(`https://raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji/${code}.svg`)
+  if (!res.ok) throw new Error(`KanjiVG ${char}: ${res.status}`)
+  strokes[char] = [...(await res.text()).matchAll(/<path[^>]* d="([^"]+)"/g)].map((m) => m[1])
+}
+
+const write = (name, items) =>
+  writeFileSync(`${OUT}/${name}.json`, '[\n' + items.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n')
+write('vocab', vocab)
+write('kanji', kanji)
+writeFileSync(strokesFile, '{\n' + wanted.map((c) => `${JSON.stringify(c)}:${JSON.stringify(strokes[c])}`).join(',\n') + '\n}\n')
+console.log({ vocab: vocab.length, kanji: kanji.length, strokes: wanted.length })

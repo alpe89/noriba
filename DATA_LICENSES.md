@@ -1,0 +1,13 @@
+# Licenze dei dati
+
+La licenza MIT del progetto vale per il codice, non per i dati qui sotto.
+
+| File | Fonte | Licenza |
+| --- | --- | --- |
+| `data/source/n5.csv` | [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (MIT), dalle liste di Jonathan Waller, [tanos.co.uk](http://www.tanos.co.uk/jlpt/) | CC BY |
+| `src/content/ja/generated/vocab.json` | Derivato dal file sopra: traduzioni in italiano, ordine e correzioni aggiunti da questo progetto | CC BY, attribuzione a Jonathan Waller |
+| `data/it/kanji-n5.txt`, `src/content/ja/generated/kanji.json` | Lista N5 di Jonathan Waller; letture verificate su [KANJIDIC](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), proprietà dell'Electronic Dictionary Research and Development Group e usato secondo la sua [licenza](https://www.edrdg.org/edrdg/licence.html) | CC BY-SA 4.0 |
+| `src/content/ja/generated/strokes.json` | [KanjiVG](https://kanjivg.tagaini.net/), © Ulrich Apel; estratti solo i tracciati | CC BY-SA 3.0 |
+
+Il Japan Foundation / JEES non pubblica liste ufficiali di vocaboli o kanji per livello: quelle usate qui sono stime
+della comunità.

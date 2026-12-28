@@ -1,0 +1,717 @@
+0 M 3 ah!, oh!
+1 H 1 incontrare
+2 I 2 blu (nome)
+3 I 1 blu
+4 I 2 rosso (nome)
+5 I 1 rosso
+6 I 2 luminoso; allegro
+7 D 2 autunno
+8 H 2 aprirsi
+9 H 1 aprire
+10 H 2 alzare, sollevare
+11 D 1 mattina
+12 F 2 colazione
+13 D 2 dopodomani
+14 K 1 piede; gamba
+15 D 1 domani
+16 E 1 là, laggiù
+17 H 1 giocare, divertirsi
+18 I 2 caldo, tiepido (piacevole)
+19 K 2 testa
+20 I 1 nuovo
+21 E 2 da quella parte, laggiù (cortese)
+22 I 1 caldo (clima)
+23 I 2 caldo, bollente (al tatto)
+24 I 3 spesso (di spessore)
+25 E 2 da quella parte, laggiù (informale)
+26 D 1 dopo, più tardi
+27 C 1 tu, Lei
+28 C 2 fratello maggiore (il proprio)
+29 C 2 sorella maggiore (la propria)
+30 G 2 appartamento
+31 M 1 quello (+ nome), laggiù
+32 H 3 fare (la doccia, il bagno)
+33 I 2 pericoloso
+34 I 2 dolce (sapore)
+35 M 2 non molto (con verbo negativo)
+36 K 1 pioggia
+37 F 3 caramella
+38 H 2 lavare
+40 H 1 esserci, avere (cose inanimate)
+41 H 1 camminare
+42 M 1 quello (laggiù)
+43 I 1 buono, bene
+44 A 1 no
+45 H 1 dire
+46 G 1 casa
+47 M 2 come? (cortese)
+48 H 1 andare
+49 M 1 quanti?; quanti anni?
+50 M 1 quanto costa?, quanto?
+51 K 3 laghetto, stagno
+52 C 1 medico
+53 G 1 sedia
+54 I 1 occupato, indaffarato
+55 I 2 doloroso, che fa male
+56 B 1 uno
+57 D 2 un giorno (durata)
+58 M 2 il più…; numero uno
+59 M 1 quando?
+60 D 2 il 5 del mese; cinque giorni
+61 M 1 insieme
+62 B 2 cinque (cose)
+63 M 1 sempre, di solito
+64 K 1 cane
+65 D 1 adesso
+66 J 2 significato
+67 C 2 sorella minore (la propria)
+68 I 3 sgradevole, odioso
+69 E 2 entrata
+70 H 1 esserci, stare (esseri animati)
+71 H 2 essere necessario, servire
+72 H 2 mettere dentro, inserire
+73 I 2 colore
+74 M 2 vari, di ogni tipo
+75 E 1 sopra
+76 E 1 dietro
+77 I 3 sottile; tenue, debole (sapore, colore)
+78 J 2 canzone
+79 H 2 cantare
+80 G 2 casa mia
+81 H 2 nascere
+82 K 1 mare
+83 H 2 vendere
+84 I 2 rumoroso; fastidioso
+85 G 3 giacca
+86 J 2 quadro, disegno
+87 J 1 film
+88 E 2 cinema (luogo)
+89 J 1 inglese (lingua)
+90 A 2 sì (informale)
+91 L 1 stazione
+92 G 2 ascensore
+93 N 1 yen
+94 J 2 matita
+95 N 2 prefisso di cortesia
+96 F 1 buono, delizioso
+97 I 1 molti, numerosi
+98 I 1 grande
+99 I 3 grande (davanti a nome)
+100 M 3 molte persone
+101 C 1 madre, mamma
+102 F 2 dolci, snack
+103 J 1 soldi
+104 H 1 alzarsi, svegliarsi
+105 H 2 mettere, posare
+106 C 2 moglie (di altri)
+107 F 2 sakè; alcolici
+108 G 2 piatto
+109 C 2 zio; signore di mezza età
+110 C 2 nonno; signore anziano
+111 H 1 insegnare; spiegare
+112 H 3 premere, spingere
+113 I 2 lento; tardi
+114 F 1 tè (verde)
+115 G 2 bagno, toilette
+116 C 1 padre, papà
+117 C 2 fratello minore (il proprio)
+118 C 1 uomo, maschio
+119 C 2 bambino, ragazzo
+120 D 2 l'altro ieri
+121 D 3 due anni fa
+122 C 2 adulto
+123 K 2 pancia, stomaco
+124 I 2 stesso, uguale
+125 C 2 fratello maggiore
+126 C 2 sorella maggiore
+127 C 2 zia; signora di mezza età
+128 C 2 nonna; signora anziana
+129 G 2 bagno (vasca)
+130 F 2 bento, pranzo al sacco
+131 H 2 memorizzare, imparare
+132 C 3 poliziotto (colloquiale)
+133 I 2 pesante
+134 I 1 interessante, divertente
+135 H 2 nuotare
+136 L 2 scendere (da un mezzo)
+137 H 2 finire
+138 J 1 musica
+139 C 1 donna, femmina
+140 C 2 bambina, ragazza
+141 N 2 … volte
+142 N 2 …° piano
+143 L 1 paese straniero, estero
+144 C 2 straniero (persona)
+145 J 1 azienda, ditta
+146 G 3 scale
+147 J 1 spesa, acquisti
+148 H 1 comprare
+149 H 2 restituire
+150 H 1 tornare a casa
+151 K 2 viso, faccia
+152 H 2 volerci (tempo, denaro)
+153 G 2 chiave
+154 H 1 scrivere
+155 J 1 studente
+156 N 2 … mesi (durata)
+157 H 2 appendere; mettersi (gli occhiali)
+158 H 3 telefonare; sedersi
+159 G 2 ombrello
+160 H 2 prestare
+161 K 2 vento
+162 K 2 raffreddore
+163 C 3 persona (cortese); modo di fare
+164 C 1 famiglia
+165 J 1 katakana
+166 N 1 mese dell'anno (gennaio, febbraio…)
+167 J 1 scuola
+168 G 3 tazza
+169 C 3 famiglia, focolare
+170 E 2 angolo
+171 G 1 borsa
+172 G 3 vaso da fiori
+173 H 3 indossare (in testa)
+174 J 2 carta
+175 G 2 macchina fotografica
+176 D 1 martedì
+177 F 2 piccante
+178 K 2 corpo
+179 H 2 prendere in prestito
+180 X 3 -
+181 I 2 leggero
+182 F 2 curry
+183 J 3 calendario
+184 K 1 fiume
+185 N 3 lato di…
+186 I 2 carino
+187 J 1 kanji
+188 K 1 albero; legno
+189 I 3 giallo (nome)
+190 I 3 giallo
+191 H 3 spegnersi; sparire
+192 H 1 ascoltare, sentire; chiedere
+193 E 2 nord
+194 J 3 chitarra
+195 I 2 sporco
+196 E 2 caffetteria
+197 J 2 francobollo
+198 L 2 biglietto
+199 D 1 ieri
+200 B 1 nove
+201 F 2 carne di manzo
+202 F 2 latte
+203 D 1 oggi
+204 J 2 aula
+205 C 2 fratelli e sorelle
+206 D 2 l'anno scorso
+207 I 1 sgradito, che non piace
+208 H 2 tagliare
+209 H 2 indossare (parte superiore del corpo)
+210 I 1 bello; pulito
+211 N 2 chilo, chilogrammo
+212 N 3 chilometro
+213 E 1 banca
+214 D 1 venerdì
+215 B 3 nove (lettura alternativa)
+216 K 2 medicina, farmaco
+217 A 1 per favore, mi dia
+218 F 2 frutta
+219 K 2 bocca
+220 G 1 scarpe
+221 G 3 calzini
+222 L 1 paese, nazione
+223 K 2 nuvoloso (tempo)
+224 K 3 rannuvolarsi
+225 I 2 buio, scuro
+226 N 2 circa (quantità)
+227 J 2 classe
+228 N 3 grammo
+229 H 1 venire
+230 L 1 automobile
+231 I 2 nero (nome)
+232 I 1 nero
+233 C 3 agente di polizia
+234 D 2 stamattina
+235 H 2 spegnere; cancellare
+236 A 2 va bene così; no, grazie
+237 J 2 matrimonio
+238 D 1 lunedì
+239 G 3 ingresso (di casa)
+240 A 1 in salute, pieno di energia
+241 N 2 contatore per oggetti piccoli
+242 B 1 cinque
+243 N 1 lingua (suffisso)
+244 E 1 parco
+245 L 3 incrocio
+246 F 2 tè nero
+247 E 2 posto di polizia di quartiere
+248 K 2 voce
+249 G 3 cappotto
+250 F 1 caffè
+251 E 1 qui
+252 D 1 pomeriggio, p.m.
+253 D 2 il 9 del mese; nove giorni
+254 B 2 nove (cose)
+255 D 1 mattina, a.m.
+256 H 2 rispondere
+257 E 2 da questa parte, qui (cortese)
+258 E 2 da questa parte, qui (informale)
+259 G 2 bicchiere
+260 D 1 quest'anno
+261 J 1 parola; lingua
+262 C 1 bambino, figlio
+263 M 1 questo (+ nome)
+264 F 1 riso cotto; pasto
+265 J 3 fotocopiare
+266 H 2 essere in difficoltà
+267 M 1 questo
+268 N 2 verso, intorno a (tempo)
+269 D 1 questo mese
+270 D 1 questa settimana
+271 M 2 così, di questo tipo
+272 D 2 stasera
+273 M 3 su, dai; dunque
+274 N 1 … anni (età)
+275 G 2 portafoglio
+276 F 1 pesce
+277 M 2 prima; davanti
+278 K 3 sbocciare, fiorire
+279 J 3 tema, componimento
+280 H 3 aprire (l'ombrello)
+281 N 2 contatore per libri
+282 J 2 rivista
+283 F 2 zucchero
+284 I 1 freddo (clima)
+285 D 3 tra due anni
+286 N 1 signor, signora (suffisso)
+287 B 1 tre
+288 J 2 passeggiata
+289 B 1 quattro
+290 N 1 ore… (orario)
+291 F 2 sale
+292 M 2 tuttavia, però
+293 D 1 tempo; ora
+294 N 1 … ore (durata)
+295 J 1 lavoro
+296 J 2 dizionario
+297 I 1 silenzioso, tranquillo
+298 E 1 sotto
+299 B 1 sette
+300 J 1 domanda
+301 L 1 bicicletta
+302 L 3 automobile (formale)
+303 H 2 morire
+304 J 3 dizionario (termine datato)
+305 C 2 se stesso
+306 H 3 chiudersi
+307 H 1 chiudere
+308 H 3 stringere, allacciare
+309 M 2 allora, beh
+310 J 1 fotografia
+311 G 2 camicia, maglietta
+312 G 2 doccia
+313 B 1 dieci
+314 N 3 per tutto… (durata); in tutto…
+315 N 2 … settimane
+316 J 2 lezione
+317 J 2 compiti
+318 I 1 bravo, abile
+319 I 3 robusto, resistente
+320 F 2 salsa di soia
+321 E 2 mensa, trattoria
+322 H 1 sapere, conoscere
+323 I 2 bianco (nome)
+324 I 1 bianco
+325 N 1 persona di… (nazionalità)
+326 J 1 giornale
+327 D 1 mercoledì
+328 H 3 fumare; inspirare, succhiare
+329 G 3 gonna
+330 I 1 che piace, preferito
+331 N 3 passato, oltre (orario)
+332 I 2 pochi, scarso
+333 M 2 subito
+334 M 1 un po'
+335 I 2 fresco (clima)
+336 N 3 … alla volta, ciascuno
+337 G 3 stufa
+338 G 2 cucchiaio
+339 J 2 sport
+340 G 3 pantaloni
+341 H 1 abitare
+342 H 1 fare
+343 H 1 sedersi
+344 K 2 statura, altezza
+345 J 2 alunno
+346 G 3 maglione
+347 G 3 sapone
+348 G 3 completo da uomo
+349 I 2 stretto, poco spazioso
+350 B 2 zero
+351 B 1 mille
+352 D 2 il mese scorso
+353 D 2 la settimana scorsa
+354 J 1 insegnante, professore
+355 J 2 bucato
+356 M 2 tutto
+357 M 2 così, è così
+358 J 2 pulizie
+359 M 2 e poi, inoltre
+360 E 1 lì
+361 E 2 da quella parte, lì (cortese)
+362 E 2 da quella parte, lì (informale)
+363 E 1 fuori
+364 M 1 quello (+ nome), lì
+365 E 2 accanto, vicino
+366 K 2 cielo
+367 M 1 quello (lì)
+368 M 1 dopo di che, e poi
+369 M 2 allora, in tal caso
+370 N 2 contatore per veicoli e macchine
+371 J 1 università
+372 E 3 ambasciata
+373 A 1 tutto bene, nessun problema
+374 I 2 che piace moltissimo
+375 I 2 importante
+376 G 2 cucina (stanza)
+377 I 2 duro, faticoso
+378 I 1 alto; caro
+379 N 2 solo, soltanto
+380 M 1 molto, tanti
+381 L 1 taxi
+382 H 1 tirare fuori; consegnare
+383 N 2 plurale per persone (suffisso)
+384 H 2 alzarsi in piedi
+385 E 3 verticale, lunghezza
+386 E 2 edificio
+387 I 1 divertente, piacevole
+388 H 2 chiedere (un favore), ordinare
+389 F 3 tabacco, sigarette
+390 M 2 forse, probabilmente
+391 F 1 cibo
+392 F 1 mangiare
+393 F 2 uovo
+394 M 1 chi?
+395 M 2 qualcuno
+396 D 2 compleanno
+397 M 3 gradualmente
+398 I 1 piccolo
+399 I 3 piccolo (davanti a nome)
+400 I 1 vicino (aggettivo)
+401 H 2 essere diverso; essere sbagliato
+402 E 2 nei dintorni, vicino
+403 L 2 metropolitana
+404 L 2 mappa
+405 C 1 padre (il proprio)
+406 I 3 marrone
+407 G 3 ciotola da riso
+408 N 3 durante…, nel corso di…
+409 M 3 esattamente, proprio
+410 M 1 un po', un attimo
+411 D 2 il primo del mese
+412 H 1 usare
+413 H 2 stancarsi
+414 M 1 prossimo, successivo
+415 L 2 arrivare
+416 G 1 scrivania
+417 H 1 fare, creare; cucinare
+418 H 2 accendere
+419 J 3 lavorare presso
+420 I 2 noioso; insignificante
+421 I 2 freddo (al tatto)
+422 I 2 forte
+423 K 1 mano
+424 J 3 nastro (adesivo, audio)
+425 J 3 registratore a nastro
+426 G 2 tavolo
+427 H 2 uscire (di casa)
+428 J 2 lettera
+429 H 1 poter fare, riuscire
+430 E 2 uscita
+431 J 1 test, esame
+432 M 2 allora, dunque
+433 E 2 grande magazzino
+434 M 1 ma, però
+435 H 1 uscire; apparire
+436 G 1 televisione
+437 K 1 tempo (meteo)
+438 G 2 elettricità; luce
+439 L 1 treno (elettrico)
+440 J 1 telefono
+441 G 3 porta (scorrevole)
+442 N 2 grado; … volte
+443 G 2 porta (occidentale)
+444 G 1 toilette
+445 M 1 come?
+446 M 1 perché?
+447 A 1 prego, faccia pure
+448 K 2 animale
+449 A 2 grazie (informale)
+450 B 2 dieci (cose)
+451 I 2 lontano
+452 D 2 il 10 del mese; dieci giorni
+453 D 2 quando, al momento di
+454 M 1 a volte
+455 G 1 orologio
+456 M 1 dove?
+457 E 2 posto, luogo
+458 D 2 anno; età
+459 E 2 biblioteca
+460 M 2 quale (dei due)?; dove? (cortese)
+461 M 2 quale (dei due)? (informale)
+462 M 1 molto
+463 M 2 chi? (cortese)
+464 E 1 accanto, vicino di casa
+465 M 1 quale? (+ nome)
+466 H 3 volare
+467 L 2 fermarsi
+468 C 1 amico
+469 D 1 sabato
+470 K 2 uccello
+471 F 2 carne di pollo
+472 H 2 prendere
+473 H 2 scattare (una foto)
+474 M 1 quale? (fra tre o più)
+475 M 1 che tipo di?
+476 H 2 non esserci
+477 G 2 coltello
+478 E 1 dentro, in mezzo
+479 I 1 lungo
+480 K 3 fare un verso (animali)
+481 H 3 perdere (qualcosa)
+482 M 2 perché? (neutro, scritto)
+483 D 1 estate
+484 D 3 vacanze estive
+485 N 3 eccetera, e simili
+486 B 2 sette (cose)
+487 M 1 che cosa?
+488 D 2 il 7 del mese; sette giorni
+489 A 1 nome
+490 H 2 imparare (da qualcuno)
+491 H 3 mettersi in fila
+492 H 3 allineare, disporre
+493 H 1 diventare
+494 N 2 quanti…? (prefisso)
+495 B 1 due
+496 I 2 vivace, animato
+497 F 1 carne
+498 E 2 ovest
+499 N 1 giorno del mese; … giorni
+500 D 1 domenica
+501 L 2 bagaglio, pacco
+502 J 2 notizie, telegiornale
+503 G 2 giardino
+504 N 1 contatore per persone
+505 H 3 togliersi (vestiti, scarpe)
+506 I 3 tiepido (spiacevole)
+507 G 3 cravatta
+508 K 1 gatto
+509 H 1 dormire, andare a letto
+510 N 1 anno…; … anni
+511 J 2 quaderno
+512 L 3 salire, scalare
+513 F 2 bevanda
+514 F 1 bere
+515 L 1 salire (su un mezzo)
+516 K 2 dente
+517 J 2 festa
+518 A 1 sì
+519 N 2 contatore per bicchieri e tazze
+520 G 3 posacenere
+521 H 1 entrare
+522 J 3 cartolina
+523 H 3 indossare (parte inferiore, scarpe)
+524 G 2 scatola
+525 L 2 ponte
+526 F 2 bacchette
+527 H 2 cominciare (intransitivo)
+528 D 2 inizio
+529 M 2 per la prima volta
+530 H 2 correre
+531 L 1 autobus
+532 F 3 burro
+533 D 3 vent'anni (età)
+534 J 1 lavorare
+535 B 1 otto
+536 D 2 il 20 del mese; venti giorni
+537 K 1 fiore
+538 K 2 naso
+539 J 2 discorso, storia
+540 H 1 parlare
+541 C 1 madre (la propria)
+542 I 2 presto
+543 I 2 veloce
+544 D 1 primavera
+545 H 3 incollare, attaccare
+546 K 2 sereno (tempo)
+547 K 3 rasserenarsi
+548 D 1 mezz'ora, mezza
+549 D 2 sera
+550 N 2 numero… (ordine)
+551 F 1 pane
+552 G 3 fazzoletto
+553 J 2 numero (di telefono, ecc.)
+554 F 2 cena
+555 B 2 metà
+556 E 2 est
+557 N 2 contatore per animali piccoli
+558 H 3 tirare; sottrarre
+559 J 3 suonare (strumenti a corda, piano)
+560 I 2 basso
+561 L 1 aereo
+562 E 1 sinistra
+563 C 1 persona
+564 B 1 uno (cosa)
+565 D 3 un mese
+566 C 1 una persona, da solo
+567 I 2 tempo libero, libero
+568 B 1 cento
+569 E 1 ospedale
+570 K 1 malattia
+571 J 1 hiragana
+572 D 1 mezzogiorno, giorno
+573 F 2 pranzo
+574 I 2 ampio, spazioso
+575 J 3 pellicola, rullino
+576 J 3 busta
+577 E 3 piscina
+578 G 2 forchetta
+579 K 3 soffiare
+580 G 1 vestiti
+581 B 1 due (cose)
+582 F 2 carne di maiale
+583 C 1 due persone
+584 D 2 il 2 del mese; due giorni
+585 I 3 grosso, spesso
+586 D 1 inverno
+587 K 2 cadere (pioggia, neve)
+588 I 1 vecchio (di cose)
+589 N 1 … minuti
+590 J 2 frase, testo
+591 N 2 pagina
+592 I 1 poco bravo, scarso
+593 G 2 letto
+594 K 3 animale domestico
+595 G 1 stanza
+596 E 3 zona, dintorni
+597 J 1 penna
+598 J 1 studio
+599 I 1 comodo, pratico
+600 G 3 cappello
+601 J 3 penna a sfera
+602 M 2 altro
+603 G 3 tasca
+604 I 2 desiderato, che si vuole
+605 E 3 cassetta postale
+606 I 3 sottile, snello
+607 G 3 bottone, pulsante
+608 L 1 hotel
+609 J 1 libro
+610 N 2 contatore per oggetti lunghi
+611 G 3 libreria (mobile)
+612 A 1 vero, davvero
+613 N 2 contatore per oggetti piatti
+614 D 2 ogni mattina
+615 D 2 ogni mese
+616 D 2 ogni settimana
+617 D 1 ogni giorno
+618 D 2 ogni anno
+619 D 2 ogni sera
+620 E 1 davanti; prima
+621 N 2 … fa; prima di…
+622 L 2 girare, svoltare
+623 F 2 cattivo (sapore)
+624 M 1 di nuovo; inoltre
+625 M 1 ancora, non ancora
+626 E 1 città, cittadina
+627 H 1 aspettare
+628 L 2 dritto
+629 G 3 fiammifero
+630 G 2 finestra
+631 I 3 rotondo
+632 B 1 diecimila
+633 J 3 penna stilografica
+634 H 3 lucidare; lavarsi (i denti)
+635 E 1 destra
+636 I 2 corto, breve
+637 F 1 acqua
+638 E 1 negozio
+639 H 1 mostrare
+640 L 1 strada
+641 D 2 il 3 del mese; tre giorni
+642 B 1 tre (cose)
+643 I 3 verde
+644 C 2 tutti voi, signore e signori
+645 E 2 sud
+646 K 2 orecchio
+647 H 1 vedere, guardare
+648 C 1 tutti
+649 D 2 il 6 del mese; sei giorni
+650 E 2 dall'altra parte, di fronte
+651 I 1 difficile
+652 B 2 sei (cose)
+653 E 3 villaggio
+654 K 1 occhio
+655 N 2 metro
+656 G 2 occhiali
+657 M 1 già; ancora
+658 D 1 giovedì
+659 A 2 pronto? (al telefono)
+660 H 1 avere, tenere in mano
+661 M 1 di più
+662 G 2 cosa, oggetto
+663 E 3 cancello, portone
+664 J 2 problema; domanda (d'esame)
+665 N 2 negozio di… (suffisso)
+666 E 3 fruttivendolo
+667 F 1 verdura
+668 I 1 facile
+669 I 1 economico
+670 D 1 riposo, giorno libero
+671 H 1 riposarsi; assentarsi
+672 B 2 otto (cose)
+673 K 1 montagna
+674 H 3 fare (informale)
+675 D 2 tardo pomeriggio
+676 F 3 cena
+677 E 2 ufficio postale
+678 D 2 ieri sera, stanotte
+679 I 1 famoso
+680 K 1 neve
+681 M 2 lentamente, con calma
+682 D 2 l'8 del mese; otto giorni
+683 G 3 abiti occidentali
+684 M 1 spesso; bene
+685 E 2 di fianco; larghezza
+686 D 2 il 4 del mese; quattro giorni
+687 B 2 quattro (cose)
+688 H 2 chiamare
+689 H 1 leggere
+690 D 1 notte, sera
+691 I 2 debole
+692 D 1 il mese prossimo
+693 D 1 la settimana prossima
+694 D 1 l'anno prossimo
+695 G 3 radio
+696 G 3 radioregistratore
+697 I 3 splendido, notevole
+698 J 1 studente straniero (all'estero)
+699 C 2 genitori
+700 F 1 cucina, piatto
+701 L 1 viaggio
+702 B 2 zero (in kanji)
+703 G 2 frigorifero
+704 J 3 disco, vinile
+705 E 1 ristorante
+706 J 2 esercizio, pratica
+707 G 3 corridoio
+708 B 1 sei
+709 G 3 camicia (formale)
+710 I 2 giovane
+711 H 1 capire
+712 H 1 dimenticare
+713 A 1 io
+714 A 3 io (formale)
+715 H 3 consegnare, porgere
+716 L 3 attraversare
+717 I 1 cattivo

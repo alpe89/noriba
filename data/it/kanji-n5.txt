@@ -1,0 +1,79 @@
+一|uno|イチ イツ|ひと
+二|due|ニ|ふた
+三|tre|サン|み みっ
+四|quattro|シ|よ よっ よん
+五|cinque|ゴ|いつ
+六|sei|ロク|む むっ
+七|sette|シチ|なな なの
+八|otto|ハチ|や やっ よう
+九|nove|キュウ ク|ここの
+十|dieci|ジュウ|とお
+百|cento|ヒャク|
+千|mille|セン|ち
+万|diecimila|マン バン|
+円|yen; cerchio|エン|まる.い
+日|giorno; sole|ニチ ジツ|ひ
+月|mese; luna|ゲツ ガツ|つき
+火|fuoco; martedì|カ|ひ
+水|acqua; mercoledì|スイ|みず
+木|albero; giovedì|モク ボク|き
+金|oro, denaro; venerdì|キン|かね
+土|terra; sabato|ド ト|つち
+人|persona|ジン ニン|ひと
+男|uomo|ダン ナン|おとこ
+女|donna|ジョ|おんな
+子|bambino|シ|こ
+父|padre|フ|ちち
+母|madre|ボ|はは
+友|amico|ユウ|とも
+上|sopra|ジョウ|うえ あ.げる あ.がる
+下|sotto|カ ゲ|した さ.げる くだ.る
+中|dentro, in mezzo|チュウ|なか
+外|fuori|ガイ|そと ほか
+右|destra|ウ ユウ|みぎ
+左|sinistra|サ|ひだり
+前|davanti; prima|ゼン|まえ
+後|dietro; dopo|ゴ コウ|うし.ろ あと
+東|est|トウ|ひがし
+西|ovest|セイ サイ|にし
+南|sud|ナン|みなみ
+北|nord|ホク|きた
+大|grande|ダイ タイ|おお.きい
+小|piccolo|ショウ|ちい.さい こ
+高|alto; caro|コウ|たか.い
+長|lungo; capo|チョウ|なが.い
+白|bianco|ハク|しろ しろ.い
+山|montagna|サン|やま
+川|fiume|セン|かわ
+天|cielo|テン|あま
+気|spirito; aria|キ|
+雨|pioggia|ウ|あめ
+電|elettricità|デン|
+車|automobile, ruota|シャ|くるま
+本|libro; origine|ホン|もと
+年|anno|ネン|とし
+時|ora, tempo|ジ|とき
+間|intervallo, spazio|カン|あいだ ま
+半|metà|ハン|なか.ば
+午|mezzogiorno|ゴ|
+今|adesso|コン|いま
+毎|ogni|マイ|
+先|precedente; davanti|セン|さき
+何|che cosa|カ|なに なん
+名|nome|メイ|な
+国|paese|コク|くに
+学|studio|ガク|まな.ぶ
+校|scuola|コウ|
+生|vita; nascere|セイ ショウ|い.きる う.まれる
+語|lingua, parola|ゴ|かた.る
+行|andare|コウ ギョウ|い.く おこな.う
+来|venire|ライ|く.る
+出|uscire|シュツ|で.る だ.す
+入|entrare|ニュウ|はい.る い.れる
+見|vedere|ケン|み.る み.せる
+聞|ascoltare; chiedere|ブン|き.く
+読|leggere|ドク|よ.む
+書|scrivere|ショ|か.く
+話|parlare|ワ|はな.す はなし
+食|mangiare|ショク|た.べる
+休|riposare|キュウ|やす.む

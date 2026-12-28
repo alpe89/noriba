@@ -1,0 +1,126 @@
+import 'fake-indexeddb/auto'
+import { describe, expect, it } from 'vitest'
+import { createDexieStore } from '../src/adapters/dexie-store.ts'
+import { createFsrsScheduler } from '../src/adapters/fsrs-scheduler.ts'
+import { createMemoryStore } from '../src/adapters/memory-store.ts'
+import { StudyService } from '../src/application/study-service.ts'
+import { allVocab, decks, strokesOf } from '../src/content/ja/index.ts'
+import { isRomajiCorrect, listeningOptions } from '../src/domain/answer.ts'
+import { buildQueue, DAY, planToday, startOfTomorrow } from '../src/domain/session.ts'
+import { DEFAULT_SETTINGS, type CardState, type KanaItem } from '../src/domain/types.ts'
+
+const NOW = new Date(2027, 0, 10, 9, 0).getTime()
+const [hiragana, katakana, vocab, kanji] = decks as [any, any, any, any]
+const card = (id: string, patch: Partial<CardState> = {}): CardState => ({
+  id, introducedAt: NOW - 9 * DAY, due: NOW + 9 * DAY, stability: 10, difficulty: 5, scheduledDays: 9,
+  learningSteps: 0, reps: 3, lapses: 0, phase: 'review', lastReview: NOW - DAY, ...patch,
+})
+const seen = (...ds: any[]) => new Map(ds.flatMap((d) => d.items).map((i: any) => [i.id, card(i.id)]))
+
+describe('contenuti', () => {
+  it('ha id unici e le dimensioni attese', () => {
+    const ids = decks.flatMap((d) => d.items.map((i) => i.id))
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(decks.map((d) => d.items.length)).toEqual([104, 104, 716, 79])
+  })
+  it('ha i tratti per ogni kana singolo e ogni kanji', () => {
+    const chars = [...hiragana.items, ...katakana.items, ...kanji.items].map((i) => i.char).filter((c) => c.length === 1)
+    expect(chars.filter((c) => !strokesOf(c)?.length)).toEqual([])
+  })
+  it('converte bene il katakana', () => {
+    expect(katakana.items.slice(0, 5).map((i: KanaItem) => i.char).join('')).toBe('アイウエオ')
+  })
+})
+
+describe('piano di oggi', () => {
+  it('parte solo dagli hiragana, entro la quota', () => {
+    const { due, fresh } = planToday(decks, new Map(), DEFAULT_SETTINGS, NOW)
+    expect(due).toEqual([])
+    expect(fresh).toHaveLength(15)
+    expect(fresh.every((i) => i.deck === 'hiragana')).toBe(true)
+  })
+  it('chi conosce già gli hiragana passa a katakana e vocaboli senza katakana', () => {
+    const { fresh } = planToday(decks, new Map(), { ...DEFAULT_SETTINGS, knownDecks: ['hiragana'] }, NOW)
+    expect(new Set(fresh.map((i) => i.deck))).toEqual(new Set(['katakana', 'vocab']))
+    expect(fresh.some((i) => i.kind === 'vocab' && /[ァ-ヶ]/.test(i.reading))).toBe(false)
+  })
+  it('sblocca i kanji dopo entrambi i kana', () => {
+    const { fresh } = planToday(decks, seen(hiragana, katakana), DEFAULT_SETTINGS, NOW)
+    expect(new Set(fresh.map((i) => i.deck))).toEqual(new Set(['vocab', 'kanji']))
+  })
+  it('scala le carte già introdotte oggi e riparte domani', () => {
+    const cards = new Map(hiragana.items.slice(0, 15).map((i: any) => [i.id, card(i.id, { introducedAt: NOW })])) as any
+    expect(planToday(decks, cards, DEFAULT_SETTINGS, NOW).fresh).toHaveLength(0)
+    expect(planToday(decks, cards, DEFAULT_SETTINGS, NOW, 10).fresh).toHaveLength(10)
+    expect(planToday(decks, cards, DEFAULT_SETTINGS, startOfTomorrow(NOW)).fresh).toHaveLength(15)
+  })
+  it('include i ripassi di stasera ma non quelli di domani', () => {
+    const [a, b] = hiragana.items
+    const cards = new Map([[a.id, card(a.id, { due: NOW + 3_600_000 })], [b.id, card(b.id, { due: startOfTomorrow(NOW) })]])
+    expect(planToday(decks, cards, DEFAULT_SETTINGS, NOW).due.map((i) => i.id)).toEqual([a.id])
+  })
+  it('la coda contiene ogni carta una volta sola', () => {
+    const plan = { due: hiragana.items.slice(0, 7), fresh: katakana.items.slice(0, 3) }
+    expect(new Set(buildQueue(plan)).size).toBe(10)
+  })
+})
+
+describe('risposte', () => {
+  const find = (c: string) => hiragana.items.find((i: KanaItem) => i.char === c) as KanaItem
+  it('accetta le romanizzazioni alternative', () => {
+    expect(isRomajiCorrect(find('し'), ' SHI ')).toBe(true)
+    expect(isRomajiCorrect(find('し'), 'si')).toBe(true)
+    expect(isRomajiCorrect(find('し'), 'chi')).toBe(false)
+  })
+  it('propone sempre quattro opzioni distinte con quella giusta', () => {
+    for (const target of allVocab) {
+      const options = listeningOptions(target, allVocab)
+      expect(options).toContain(target)
+      expect(new Set(options.map((o) => o.it)).size).toBe(4)
+      expect(new Set(options.map((o) => o.reading)).size).toBe(4)
+    }
+  })
+})
+
+describe.each([
+  ['memoria', async () => createMemoryStore()],
+  ['IndexedDB', () => createDexieStore(`t${Math.random()}`)],
+])('servizio con store %s', (_, makeStore) => {
+  it('salva, annulla e ricarica', async () => {
+    let now = NOW
+    const store = await makeStore()
+    const service = new StudyService(store, createFsrsScheduler(), () => now)
+    await service.init()
+    const id = hiragana.items[0].id
+    const one = await service.answer(id, 'good')
+    expect(one.phase).toBe('learning')
+    now = one.due
+    const two = await service.answer(id, 'good')
+    expect(two.phase).toBe('review')
+    expect(two.due - now).toBeGreaterThanOrEqual(DAY)
+    expect(await service.undo()).toBe(id)
+    expect(service.getSnapshot().cards.get(id)).toEqual(one)
+    expect(await service.undo()).toBeUndefined()
+
+    await service.updateSettings({ newPerDay: 5 })
+    const again = new StudyService(store, createFsrsScheduler(), () => now)
+    await again.init()
+    expect(again.getSnapshot().cards.get(id)).toEqual(one)
+    expect(again.getSnapshot().settings.newPerDay).toBe(5)
+    expect(await store.allReviews()).toHaveLength(1)
+  })
+  it('importare un backup vecchio non sovrascrive progressi più recenti', async () => {
+    let now = NOW
+    const service = new StudyService(await makeStore(), createFsrsScheduler(), () => now)
+    const [a, b] = hiragana.items
+    await service.answer(a.id, 'good')
+    await service.answer(b.id, 'good')
+    const backup = await service.exportBackup()
+    now += DAY
+    const newer = await service.answer(a.id, 'easy')
+    expect(await service.importBackup(backup)).toBe(2)
+    expect(service.getSnapshot().cards.get(a.id)).toEqual(newer)
+    await expect(service.importBackup('{"app":"altro"}')).rejects.toThrow('Noriba')
+    await expect(service.importBackup('ciao')).rejects.toThrow('valido')
+  })
+})
