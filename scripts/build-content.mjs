@@ -3,6 +3,7 @@
 // I tratti vengono scaricati da KanjiVG solo se mancano nel file già generato.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { hiraganaChars, katakanaChars } from '../src/content/ja/kana.ts'
+import { toRomaji } from '../src/content/ja/romaji.ts'
 
 const OUT = 'src/content/ja/generated'
 mkdirSync(OUT, { recursive: true })
@@ -79,6 +80,52 @@ const kanji = lines('data/it/kanji-n5.txt').map((line) => {
   return { id: `ja:kanji:${char}`, char, it, on: split(on), kun: split(kun), examples }
 })
 
+// Token: `漢字[かな]{romaji}=glossa`. L'asterisco davanti segna una particella.
+function parseToken(raw) {
+  const [body, gloss] = raw.split('=')
+  const m = body.match(/^(\*?)([^[{]+)(?:\[([^\]]+)\])?(?:\{([^}]+)\})?$/)
+  if (!m) throw new Error(`Token non valido: ${raw}`)
+  const [, star, text, reading, romaji] = m
+  if (/\p{Script=Han}/u.test(text) && !reading) throw new Error(`Manca la lettura: ${raw}`)
+  const kana = reading ?? text.replace(/[。、]$/, '')
+  const pause = text.endsWith('。') ? '.' : text.endsWith('、') ? ',' : ''
+  return { text, kana, romaji: (romaji ?? toRomaji(kana, star === '*')) + pause, ...(gloss && { gloss }) }
+}
+// Le glosse possono contenere spazi: un token nuovo inizia solo dove c'è del giapponese.
+const JA = '[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}]'
+const parseTokens = (s) => s.trim().split(new RegExp(` (?=\\*?${JA})`, 'u')).map(parseToken)
+const sections = (file) =>
+  readFileSync(file, 'utf8').trim().split(/^# /m).slice(1).map((block) => {
+    const [head, ...body] = block.trim().split('\n')
+    const [id, title, goal] = head.split(' | ')
+    return { id, title, goal, body }
+  })
+
+const phrases = []
+const lessons = sections('data/it/lessons.txt').map(({ body, ...lesson }) => {
+  const grammar = body.filter((l) => l.startsWith('> ')).map((l) => {
+    const [title, text] = l.slice(2).split(' :: ')
+    return { title, text }
+  })
+  for (const line of body.filter((l) => l.startsWith('- '))) {
+    const [it, ja] = line.slice(2).split(' | ')
+    const tokens = parseTokens(ja)
+    if (tokens.some((t) => !t.gloss)) throw new Error(`Manca una glossa: ${line}`)
+    const id = `ja:phrase:${tokens.map((t) => t.text).join('')}`
+    if (phrases.some((p) => p.id === id)) throw new Error(`Frase doppia: ${id}`)
+    phrases.push({ id, lesson: lesson.id, it, tokens })
+  }
+  return { ...lesson, grammar }
+})
+const dialogues = sections('data/it/dialogues.txt').map(({ body, goal: scene, ...d }) => ({
+  ...d,
+  scene,
+  lines: body.map((line) => {
+    const [it, ja] = line.slice(2).split(' | ')
+    return { mine: line.startsWith('>'), it, tokens: parseTokens(ja) }
+  }),
+}))
+
 const strokesFile = `${OUT}/strokes.json`
 const strokes = existsSync(strokesFile) ? JSON.parse(readFileSync(strokesFile, 'utf8')) : {}
 const wanted = [...hiraganaChars, ...katakanaChars, ...kanji.map((k) => k.char)].filter((c) => [...c].length === 1)
@@ -94,5 +141,8 @@ const write = (name, items) =>
   writeFileSync(`${OUT}/${name}.json`, '[\n' + items.map((x) => JSON.stringify(x)).join(',\n') + '\n]\n')
 write('vocab', vocab)
 write('kanji', kanji)
+write('lessons', lessons)
+write('phrases', phrases)
+write('dialogues', dialogues)
 writeFileSync(strokesFile, '{\n' + wanted.map((c) => `${JSON.stringify(c)}:${JSON.stringify(strokes[c])}`).join(',\n') + '\n}\n')
-console.log({ vocab: vocab.length, kanji: kanji.length, strokes: wanted.length })
+console.log({ vocab: vocab.length, kanji: kanji.length, lessons: lessons.length, phrases: phrases.length, dialogues: dialogues.length, strokes: wanted.length })

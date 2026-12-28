@@ -36,6 +36,7 @@ export function Listening() {
 
   return (
     <div className="wrap page">
+      <a className="link" href="#parla">Parla</a>
       <h1>Ascolto</h1>
       <p className="lead">
         Senti una parola, scegli il significato. All'esame l'ascolto ha una soglia minima sua: 19 punti su 60.

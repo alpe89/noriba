@@ -54,6 +54,13 @@ export function SettingsScreen() {
       </label>
       <label className="check">
         <input
+          type="checkbox" id="romaji-frasi" checked={settings.showRomaji}
+          onChange={(e) => service.updateSettings({ showRomaji: e.target.checked })}
+        />
+        Mostra il romaji nelle frasi
+      </label>
+      <label className="check">
+        <input
           type="checkbox" id="voce" checked={settings.autoSpeak}
           onChange={(e) => service.updateSettings({ autoSpeak: e.target.checked })}
         />
@@ -87,8 +94,8 @@ export function SettingsScreen() {
       <p className="note">
         Il JLPT non pubblica liste ufficiali: vocaboli e kanji N5 seguono quelle di Jonathan Waller (tanos.co.uk, CC BY),
         tramite open-anki-jlpt-decks. Letture dei kanji verificate su KANJIDIC dell'EDRDG (CC BY-SA 4.0). Tratti di
-        KanjiVG, Ulrich Apel (CC BY-SA 3.0). Le traduzioni italiane sono state scritte da un'IA e non riviste da un
-        madrelingua: se una non ti torna, controllala.
+        KanjiVG, Ulrich Apel (CC BY-SA 3.0). Traduzioni, spiegazioni, frasi e dialoghi sono
+        stati scritti da un'IA e non rivisti da un madrelingua: se qualcosa non ti torna, controllalo.
       </p>
     </div>
   )

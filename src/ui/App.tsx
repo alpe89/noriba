@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { DialogueScreen, Speak } from './Speak.tsx'
+import { Grammar, LessonScreen } from './Grammar.tsx'
 import { Home } from './Home.tsx'
 import { Lists } from './Lists.tsx'
 import { Listening } from './Listening.tsx'
@@ -7,16 +9,21 @@ import { Study } from './Study.tsx'
 
 const TABS = [
   { id: 'oggi', label: 'Oggi', native: '今日' },
-  { id: 'ascolto', label: 'Ascolto', native: '聴解' },
+  { id: 'parla', label: 'Parla', native: '会話' },
+  { id: 'grammatica', label: 'Grammatica', native: '文法' },
   { id: 'elenchi', label: 'Elenchi', native: '一覧' },
   { id: 'opzioni', label: 'Opzioni', native: '設定' },
 ] as const
-type Route = (typeof TABS)[number]['id'] | 'studio'
 
-const readRoute = (): Route => {
+const readRoute = () => {
   const hash = location.hash.slice(1)
-  return hash === 'studio' || TABS.some((t) => t.id === hash) ? (hash as Route) : 'oggi'
+  const known = ['studio', 'ascolto', ...TABS.map((t) => t.id)].includes(hash)
+  return known || /^(lezione|dialogo)-/.test(hash) ? hash : 'oggi'
 }
+
+/** La scheda da evidenziare quando si è in una pagina interna. */
+const tabOf = (route: string) =>
+  route.startsWith('lezione-') ? 'grammatica' : route.startsWith('dialogo-') || route === 'ascolto' ? 'parla' : route
 
 export function App() {
   const [route, setRoute] = useState(readRoute)
@@ -34,13 +41,17 @@ export function App() {
     <>
       <main>
         {route === 'oggi' && <Home />}
+        {route === 'parla' && <Speak />}
+        {route.startsWith('dialogo-') && <DialogueScreen key={route} id={route.slice(8)} />}
+        {route === 'grammatica' && <Grammar />}
+        {route.startsWith('lezione-') && <LessonScreen id={route.slice(8)} />}
         {route === 'ascolto' && <Listening />}
         {route === 'elenchi' && <Lists />}
         {route === 'opzioni' && <SettingsScreen />}
       </main>
       <nav className="tabs" aria-label="Sezioni">
         {TABS.map((t) => (
-          <a key={t.id} href={`#${t.id}`} aria-current={route === t.id ? 'page' : undefined}>
+          <a key={t.id} href={`#${t.id}`} aria-current={tabOf(route) === t.id ? 'page' : undefined}>
             <span lang="ja" aria-hidden="true">{t.native}</span>
             {t.label}
           </a>

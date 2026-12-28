@@ -6,20 +6,22 @@ import { useApp } from './context.ts'
 const text = (i: StudyItem) =>
   i.kind === 'kana' ? `${i.char} ${i.accepted.join(' ')}`
   : i.kind === 'vocab' ? `${i.word} ${i.reading} ${i.it}`
+  : i.kind === 'phrase' ? i.it
   : `${i.char} ${i.it} ${i.on.join(' ')} ${i.kun.join(' ').replaceAll('.', '')}`
 
 export function Lists() {
   const { cards, speaker } = useApp()
   const [deckId, setDeckId] = useState<DeckId>('hiragana')
   const [query, setQuery] = useState('')
-  const deck = decks.find((d) => d.id === deckId)!
+  const lists = decks.filter((d) => d.id !== 'phrases')
+  const deck = lists.find((d) => d.id === deckId)!
   const q = query.trim().toLowerCase()
   const items = q ? deck.items.filter((i) => text(i).toLowerCase().includes(q)) : deck.items
   return (
     <div className="wrap page">
       <h1>Elenchi</h1>
       <div className="chips" role="group" aria-label="Mazzo">
-        {decks.map((d) => (
+        {lists.map((d) => (
           <button type="button" key={d.id} data-line={d.id} aria-pressed={d.id === deckId} onClick={() => setDeckId(d.id)}>
             {d.name}
           </button>
@@ -42,7 +44,7 @@ export function Lists() {
         </ul>
       ) : (
         <ul className="tiles" data-line={deckId}>
-          {items.map((i) => i.kind !== 'vocab' && (
+          {items.map((i) => (i.kind === 'kana' || i.kind === 'kanji') && (
             <li key={i.id}>
               <button type="button" data-seen={cards.has(i.id) || undefined} onClick={() => speaker.speak(i.char)}>
                 <b lang="ja">{i.char}</b>

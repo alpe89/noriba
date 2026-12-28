@@ -9,9 +9,12 @@ export function Home() {
   const { cards, settings, service, persistent } = useApp()
   const now = Date.now()
   const { due, fresh } = planToday(decks, cards, settings, now)
-  const covered = decks.map((d) => isDeckCovered(d, cards, settings))
+  const line = decks.filter((d) => d.id !== 'phrases')
+  const phrases = decks.find((d) => d.id === 'phrases')!
+  const spoken = deckProgress(phrases, cards)
+  const covered = line.map((d) => isDeckCovered(d, cards, settings))
   const at = Math.max(0, covered.indexOf(false))
-  const here = decks[at]!
+  const here = line[at]!
   const remaining = decks
     .filter((d) => !settings.knownDecks.includes(d.id))
     .reduce((n, d) => n + d.items.filter((i) => !cards.has(i.id)).length, 0)
@@ -29,8 +32,8 @@ export function Home() {
     <>
       <Sign
         deck={here.id}
-        left={at > 0 ? decks[at - 1]!.name : 'Partenza'}
-        right={decks[at + 1]?.name ?? 'JLPT N5'}
+        left={at > 0 ? line[at - 1]!.name : 'Partenza'}
+        right={line[at + 1]?.name ?? 'JLPT N5'}
       >
         <h1 lang="ja">{here.native}</h1>
         <p>{here.name}</p>
@@ -50,9 +53,18 @@ export function Home() {
           <p className="warn">Questo browser non permette di salvare: i progressi si perdono chiudendo la pagina.</p>
         )}
 
+        <h2>Parla da subito</h2>
+        <p>
+          Frasi già viste: {spoken.seen} su {spoken.total}. Entrano nello studio di ogni giorno, anche prima di saper leggere.
+        </p>
+        <div className="pair links">
+          <a className="secondary" href="#parla">Prova un dialogo</a>
+          <a className="secondary" href="#grammatica">Grammatica</a>
+        </div>
+
         <h2>La linea per l'N5</h2>
         <ol className="line">
-          {decks.map((d) => {
+          {line.map((d) => {
             const p = deckProgress(d, cards)
             const known = settings.knownDecks.includes(d.id)
             return (
@@ -78,7 +90,7 @@ export function Home() {
           <p className="note">
             Con {settings.newPerDay} carte nuove al giorno le vedi tutte entro il{' '}
             {arrival.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}.
-            Mancano ancora grammatica e lettura, che all'esame pesano: per ora studiale a parte.
+            Manca ancora la lettura di testi, che all'esame pesa: per ora esercitala a parte.
           </p>
         )}
       </div>

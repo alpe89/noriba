@@ -1,0 +1,91 @@
+# presentarsi | Primo incontro | Una vicina di posto sul treno ti rivolge la parola.
+< Buongiorno. Mi chiamo Satō. | こんにちは。{konnichiwa} 佐藤[さとう] です
+> Piacere, sono Marco. | はじめまして。 マルコ です
+< Da dove viene? | どちら *から 来ました[きました] か
+> Vengo dall'Italia. | イタリア *から 来ました[きました]
+< Che lavoro fa? | お仕事[おしごと] *は 何[なん] です か
+> Faccio l'impiegato. | 会社員[かいしゃいん] です
+< È bravo in giapponese! | 日本語[にほんご] *が 上手[じょうず] です ね
+> No, no, non ancora. | いいえ、 まだまだ です
+< Piacere di averla conosciuta. | よろしく お願いします[おねがいします]
+> Il piacere è mio. | こちら *こそ、 よろしく お願いします[おねがいします]
+
+# comestai | Per strada | Incontri un conoscente vicino all'hotel.
+< Ciao Marco, da quanto tempo! | マルコさん、 お久しぶり[おひさしぶり] です
+> Da quanto tempo! Come sta? | お久しぶり[おひさしぶり] です。 お元気[おげんき] です か
+< Sto bene. E lei, Marco? | 元気[げんき] です。 マルコさん *は
+> Sì, sto bene. | はい、 元気[げんき] です
+< Dove va? | どこ *に 行きます[いきます] か
+> Vado alla stazione. | 駅[えき] *に 行きます[いきます]
+< Capisco. Faccia attenzione. | そう です か。 気[き] *を つけて ください
+> Grazie mille. A domani. | ありがとう ございます。 また 明日[あした]
+
+# konbini | Alla cassa del konbini | Compri un bento e dell'acqua.
+< Benvenuto. | いらっしゃいませ
+> Mi scusi, quanto costa questo? | すみません、 これ *は いくら です か
+< Sono 500 yen. | 五百円[ごひゃくえん] です
+> Allora prendo questo. | じゃあ、 これ *を ください
+< Lo riscaldo? | 温めます[あたためます] か
+> Sì, per favore. | はい、 お願いします[おねがいします]
+< Le serve una busta? | 袋[ふくろ] *は いります か
+> No, va bene così. | いいえ、 大丈夫[だいじょうぶ] です
+< Ha la carta punti? | ポイントカード *は お持ち[おもち] です か
+> No, non ce l'ho. | いいえ、 ありません
+< Grazie mille. | ありがとう ございました
+
+# ristorante | A cena in un ristorante | Siete in tre, uno è un bambino.
+< Benvenuti. Quanti siete? | いらっしゃいませ。 何名様[なんめいさま] です か
+> Siamo in tre. | 三人[さんにん] です
+< Da questa parte, prego. | こちら *へ どうぞ
+> Mi scusi, avete un seggiolone? | すみません、 子供用[こどもよう] *の 椅子[いす] *は あります か
+< Sì, certo. Avete deciso cosa ordinare? | はい、 ございます。 ご注文[ごちゅうもん] *は お決まり[おきまり] です か
+> Che cosa mi consiglia? | おすすめ *は 何[なん] です か
+< Il consigliato è il ramen. | おすすめ *は ラーメン です
+> Allora due ramen, per favore. | じゃあ、 ラーメン *を ふたつ ください
+< E da bere? | お飲み物[おのみもの] *は
+> Acqua, per favore. | お水[おみず] *を お願いします[おねがいします]
+< Certamente. | かしこまりました
+> Il conto, per favore. | お会計[おかいけい] お願いします[おねがいします]
+
+# indicazioni | Cercare la stazione | Ti sei perso e fermi un passante.
+> Mi scusi. | すみません
+< Sì, mi dica. | はい、 何[なん] です か
+> Dov'è la stazione? | 駅[えき] *は どこ です か
+< Vada dritto e giri a destra. | まっすぐ 行って、[いって] 右[みぎ] *に 曲がって[まがって] ください
+> Mi scusi, ancora una volta, per favore. | すみません、 もう 一度[いちど] お願いします[おねがいします]
+< Dritto, poi a destra. | まっすぐ 行って、[いって] 右[みぎ] です
+> È lontano? | 遠い[とおい] です か
+< No, circa cinque minuti a piedi. | いいえ、 歩いて[あるいて] 五分[ごふん] くらい です
+> Ho capito. Grazie mille. | わかりました。 ありがとう ございます
+
+# treno | In stazione | Vuoi essere sicuro di salire sul treno giusto.
+> Mi scusi, questo treno va a Shibuya? | すみません、 この 電車[でんしゃ] *は 渋谷[しぶや] *に 行きます[いきます] か
+< No, non ci va. | いいえ、 行きません[いきません]
+> Qual è il treno per Shibuya? | 渋谷[しぶや] *に 行く[いく] 電車[でんしゃ] *は どれ です か
+< È il binario 2. | 二番線[にばんせん] です
+> Quanto ci vuole? | どのくらい かかります か
+< Ci vogliono circa venti minuti. | 二十分[にじゅっぷん] くらい かかります
+> Capito. Mi è stato d'aiuto. | わかりました。 助かりました[たすかりました]
+
+# hotel | Arrivo in hotel | Fai il check-in.
+< Benvenuto. | いらっしゃいませ
+> Ho prenotato, sono Marco. | 予約[よやく] *を しました。 マルコ です
+< Il passaporto, per favore. | パスポート *を お願いします[おねがいします]
+> Sì, prego. | はい、 どうぞ
+< La sua camera è la 305. | お部屋[おへや] *は 三百五[さんびゃくご] です
+> A che ora è la colazione? | 朝ごはん[あさごはん] *は 何時[なんじ] です か
+< Dalle sette alle dieci. | 七時[しちじ] *から 十時[じゅうじ] *まで です
+> Posso lasciare qui i bagagli? | ここ *に 荷物[にもつ] *を 置いて[おいて] *も いい です か
+< Sì, prego. | はい、 どうぞ
+
+# farmacia | In farmacia | Il bambino non sta bene.
+< Come posso aiutarla? | どう しました か
+> Il bambino ha la febbre. | 子供[こども] *は 熱[ねつ] *が あります
+< Quanti anni ha? | 何歳[なんさい] です か
+> Ha cinque anni. | 五歳[ごさい] です
+< Ha allergie? | アレルギー *は あります か
+> Sì, è allergico alle uova. | はい、 卵[たまご] アレルギー *が あります
+< Allora questa medicina, prego. | じゃあ、 この 薬[くすり] *を どうぞ
+> Quante volte al giorno la prende? | 一日[いちにち] *に 何回[なんかい] 飲みます[のみます] か
+< Tre volte al giorno. | 一日[いちにち] *に 三回[さんかい] です
+> Grazie mille. | ありがとう ございます

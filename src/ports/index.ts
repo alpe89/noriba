@@ -14,6 +14,13 @@ export interface ReviewStore {
   importAll(cards: CardState[], reviews: ReviewEntry[]): Promise<void>
 }
 
+export interface Recognizer {
+  readonly available: boolean
+  /** Ascolta una frase e restituisce la trascrizione, vuota se non ha sentito nulla. */
+  listen(): Promise<string>
+  stop(): void
+}
+
 export interface Speaker {
   /** false se il dispositivo non ha una voce giapponese. */
   available(): Promise<boolean>

@@ -2,7 +2,8 @@
 
 PWA per studiare giapponese verso il JLPT, partendo da zero. *Noriba* è il punto da cui si sale sul treno.
 
-Il primo tratto copre l'N5: 208 kana, 716 vocaboli con traduzione italiana, 79 kanji. Le carte tornano con la
+Il primo tratto copre l'N5: 208 kana, 716 vocaboli con traduzione italiana, 79 kanji, 27 lezioni di grammatica con 162
+frasi da comporre e dire ad alta voce, 8 dialoghi (konbini, ristorante, stazione e altri). Le carte tornano con la
 ripetizione spaziata [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Funziona offline e i progressi restano
 sul dispositivo.
 
@@ -24,9 +25,9 @@ Esagonale, con le dipendenze che puntano verso il dominio.
 | Cartella | Contenuto |
 | --- | --- |
 | `src/domain` | Regole pure: piano del giorno, coda, risposte, unione dei backup |
-| `src/ports` | Interfacce verso l'esterno: `Scheduler`, `ReviewStore`, `Speaker` |
+| `src/ports` | Interfacce verso l'esterno: `Scheduler`, `ReviewStore`, `Speaker`, `Recognizer` |
 | `src/application` | `StudyService`, i casi d'uso |
-| `src/adapters` | FSRS, IndexedDB (Dexie), memoria, sintesi vocale del browser |
+| `src/adapters` | FSRS, IndexedDB (Dexie), memoria, sintesi e riconoscimento vocale del browser |
 | `src/content/ja` | Mazzi giapponesi |
 | `src/ui` | Schermate React |
 
@@ -38,11 +39,15 @@ Solo `src/main.tsx` conosce gli adapter concreti. Un backend di sincronizzazione
 modifica `data/it/*.txt` e rilancia il comando, senza toccare i JSON. Nei vocaboli ogni riga è
 `indice tema priorità traduzione`, dove l'indice è la riga di `data/source/n5.csv` a partire da 0.
 
-Le traduzioni italiane sono state scritte da un'IA e non sono state riviste da un madrelingua.
+In `lessons.txt` e `dialogues.txt` ogni parola è `漢字[かな]{romaji}=glossa`; lettura e romaji si scrivono solo quando
+servono, l'asterisco davanti segna una particella (`*は` si legge wa).
+
+Traduzioni, spiegazioni, frasi e dialoghi sono stati scritti da un'IA e non sono stati rivisti da un madrelingua.
 
 ## Limiti noti
 
-- Mancano grammatica e lettura, che fanno parte dell'esame.
+- Manca la lettura di testi, che fa parte dell'esame.
+- «Dillo al microfono» usa il riconoscimento vocale del browser, che invia l'audio a Google o Apple. Non dà voti.
 - Nessuna sincronizzazione tra dispositivi: c'è un backup da esportare e importare.
 - L'audio usa la voce giapponese del dispositivo, quando c'è.
 

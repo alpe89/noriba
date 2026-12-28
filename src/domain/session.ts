@@ -23,22 +23,22 @@ export function isDeckCovered(deck: Deck, cards: Cards, settings: Settings): boo
 }
 
 /**
- * Le prossime carte nuove. I mazzi sbloccati si alternano, così vocaboli e kanji
- * avanzano insieme invece che uno dopo l'altro.
+ * Le prossime carte nuove. I mazzi sbloccati si alternano secondo il loro peso, così
+ * frasi, kana, vocaboli e kanji avanzano insieme invece che uno dopo l'altro.
  */
 export function pickNew(decks: Deck[], cards: Cards, settings: Settings, limit: number): StudyItem[] {
   const covered = new Set<DeckId>(decks.filter((d) => isDeckCovered(d, cards, settings)).map((d) => d.id))
   const queues = decks
     .filter((d) => !settings.knownDecks.includes(d.id))
-    .map((d) => d.items.filter((i) => !cards.has(i.id) && i.requires.every((r) => covered.has(r))))
+    .map((d) => ({
+      weight: d.weight,
+      items: d.items.filter((i) => !cards.has(i.id) && i.requires.every((r) => covered.has(r))),
+    }))
   const picked: StudyItem[] = []
-  for (let round = 0; picked.length < limit && queues.some((q) => round < q.length); round++) {
-    for (const q of queues) {
-      const item = q[round]
-      if (item && picked.length < limit) picked.push(item)
-    }
+  while (picked.length < limit && queues.some((q) => q.items.length)) {
+    for (const q of queues) picked.push(...q.items.splice(0, q.weight))
   }
-  return picked
+  return picked.slice(0, limit)
 }
 
 export function introducedToday(cards: Cards, now: number): number {

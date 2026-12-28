@@ -1,0 +1,268 @@
+# saluti | Primi contatti | Salutare, ringraziare, scusarti e attirare l'attenzione.
+> Livelli di cortesia :: Con chi non conosci usa le forme che finiscono in です e ます. La prima parola gentile da avere pronta è すみません: vale come «mi scusi» e, per piccoli favori, anche come «grazie».
+- Buongiorno. (al mattino) | おはようございます=buongiorno
+- Buongiorno. (di giorno) | こんにちは{konnichiwa}=buongiorno
+- Buonasera. | こんばんは{konbanwa}=buonasera
+- Mi scusi. | すみません=mi scusi
+- Grazie mille. | ありがとう=grazie ございます=forma cortese
+- Arrivederci. | さようなら=arrivederci
+
+# presentarsi | Presentarti | Dire chi sei, da dove vieni e che lavoro fai.
+> A は B です :: «A è B». は segna l'argomento della frase e si legge wa. です chiude la frase, si pronuncia quasi «des» e non cambia con la persona. L'argomento, se è chiaro, si omette: マルコです basta.
+> Il の che collega :: B の A vuol dire «A di B»: prima chi possiede, poi la cosa. イタリアの会社 è «un'azienda italiana».
+- Piacere. (al primo incontro) | はじめまして=piacere di conoscerla
+- Io sono Marco. (metti il tuo nome) | 私[わたし]=io *は=argomento マルコ=Marco です=essere
+- Vengo dall'Italia. | イタリア=Italia *から=da 来ました[きました]=sono venuto
+- Sono italiano. | イタリア人[いたりあじん]=italiano です=essere
+- Faccio l'impiegato. | 会社員[かいしゃいん]=impiegato です=essere
+- Piacere di conoscerla. (chiude la presentazione) | よろしく=bene, con favore お願いします[おねがいします]=la prego
+
+# aiuto | Quando non capisci | Tenere viva la conversazione anche con poche parole.
+> お願いします e ください :: Entrambi chiedono qualcosa. お願いします segue un nome o un avverbio («… per favore»), ください segue una cosa o un verbo in forma て.
+> Negare con ません :: Un verbo in ます diventa negativo con ません: わかります «capisco», わかりません «non capisco».
+- Non capisco. | わかりません=non capisco
+- Ancora una volta, per favore. | もう=ancora 一度[いちど]=una volta お願いします[おねがいします]=per favore
+- Parli lentamente, per favore. | ゆっくり=lentamente 話して[はなして]=parlare ください=per favore
+- Parlo un po' di giapponese. | 日本語[にほんご]=giapponese *が=ciò che si sa 少し[すこし]=un po' できます=so fare
+- Capisce l'inglese? | 英語[えいご]=inglese *が=ciò che si capisce わかります=capire か=domanda
+- Come si dice in giapponese? | 日本語[にほんご]=giapponese *で=in 何[なん]=come *と=citazione 言います[いいます]=dire か=domanda
+
+# comestai | Come stai? | Chiedere e rispondere come va.
+> Domande con か :: Metti か in fondo e la frase diventa una domanda. L'ordine delle parole non cambia: 元気です «sto bene», 元気ですか «stai bene?».
+> お di cortesia :: お davanti ad alcune parole è rispetto verso l'altro: お元気ですか. Parlando di te si toglie: 元気です.
+- Come sta? | お元気[おげんき]=in salute です=essere か=domanda
+- Sì, sto bene. | はい=sì 元気[げんき]=in salute です=essere
+- E Lei, signor Tanaka? | 田中さん[たなかさん]=signor Tanaka *は=argomento
+- Sono un po' stanco. | ちょっと=un po' 疲れました[つかれました]=mi sono stancato
+- Oggi fa caldo, vero? | 今日[きょう]=oggi *は=argomento 暑い[あつい]=caldo です=essere ね=vero?
+- Da quanto tempo! | お久しぶり[おひさしぶり]=da molto tempo です=essere
+
+# questo | Questo e quello | Indicare le cose e chiedere che cosa sono.
+> これ, それ, あれ :: これ è vicino a me, それ vicino a te, あれ lontano da entrambi. Davanti a un nome diventano この, その, あの: この本 «questo libro».
+> じゃありません :: Il negativo di です. 肉じゃありません «non è carne». Nello scritto trovi ではありません.
+- Che cos'è questo? | これ=questo *は=argomento 何[なん]=che cosa です=essere か=domanda
+- Questo è pesce. | これ=questo *は=argomento 魚[さかな]=pesce です=essere
+- Non è carne. | 肉[にく]=carne じゃありません{ja arimasen}=non essere
+- Di chi è quell'ombrello? | その=quel 傘[かさ]=ombrello *は=argomento 誰[だれ]=chi *の=di です=essere か=domanda
+- È mio. | 私[わたし]=io *の=di です=essere
+- Questo libro è interessante. | この=questo 本[ほん]=libro *は=argomento 面白い[おもしろい]=interessante です=essere
+
+# konbini | Al konbini | Chiedere il prezzo e comprare.
+> Prezzi con いくら :: «Quanto costa?» è いくらですか. La risposta è un numero più 円, letto en: 五百円 «500 yen».
+> を segna l'oggetto :: を si legge o e segue ciò che prendi, compri o mangi: 水をください «acqua, per favore».
+- Quanto costa questo? | これ=questo *は=argomento いくら=quanto です=essere か=domanda
+- Sono 500 yen. | 五百円[ごひゃくえん]=500 yen です=essere
+- Prendo questo, per favore. | これ=questo *を=oggetto ください=per favore
+- Una busta, per favore. | 袋[ふくろ]=busta *を=oggetto お願いします[おねがいします]=per favore
+- Non mi serve la busta. | 袋[ふくろ]=busta *は=argomento いりません=non servire
+- Posso usare la carta? | カード=carta *は=argomento 使えます[つかえます]=si può usare か=domanda
+
+# ristorante | Al ristorante | Entrare, ordinare e pagare.
+> Contare le cose :: Per ordinare usa ひとつ, ふたつ, みっつ. Il numero va dopo を, senza particella: ラーメンをふたつ «due ramen».
+> と unisce i nomi :: と è la «e» tra due cose: 水とお茶 «acqua e tè». Non unisce le frasi.
+- Siamo in tre. | 三人[さんにん]=tre persone です=essere
+- Il menù, per favore. | メニュー=menù *を=oggetto お願いします[おねがいします]=per favore
+- Due ramen, per favore. | ラーメン=ramen *を=oggetto ふたつ=due ください=per favore
+- Acqua e tè, per favore. | お水[おみず]=acqua *と=e お茶[おちゃ]=tè *を=oggetto ください=per favore
+- Che cosa mi consiglia? | おすすめ=consigliato *は=argomento 何[なん]=che cosa です=essere か=domanda
+- Il conto, per favore. | お会計[おかいけい]=conto お願いします[おねがいします]=per favore
+
+# dove | Dov'è? | Trovare un posto e capire la risposta.
+> あります e います :: «C'è» si dice in due modi: あります per le cose, います per persone e animali. Il luogo prende に, ciò che c'è prende が.
+> ここ, そこ, あそこ, どこ :: Qui, lì, laggiù, dove. È la stessa serie こ, そ, あ, ど di これ e それ.
+- Dov'è il bagno? | トイレ=bagno *は=argomento どこ=dove です=essere か=domanda
+- È laggiù. | あそこ=laggiù です=essere
+- C'è un konbini qui vicino? | 近く[ちかく]=vicinanze *に=in コンビニ=konbini *が=soggetto あります=esserci か=domanda
+- La stazione è a destra. | 駅[えき]=stazione *は=argomento 右[みぎ]=destra です=essere
+- C'è un gatto sotto il tavolo. | テーブル=tavolo *の=di 下[した]=sotto *に=in 猫[ねこ]=gatto *が=soggetto います=esserci
+- Vada dritto, per favore. | まっすぐ=dritto 行って[いって]=andare ください=per favore
+
+# dovevai | Dove vai? | Parlare di spostamenti e mezzi.
+> に e へ per la meta :: Con andare, venire e tornare la meta prende に oppure へ, che qui si legge e: 駅に行きます, 駅へ行きます.
+> で per il mezzo :: で dice con che cosa fai l'azione: 電車で «in treno». A piedi è 歩いて, senza で.
+- Dove va? | どこ=dove *に=verso 行きます[いきます]=andare か=domanda
+- Vado alla stazione. | 駅[えき]=stazione *に=verso 行きます[いきます]=andare
+- Torno in hotel. | ホテル=hotel *に=verso 帰ります[かえります]=tornare
+- Vado a Kyoto in treno. | 電車[でんしゃ]=treno *で=con 京都[きょうと]=Kyoto *に=verso 行きます[いきます]=andare
+- Questo treno va a Shibuya? | この=questo 電車[でんしゃ]=treno *は=argomento 渋谷[しぶや]=Shibuya *に=verso 行きます[いきます]=andare か=domanda
+- Fino all'aeroporto, per favore. (in taxi) | 空港[くうこう]=aeroporto *まで=fino a お願いします[おねがいします]=per favore
+
+# verbi | Cosa fai di solito | Raccontare la tua giornata.
+> La forma ます :: Vale per presente, abitudine e futuro: 食べます è «mangio» e «mangerò». Il verbo sta sempre in fondo.
+> で per il luogo dell'azione :: Dove fai qualcosa prende で: 家で食べます. Dove qualcosa si trova prende に: 家にあります.
+- Bevo un caffè ogni mattina. | 毎朝[まいあさ]=ogni mattina コーヒー=caffè *を=oggetto 飲みます[のみます]=bere
+- Studio giapponese a casa. | 家[いえ]=casa *で=in 日本語[にほんご]=giapponese *を=oggetto 勉強します[べんきょうします]=studiare
+- Non mangio carne. | 肉[にく]=carne *は=argomento 食べません[たべません]=non mangiare
+- Che cosa fai domani? | 明日[あした]=domani 何[なに]=che cosa *を=oggetto します=fare か=domanda
+- Guardo un film con un amico. | 友達[ともだち]=amico *と=con 映画[えいが]=film *を=oggetto 見ます[みます]=guardare
+- Lavoro in banca. | 銀行[ぎんこう]=banca *で=in 働きます[はたらきます]=lavorare
+
+# passato | Cosa hai fatto | Raccontare ieri.
+> ました e ませんでした :: ます diventa ました per il passato, ません diventa ませんでした: 行きました «sono andato», 行きませんでした «non sono andato».
+> でした :: Il passato di です: 休みでした «era un giorno libero».
+- Ieri sono andato a Nara. | 昨日[きのう]=ieri 奈良[なら]=Nara *に=verso 行きました[いきました]=sono andato
+- Ho mangiato sushi. | お寿司[おすし]=sushi *を=oggetto 食べました[たべました]=ho mangiato
+- Non ho comprato niente. | 何[なに]=niente *も=neppure 買いませんでした[かいませんでした]=non ho comprato
+- Quando sei arrivato in Giappone? | いつ=quando 日本[にほん]=Giappone *に=verso 来ました[きました]=sei venuto か=domanda
+- Ieri era un giorno libero. | 昨日[きのう]=ieri *は=argomento 休み[やすみ]=giorno libero でした=era
+- Era buonissimo. (dopo il pasto) | ごちそうさまでした=grazie per il pasto
+
+# aggettivi-i | Com'è? | Descrivere con gli aggettivi in い.
+> Aggettivi in い :: Si coniugano da soli: 高い «caro», 高くない «non caro», 高かった «era caro». です dopo aggiunge solo cortesia. いい è irregolare: よくない, よかった.
+> とても e あまり :: とても «molto» va con frasi positive. あまり «non molto» vuole il negativo: あまり高くないです.
+- È buono! | おいしい=buono です=essere
+- È un po' caro. | ちょっと=un po' 高い[たかい]=caro です=essere
+- Non è molto piccante. | あまり=non molto 辛くない[からくない]=non piccante です=essere
+- Ieri faceva freddo. | 昨日[きのう]=ieri *は=argomento 寒かった[さむかった]=era freddo です=essere
+- È stato divertente. | 楽しかった[たのしかった]=è stato divertente です=essere
+- Avete qualcosa di più economico? | もっと=più 安い[やすい]=economico *の=quello *は=argomento あります=esserci か=domanda
+
+# aggettivi-na | Cosa ti piace | Gusti e aggettivi in な.
+> Aggettivi in な :: Prima di un nome vogliono な: 静かな部屋 «una stanza silenziosa». In fondo alla frase si comportano come nomi: 静かです, 静かじゃありません.
+> 好き vuole が :: Ciò che piace prende が, non を: 犬が好きです. Vale anche per 上手 «bravo» e 嫌い «che non piace».
+- Mi piace il Giappone. | 日本[にほん]=Giappone *が=ciò che piace 好き[すき]=che piace です=essere
+- Che cibo ti piace? | どんな=che tipo di 食べ物[たべもの]=cibo *が=ciò che piace 好き[すき]=che piace です=essere か=domanda
+- Non mi piace molto il caffè. | コーヒー=caffè *は=argomento あまり=non molto 好き[すき]=che piace じゃありません{ja arimasen}=non essere
+- È una città tranquilla. | 静かな[しずかな]=tranquillo 町[まち]=città です=essere
+- Kyoto è famosa. | 京都[きょうと]=Kyoto *は=argomento 有名[ゆうめい]=famoso です=essere
+- È bravo in giapponese! | 日本語[にほんご]=giapponese *が=in cosa 上手[じょうず]=bravo です=essere ね=esclamazione
+
+# orari | A che ora? | Orari, giorni e durata.
+> に con il tempo :: Ore e date precise prendono に: 七時に. Le parole relative come 今日, 明日, 毎日 no.
+> から e まで :: から «da», まで «fino a»: 九時から五時まで. Valgono anche per i luoghi.
+- Che ore sono? | 今[いま]=adesso 何時[なんじ]=che ora です=essere か=domanda
+- Mi alzo alle sette. | 七時[しちじ]=le sette *に=a 起きます[おきます]=alzarsi
+- Dalle nove alle cinque. | 九時[くじ]=le nove *から=da 五時[ごじ]=le cinque *まで=fino a です=essere
+- A che ora aprite? | 何時[なんじ]=che ora *に=a 開きます[あきます]=aprire か=domanda
+- Oggi è lunedì. | 今日[きょう]=oggi *は=argomento 月曜日[げつようび]=lunedì です=essere
+- Quanto ci vuole? | どのくらい=quanto かかります=volerci か=domanda
+
+# famiglia | La famiglia | Parlare di chi viaggia con te.
+> います per le persone :: Dire «ho un figlio» in giapponese è «c'è un figlio»: 子供がいます.
+> La mia famiglia e la tua :: Per i tuoi parenti usa la forma semplice, per quelli altrui la forma cortese: 妻 «mia moglie», 奥さん «sua moglie»; 父 «mio padre», お父さん «suo padre».
+- Ho un figlio. | 子供[こども]=figlio *が=soggetto 一人[ひとり]=una persona います=esserci
+- Quanti anni ha? | 何歳[なんさい]=quanti anni です=essere か=domanda
+- Ha cinque anni. | 五歳[ごさい]=cinque anni です=essere
+- Siamo una famiglia di tre persone. | 三人[さんにん]=tre persone 家族[かぞく]=famiglia です=essere
+- Avete un seggiolone? | 子供用[こどもよう]=per bambini *の=di 椅子[いす]=sedia *は=argomento あります=esserci か=domanda
+- Sono venuto con la famiglia. | 家族[かぞく]=famiglia *と=con 来ました[きました]=sono venuto
+
+# voglio | Cosa vuoi fare | Desideri e intenzioni.
+> たい per ciò che vuoi fare :: Togli ます e aggiungi たい: 食べます, 食べたい. Si coniuga come un aggettivo in い: 食べたくない «non voglio mangiare».
+> ほしい per le cose :: Una cosa che desideri prende が più ほしい: 水がほしいです. Per gli altri non si usa così: si chiede o si riferisce.
+- Voglio andare a Tokyo. | 東京[とうきょう]=Tokyo *に=verso 行きたい[いきたい]=voler andare です=essere
+- Che cosa vuoi mangiare? | 何[なに]=che cosa *が=oggetto del desiderio 食べたい[たべたい]=voler mangiare です=essere か=domanda
+- Vorrei prenotare. | 予約したい[よやくしたい]=voler prenotare です=essere
+- Voglio una mappa. | 地図[ちず]=mappa *が=ciò che si vuole ほしい=desiderato です=essere
+- Sono venuto a vedere i ciliegi. | 桜[さくら]=ciliegi *を=oggetto 見[み]=vedere *に=per 来ました[きました]=sono venuto
+- Oggi non voglio andare da nessuna parte. | 今日[きょう]=oggi *は=argomento どこ=nessun posto *にも=neppure 行きたくない[いきたくない]=non voler andare です=essere
+
+# inviti | Facciamo qualcosa insieme | Invitare, accettare, rifiutare con tatto.
+> ませんか e ましょう :: ませんか invita lasciando libertà: 行きませんか «ti va di andare?». ましょう propone quando siete già d'accordo: 行きましょう «andiamo».
+> Rifiutare con ちょっと :: Un «no» diretto è brusco. Basta ちょっと… lasciato in sospeso: 明日はちょっと….
+- Ti va di mangiare insieme? | 一緒に[いっしょに]=insieme 食べません[たべません]=non mangiare か=domanda
+- Volentieri! | いい=buono です=essere ね=esclamazione
+- Andiamo! | 行きましょう[いきましょう]=andiamo
+- Domani mi è un po' difficile… | 明日[あした]=domani *は=argomento ちょっと=un po'
+- Dove ci incontriamo? | どこ=dove *で=in 会いましょう[あいましょう]=incontriamoci か=domanda
+- Le faccio una foto? | 写真[しゃしん]=foto *を=oggetto 撮りましょう[とりましょう]=scattiamo か=domanda
+
+# forma-te | Chiedere un favore | La forma て, che apre metà della grammatica.
+> Costruire la forma て :: Gruppo 2: togli る, aggiungi て (食べて). Gruppo 1: う, つ, る diventano って; む, ぶ, ぬ diventano んで; く いて, ぐ いで, す して. Irregolari: して, 来て, 行って.
+> てください :: Forma て più ください è una richiesta gentile: 待ってください «aspetti, per favore».
+- Aspetti un attimo, per favore. | ちょっと=un attimo 待って[まって]=aspettare ください=per favore
+- Lo scriva qui, per favore. | ここ=qui *に=in 書いて[かいて]=scrivere ください=per favore
+- Mi mostri quello, per favore. | それ=quello *を=oggetto 見せて[みせて]=mostrare ください=per favore
+- Ci faccia una foto, per favore. | 写真[しゃしん]=foto *を=oggetto 撮って[とって]=scattare ください=per favore
+- Mi insegni il giapponese, per favore. | 日本語[にほんご]=giapponese *を=oggetto 教えて[おしえて]=insegnare ください=per favore
+- Mangio e poi dormo. | 食べて[たべて]=mangiare *から=dopo 寝ます[ねます]=dormire
+
+# in-corso | Cosa stai facendo | Azioni in corso e stati.
+> ています :: Forma て più います dice ciò che stai facendo: 食べています «sto mangiando».
+> Anche per gli stati :: Alcuni verbi descrivono il risultato: 住んでいます «abito», 結婚しています «sono sposato», 知っています «so». Attento: «non lo so» è 知りません.
+- Che cosa stai facendo? | 何[なに]=che cosa *を=oggetto しています=star facendo か=domanda
+- Sto studiando giapponese. | 日本語[にほんご]=giapponese *を=oggetto 勉強しています[べんきょうしています]=star studiando
+- Abito a Roma. | ローマ=Roma *に=in 住んでいます[すんでいます]=abitare
+- Sono sposato. | 結婚しています[けっこんしています]=essere sposato
+- Piove. | 雨[あめ]=pioggia *が=soggetto 降っています[ふっています]=star cadendo
+- Non lo so. | 知りません[しりません]=non sapere
+
+# permesso | Posso? | Chiedere il permesso e capire i divieti.
+> てもいいですか :: Forma て più もいいですか: «va bene se…?». Per concedere si dice はい、どうぞ.
+> てはいけません :: Forma て più はいけません è un divieto; は si legge wa. Un commesso sarà più morbido: すみません、ちょっと….
+- Posso fare una foto? | 写真[しゃしん]=foto *を=oggetto 撮って[とって]=scattare *も=anche いい=va bene です=essere か=domanda
+- Posso sedermi qui? | ここ=qui *に=in 座って[すわって]=sedersi *も=anche いい=va bene です=essere か=domanda
+- Posso provarlo? (un vestito) | 着て[きて]=indossare みて=provare a *も=anche いい=va bene です=essere か=domanda
+- Prego, faccia pure. | はい=sì どうぞ=prego
+- Qui non si può fumare. | ここ=qui *で=in たばこ=sigaretta *を=oggetto 吸って[すって]=fumare *は=argomento いけません=non va bene
+- Posso entrare con un bambino? | 子供[こども]=bambino *と=con 入って[はいって]=entrare *も=anche いい=va bene です=essere か=domanda
+
+# confronti | Quale preferisci? | Confrontare e scegliere.
+> より e のほうが :: A は B より… «A è più… di B». Per scegliere: A のほうが… «A è più…». L'aggettivo non cambia.
+> いちばん :: «Il più»: いちばん安い «il più economico». Il gruppo prende で: 日本でいちばん «il più del Giappone».
+- Il treno è più veloce dell'autobus. | 電車[でんしゃ]=treno *は=argomento バス=autobus *より=rispetto a 速い[はやい]=veloce です=essere
+- Preferisco il tè. | お茶[おちゃ]=tè *の=di ほう=lato *が=soggetto 好き[すき]=che piace です=essere
+- Quale costa meno? | どちら=quale dei due *が=soggetto 安い[やすい]=economico です=essere か=domanda
+- Qual è il più famoso? | どれ=quale *が=soggetto いちばん=il più 有名[ゆうめい]=famoso です=essere か=domanda
+- È il monte più alto del Giappone. | 日本[にほん]=Giappone *で=in いちばん=il più 高い[たかい]=alto 山[やま]=montagna です=essere
+- Non è freddo come ieri. | 昨日[きのう]=ieri *ほど=tanto quanto 寒くない[さむくない]=non freddo です=essere
+
+# perche | Perché? | Dare motivi e collegare le frasi.
+> から spiega il motivo :: Il motivo viene prima e finisce con から: 暑いですから、… «siccome fa caldo, …».
+> が collega due frasi :: In fondo a una frase が vuol dire «ma»: 高いですが、おいしいです. In inizio frase si usa でも.
+- Perché? | どうして=perché です=essere か=domanda
+- Perché mi piace. | 好き[すき]=che piace です=essere *から=perché
+- Fa caldo, quindi bevo acqua. | 暑い[あつい]=caldo です=essere *から=quindi 水[みず]=acqua *を=oggetto 飲みます[のみます]=bere
+- È caro ma buono. | 高い[たかい]=caro です=essere *が=ma おいしい=buono です=essere
+- Non ho tempo. | 時間[じかん]=tempo *が=soggetto ありません=non esserci
+- Per questo studio ogni giorno. | だから=per questo 毎日[まいにち]=ogni giorno 勉強します[べんきょうします]=studiare
+
+# forma-nai | Non farlo, devo farlo | La forma ない.
+> Costruire la forma ない :: Gruppo 1: l'ultima sillaba passa alla riga a, poi ない: 飲む, 飲まない; con う diventa わ: 買わない. Gruppo 2: 食べない. Irregolari: しない, 来ない (konai).
+> ないでください e なければなりません :: ないでください chiede di non fare. なければなりません vuol dire «devo»: 行かなければなりません.
+- Non si preoccupi. | 心配しないで[しんぱいしないで]=non preoccuparsi ください=per favore
+- Non metta il wasabi, per favore. | わさび=wasabi *を=oggetto 入れないで[いれないで]=non mettere ください=per favore
+- Devo andare. | 行かなければ[いかなければ]=se non vado なりません=non va
+- Devo prendere la medicina. | 薬[くすり]=medicina *を=oggetto 飲まなければ[のまなければ]=se non bevo なりません=non va
+- Non serve prenotare. | 予約しなくても[よやくしなくても]=anche senza prenotare いい=va bene です=essere
+- Non correre qui, per favore. | ここ=qui *で=in 走らないで[はしらないで]=non correre ください=per favore
+
+# forma-base | Saper fare | La forma del dizionario.
+> ことができます :: Verbo in forma base più ことができます: «posso, so fare». 泳ぐことができます «so nuotare».
+> 前に e hobby :: Forma base più 前に è «prima di»: 寝る前に. Con ことです racconti un hobby: 趣味は走ることです.
+- So leggere gli hiragana. | ひらがな=hiragana *を=oggetto 読む[よむ]=leggere こと=il fatto di *が=soggetto できます=saper fare
+- Si può pagare con la carta? | カード=carta *で=con 払う[はらう]=pagare こと=il fatto di *が=soggetto できます=si può か=domanda
+- Il mio hobby è cucinare. | 趣味[しゅみ]=hobby *は=argomento 料理[りょうり]=cucina *を=oggetto する=fare こと=il fatto di です=essere
+- Leggo un libro prima di dormire. | 寝る[ねる]=dormire 前[まえ]=prima *に=in 本[ほん]=libro *を=oggetto 読みます[よみます]=leggere
+- Mi lavo le mani prima di mangiare. | 食べる[たべる]=mangiare 前[まえ]=prima *に=in 手[て]=mani *を=oggetto 洗います[あらいます]=lavare
+- Qual è il tuo hobby? | 趣味[しゅみ]=hobby *は=argomento 何[なん]=che cosa です=essere か=domanda
+
+# forma-ta | Ci sei mai stato? | Esperienze e consigli con la forma た.
+> Costruire la forma た :: È la forma て con た al posto di て: 食べて, 食べた; 飲んで, 飲んだ; 行って, 行った.
+> たことがあります :: «Mi è capitato di…», per le esperienze: 行ったことがあります. たほうがいいです dà un consiglio, たり…たりします elenca azioni a esempio.
+- Sei mai stato in Italia? | イタリア=Italia *に=in 行った[いった]=andato こと=esperienza *が=soggetto あります=esserci か=domanda
+- Non ho mai mangiato il natto. | 納豆[なっとう]=natto *を=oggetto 食べた[たべた]=mangiato こと=esperienza *が=soggetto ありません=non esserci
+- È meglio andare in ospedale. | 病院[びょういん]=ospedale *に=verso 行った[いった]=andato ほう=lato *が=soggetto いい=buono です=essere
+- Nel weekend leggo, guardo film e così via. | 週末[しゅうまつ]=fine settimana *は=argomento 本[ほん]=libro *を=oggetto 読んだり[よんだり]=leggere e altro 映画[えいが]=film *を=oggetto 見たり[みたり]=guardare e altro します=fare
+- Dopo il lavoro bevo una birra. | 仕事[しごと]=lavoro *の=di あと=dopo ビール=birra *を=oggetto 飲みます[のみます]=bere
+- Sono stato in Giappone tre volte. | 日本[にほん]=Giappone *に=in 三回[さんかい]=tre volte 行った[いった]=andato こと=esperienza *が=soggetto あります=esserci
+
+# cambiamenti | Già, ancora, diventare | Cambiamenti e cose fatte o da fare.
+> もう e まだ :: もう con il passato è «già»: もう食べました. まだです è la risposta breve per «non ancora».
+> なります :: «Diventare». Aggettivi in い: い diventa く (寒くなります). Nomi e aggettivi in な: に (元気になります).
+- Hai già mangiato? | もう=già 食べました[たべました]=hai mangiato か=domanda
+- Non ancora. | まだ=ancora です=essere
+- È diventato freddo. | 寒く[さむく]=freddo なりました=è diventato
+- Sono diventato bravo. (è migliorato) | 上手[じょうず]=bravo *に=risultato なりました=è diventato
+- Il bambino è cresciuto. | 子供[こども]=bambino *が=soggetto 大きく[おおきく]=grande なりました=è diventato
+- Penso di andarci l'anno prossimo. | 来年[らいねん]=l'anno prossimo 行く[いく]=andare つもり=intenzione です=essere
+
+# emergenze | Salute ed emergenze | Le frasi che speri di non usare.
+> 痛い e che cosa fa male :: La parte del corpo prende が: 頭が痛いです «mi fa male la testa».
+> Numeri di emergenza :: In Giappone 119 è per ambulanza e pompieri, 110 per la polizia.
+- Aiuto! | 助けて[たすけて]=aiutare ください=per favore
+- Chiami un'ambulanza, per favore. | 救急車[きゅうきゅうしゃ]=ambulanza *を=oggetto 呼んで[よんで]=chiamare ください=per favore
+- Mi fa male la pancia. | お腹[おなか]=pancia *が=soggetto 痛い[いたい]=che fa male です=essere
+- Il bambino ha la febbre. | 子供[こども]=bambino *は=argomento 熱[ねつ]=febbre *が=soggetto あります=esserci
+- Sono allergico alle uova. | 卵[たまご]=uovo アレルギー=allergia *が=soggetto あります=esserci
+- Ho perso il portafoglio. | 財布[さいふ]=portafoglio *を=oggetto なくしました=ho perso

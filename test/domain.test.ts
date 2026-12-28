@@ -4,13 +4,14 @@ import { createDexieStore } from '../src/adapters/dexie-store.ts'
 import { createFsrsScheduler } from '../src/adapters/fsrs-scheduler.ts'
 import { createMemoryStore } from '../src/adapters/memory-store.ts'
 import { StudyService } from '../src/application/study-service.ts'
-import { allVocab, decks, strokesOf } from '../src/content/ja/index.ts'
-import { isRomajiCorrect, listeningOptions } from '../src/domain/answer.ts'
+import { allVocab, decks, dialogues, lessons, phrases as allPhrases, strokesOf } from '../src/content/ja/index.ts'
+import { toRomaji } from '../src/content/ja/romaji.ts'
+import { heardMatches, isPhraseCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
 import { buildQueue, DAY, planToday, startOfTomorrow } from '../src/domain/session.ts'
 import { DEFAULT_SETTINGS, type CardState, type KanaItem } from '../src/domain/types.ts'
 
 const NOW = new Date(2027, 0, 10, 9, 0).getTime()
-const [hiragana, katakana, vocab, kanji] = decks as [any, any, any, any]
+const [phrases, hiragana, katakana, vocab, kanji] = decks as [any, any, any, any, any]
 const card = (id: string, patch: Partial<CardState> = {}): CardState => ({
   id, introducedAt: NOW - 9 * DAY, due: NOW + 9 * DAY, stability: 10, difficulty: 5, scheduledDays: 9,
   learningSteps: 0, reps: 3, lapses: 0, phase: 'review', lastReview: NOW - DAY, ...patch,
@@ -21,7 +22,7 @@ describe('contenuti', () => {
   it('ha id unici e le dimensioni attese', () => {
     const ids = decks.flatMap((d) => d.items.map((i) => i.id))
     expect(new Set(ids).size).toBe(ids.length)
-    expect(decks.map((d) => d.items.length)).toEqual([104, 104, 716, 79])
+    expect(decks.map((d) => d.items.length)).toEqual([162, 104, 104, 716, 79])
   })
   it('ha i tratti per ogni kana singolo e ogni kanji', () => {
     const chars = [...hiragana.items, ...katakana.items, ...kanji.items].map((i) => i.char).filter((c) => c.length === 1)
@@ -32,21 +33,51 @@ describe('contenuti', () => {
   })
 })
 
+describe('frasi', () => {
+  it('ogni lezione ha grammatica e frasi, ogni dialogo dà la parola a entrambi', () => {
+    for (const l of lessons) {
+      expect(l.grammar.length).toBeGreaterThan(0)
+      expect(allPhrases.filter((p) => p.lesson === l.id).length).toBeGreaterThanOrEqual(6)
+    }
+    for (const d of dialogues) expect(new Set(d.lines.map((l) => l.mine)).size).toBe(2)
+  })
+  it('le tessere bastano sempre a comporre la frase', () => {
+    for (const p of allPhrases) {
+      const left = phraseTiles(p, allPhrases).map((t) => t.text)
+      for (const t of p.tokens) expect(left.splice(left.indexOf(t.text), 1)).toEqual([t.text])
+      expect(isPhraseCorrect(p, p.tokens)).toBe(true)
+      expect(isPhraseCorrect(p, p.tokens.slice(1))).toBe(false)
+    }
+  })
+  it('converte in romaji doppie, vocali lunghe, sillabe straniere e particelle', () => {
+    const cases = { いっしょに: 'isshoni', まっちゃ: 'matcha', コーヒー: 'koohii', パーティー: 'paatii', きんえん: "kin'en", こんにちは: 'konnichiha' }
+    for (const [kana, romaji] of Object.entries(cases)) expect(toRomaji(kana)).toBe(romaji)
+    expect(['は', 'へ', 'を'].map((p) => toRomaji(p, true))).toEqual(['wa', 'e', 'o'])
+  })
+  it('riconosce la frase detta sia in kanji sia in kana', () => {
+    const p = allPhrases.find((x) => x.it === 'Vado alla stazione.')!
+    expect(heardMatches(p.tokens, '駅に行きます。')).toBe(true)
+    expect(heardMatches(p.tokens, 'エキにいきます')).toBe(true)
+    expect(heardMatches(p.tokens, '駅で行きます')).toBe(false)
+  })
+})
+
 describe('piano di oggi', () => {
-  it('parte solo dagli hiragana, entro la quota', () => {
+  it('parte da frasi e hiragana, una frase ogni due kana', () => {
     const { due, fresh } = planToday(decks, new Map(), DEFAULT_SETTINGS, NOW)
     expect(due).toEqual([])
     expect(fresh).toHaveLength(15)
-    expect(fresh.every((i) => i.deck === 'hiragana')).toBe(true)
+    expect(fresh.filter((i) => i.deck === 'phrases')).toHaveLength(5)
+    expect(fresh.filter((i) => i.deck === 'hiragana')).toHaveLength(10)
   })
   it('chi conosce già gli hiragana passa a katakana e vocaboli senza katakana', () => {
     const { fresh } = planToday(decks, new Map(), { ...DEFAULT_SETTINGS, knownDecks: ['hiragana'] }, NOW)
-    expect(new Set(fresh.map((i) => i.deck))).toEqual(new Set(['katakana', 'vocab']))
+    expect(new Set(fresh.map((i) => i.deck))).toEqual(new Set(['phrases', 'katakana', 'vocab']))
     expect(fresh.some((i) => i.kind === 'vocab' && /[ァ-ヶ]/.test(i.reading))).toBe(false)
   })
   it('sblocca i kanji dopo entrambi i kana', () => {
     const { fresh } = planToday(decks, seen(hiragana, katakana), DEFAULT_SETTINGS, NOW)
-    expect(new Set(fresh.map((i) => i.deck))).toEqual(new Set(['vocab', 'kanji']))
+    expect(new Set(fresh.map((i) => i.deck))).toEqual(new Set(['phrases', 'vocab', 'kanji']))
   })
   it('scala le carte già introdotte oggi e riparte domani', () => {
     const cards = new Map(hiragana.items.slice(0, 15).map((i: any) => [i.id, card(i.id, { introducedAt: NOW })])) as any

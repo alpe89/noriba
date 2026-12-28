@@ -1,4 +1,4 @@
-export type DeckId = 'hiragana' | 'katakana' | 'vocab' | 'kanji'
+export type DeckId = 'phrases' | 'hiragana' | 'katakana' | 'vocab' | 'kanji'
 
 interface BaseItem {
   id: string
@@ -31,13 +31,43 @@ export interface KanjiItem extends BaseItem {
   examples: { word: string; reading: string; it: string }[]
 }
 
-export type StudyItem = KanaItem | VocabItem | KanjiItem
+export interface Token {
+  text: string
+  kana: string
+  romaji: string
+  gloss?: string
+}
+
+export interface PhraseItem extends BaseItem {
+  kind: 'phrase'
+  lesson: string
+  it: string
+  tokens: Token[]
+}
+
+export type StudyItem = KanaItem | VocabItem | KanjiItem | PhraseItem
+
+export interface Lesson {
+  id: string
+  title: string
+  goal: string
+  grammar: { title: string; text: string }[]
+}
+
+export interface Dialogue {
+  id: string
+  title: string
+  scene: string
+  lines: { mine: boolean; it: string; tokens: Token[] }[]
+}
 
 export interface Deck {
   id: DeckId
   name: string
   native: string
   romaji: string
+  /** Quante carte nuove prende a ogni giro, rispetto agli altri mazzi. */
+  weight: number
   items: StudyItem[]
 }
 
@@ -70,6 +100,7 @@ export interface Settings {
   knownDecks: DeckId[]
   showReading: boolean
   autoSpeak: boolean
+  showRomaji: boolean
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -77,4 +108,5 @@ export const DEFAULT_SETTINGS: Settings = {
   knownDecks: [],
   showReading: true,
   autoSpeak: true,
+  showRomaji: true,
 }

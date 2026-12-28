@@ -5,6 +5,7 @@ import '@fontsource/zen-kaku-gothic-new/latin-900.css'
 import { createDexieStore } from './adapters/dexie-store.ts'
 import { createFsrsScheduler } from './adapters/fsrs-scheduler.ts'
 import { createMemoryStore } from './adapters/memory-store.ts'
+import { createWebRecognizer } from './adapters/web-recognizer.ts'
 import { createWebSpeaker } from './adapters/web-speaker.ts'
 import { StudyService } from './application/study-service.ts'
 import { App } from './ui/App.tsx'
@@ -23,7 +24,7 @@ async function start() {
   // Chiede al browser di non cancellare i progressi quando libera spazio.
   navigator.storage?.persist?.().catch(() => {})
   createRoot(document.getElementById('root')!).render(
-    <AppContext value={{ service, speaker: createWebSpeaker(), persistent }}>
+    <AppContext value={{ service, speaker: createWebSpeaker(), recognizer: createWebRecognizer(), persistent }}>
       <App />
     </AppContext>,
   )
