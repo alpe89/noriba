@@ -1,10 +1,13 @@
-import { useState } from 'react'
-import { strokesOf } from '../../content/ja/index.ts'
+import { useEffect, useState } from 'react'
+import { loadStrokes } from '../../content/ja/index.ts'
 
 /** Disegna il carattere un tratto alla volta, nell'ordine giusto. Un tocco lo ripete. */
 export function StrokeOrder({ char }: { char: string }) {
   const [run, setRun] = useState(0)
-  const strokes = strokesOf(char) ?? []
+  const [strokes, setStrokes] = useState<string[]>([])
+  useEffect(() => {
+    loadStrokes().then((all) => setStrokes(all[char] ?? []), () => {})
+  }, [char])
   const count = `${strokes.length} ${strokes.length === 1 ? 'tratto' : 'tratti'}`
   return (
     <h1 className="strokes">

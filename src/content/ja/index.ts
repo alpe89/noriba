@@ -6,13 +6,13 @@ import kanjiData from './generated/kanji.json'
 import lessonsData from './generated/lessons.json'
 import phrasesData from './generated/phrases.json'
 import readingsData from './generated/readings.json'
-import strokesData from './generated/strokes.json'
 import vocabData from './generated/vocab.json'
 
-const strokeMap = strokesData as Record<string, string[]>
 
 /** Tracciati dei tratti, uno per carattere: le combinazioni come きゃ usano ゃ in piccolo e non li hanno. */
-export const strokesOf = (char: string): string[] | undefined => strokeMap[char]
+let strokes: Promise<Record<string, string[]>> | undefined
+/** I tratti pesano quanto un quinto dell'app e servono solo per disegnare: si caricano a parte. */
+export const loadStrokes = () => (strokes ??= import('./generated/strokes.json').then((m) => m.default as Record<string, string[]>))
 
 const kana = (deck: DeckId, source: typeof hiragana, requires: DeckId[]): KanaItem[] =>
   source.map((k) => ({ ...k, kind: 'kana', deck, requires, id: `ja:${deck}:${k.char}` }))

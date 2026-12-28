@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { decks, lessons, phrases, strokesOf } from '../../content/ja/index.ts'
+import { decks, lessons, phrases } from '../../content/ja/index.ts'
 import { isPhraseCorrect, isRomajiCorrect, phraseTiles } from '../../domain/answer.ts'
 import { buildNetwork, stationCode } from '../../domain/route.ts'
 import { buildQueue, DAY, pickNew, planToday, reinsert, startOfTomorrow } from '../../domain/session.ts'
@@ -208,7 +208,7 @@ export function Study() {
     </div>
   )
 
-  const canDraw = item.kind !== 'phrase' && item.kind !== 'vocab' && strokesOf(item.char) !== undefined
+  const canDraw = item.kind !== 'phrase' && item.kind !== 'vocab' && item.char.length === 1
   return (
     <Focus
       exit={exit} line={item.deck} action={undoButton} dock={dock}

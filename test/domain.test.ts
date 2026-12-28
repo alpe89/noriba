@@ -5,7 +5,7 @@ import { createFsrsScheduler } from '../src/adapters/fsrs-scheduler.ts'
 import { createMemoryStore } from '../src/adapters/memory-store.ts'
 import { pickJapaneseVoice } from '../src/adapters/web-speaker.ts'
 import { StudyService } from '../src/application/study-service.ts'
-import { allVocab, decks, dialogues, kanjiInfo, lessons, phrases as allPhrases, readings, strokesOf } from '../src/content/ja/index.ts'
+import { allVocab, decks, dialogues, kanjiInfo, lessons, phrases as allPhrases, loadStrokes, readings } from '../src/content/ja/index.ts'
 import { toRomaji } from '../src/content/ja/romaji.ts'
 import { heardMatches, isPhraseCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
 import { buildQueue, DAY, planToday, startOfTomorrow } from '../src/domain/session.ts'
@@ -25,9 +25,10 @@ describe('contenuti', () => {
     expect(new Set(ids).size).toBe(ids.length)
     expect(decks.map((d) => d.items.length)).toEqual([162, 104, 104, 716, 79])
   })
-  it('ha i tratti per ogni kana singolo e ogni kanji', () => {
+  it('ha i tratti per ogni kana singolo e ogni kanji', async () => {
+    const strokes = await loadStrokes()
     const chars = [...hiragana.items, ...katakana.items, ...kanji.items].map((i) => i.char).filter((c) => c.length === 1)
-    expect(chars.filter((c) => !strokesOf(c)?.length)).toEqual([])
+    expect(chars.filter((c) => !strokes[c]?.length)).toEqual([])
   })
   it('converte bene il katakana', () => {
     expect(katakana.items.slice(0, 5).map((i: KanaItem) => i.char).join('')).toBe('アイウエオ')
