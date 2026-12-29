@@ -96,3 +96,7 @@ rt { font-family: var(--jp); font-size: .46em; font-weight: 400; line-height: 1.
 .mic-result { min-height: 24px; font-size: var(--fs-s); color: var(--text-2); }
 .mic-result .icon { width: 16px; height: 16px; color: var(--ok); vertical-align: -3px; margin-right: 4px; }
 .mic-result [lang='ja'] { color: var(--text); font-size: var(--fs-m); }
+
+.voice-notice { position: fixed; z-index: 5; top: calc(8px + env(safe-area-inset-top)); inset-inline: 8px; pointer-events: none; }
+.voice-notice p { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 640px; margin: 0 auto; padding: 8px 16px; background: var(--surface); border: 1px solid var(--control); border-left: 4px solid var(--error); border-radius: var(--radius); font-size: var(--fs-s); }
+.voice-notice .bar-action { flex: none; }

@@ -24,11 +24,20 @@ export interface Recognizer {
   stop(): void
 }
 
+export interface SpeakerState {
+  /** Il testo in riproduzione, se c'è. */
+  playing: string | undefined
+  /** Il dispositivo ha accettato la frase ma non l'ha pronunciata, nemmeno al secondo tentativo. */
+  failed: boolean
+}
+
 export interface Speaker {
   /** false se il dispositivo non ha una voce giapponese. */
   available(): Promise<boolean>
   speak(text: string): void
-  /** Il testo in riproduzione, se c'è. */
-  current(): string | undefined
+  voiceName(): string | undefined
+  current(): SpeakerState
+  /** Chiude l'avviso di voce non partita. */
+  dismiss(): void
   subscribe(listener: () => void): () => void
 }

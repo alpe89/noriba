@@ -7,7 +7,23 @@ import { Icon } from './Icon.tsx'
 
 export function useSpeaking() {
   const { speaker } = useApp()
-  return useSyncExternalStore(speaker.subscribe, speaker.current)
+  return useSyncExternalStore(speaker.subscribe, speaker.current).playing
+}
+
+/** Avvisa quando il browser non pronuncia nulla: senza, il tasto sembra rotto. */
+export function VoiceNotice() {
+  const { speaker } = useApp()
+  const { failed } = useSyncExternalStore(speaker.subscribe, speaker.current)
+  return (
+    <div className="voice-notice" role="status">
+      {failed && (
+        <p>
+          <span>Il browser non ha fatto partire la voce. Chiudilo del tutto e riaprilo, poi riprova.</span>
+          <button type="button" className="bar-action" onClick={speaker.dismiss}><Icon name="close" />Chiudi</button>
+        </p>
+      )}
+    </div>
+  )
 }
 
 export function AudioButton({ text, label = 'Ascolta' }: { text: string; label?: string }) {

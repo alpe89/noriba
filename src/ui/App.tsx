@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon } from './components/Icon.tsx'
+import { VoiceNotice } from './components/voice.tsx'
 import { DialogueScreen } from './screens/DialogueScreen.tsx'
 import { Grammar, LessonScreen } from './screens/Grammar.tsx'
 import { Home } from './screens/Home.tsx'
@@ -47,6 +48,10 @@ function Screen({ route }: { route: string }) {
 }
 
 export function App() {
+  return <><VoiceNotice /><Routes /></>
+}
+
+function Routes() {
   const [route, setRoute] = useState(readRoute)
   useEffect(() => {
     const onChange = () => {

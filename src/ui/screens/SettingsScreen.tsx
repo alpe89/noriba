@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { PageHead } from '../components/layout.tsx'
+import { AudioButton } from '../components/voice.tsx'
 import { useApp } from '../context.ts'
 
 const isPreview = import.meta.env.MODE === 'preview'
 
 export function SettingsScreen() {
-  const { service, settings, cards } = useApp()
+  const { service, settings, cards, speaker } = useApp()
   const [backup, setBackup] = useState('')
   const [message, setMessage] = useState('')
 
@@ -69,6 +70,15 @@ export function SettingsScreen() {
         />
         Pronuncia la carta quando la giri
       </label>
+
+      </section>
+      <section>
+      <h2>Voce</h2>
+      <div className="tools"><AudioButton text="こんにちは。これはテストです。" label="Prova la voce" /></div>
+      <p className="note">
+        {speaker.voiceName() ? `Voce in uso: ${speaker.voiceName()}. ` : ''}Se sul tasto compaiono le barre ma non senti nulla, la voce
+        sta uscendo: controlla il volume e il dispositivo di uscita del computer o del telefono.
+      </p>
 
       </section>
       <section>
