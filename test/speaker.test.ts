@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createWebSpeaker } from '../src/adapters/web-speaker.ts'
+import { createWebSpeaker, pickJapaneseVoice } from '../src/adapters/web-speaker.ts'
 
 type Mode = 'ok' | 'silent-end' | 'stuck' | 'not-allowed'
 class Utterance {
@@ -22,7 +22,7 @@ function fakeSynth(...modes: Mode[]) {
     },
   }
 }
-const speakerOf = (synth: ReturnType<typeof fakeSynth>) => createWebSpeaker(synth as unknown as SpeechSynthesis)
+const speakerOf = (synth: ReturnType<typeof fakeSynth>) => createWebSpeaker(() => null, synth as unknown as SpeechSynthesis)
 
 describe('voce del browser', () => {
   beforeEach(() => {
@@ -59,6 +59,11 @@ describe('voce del browser', () => {
     expect(speaker.current().failed).toBe(true)
     speaker.dismiss()
     expect(speaker.current().failed).toBe(false)
+  })
+  it('rispetta la voce scelta e ripiega se non c’è più', () => {
+    const voices = ['Eddy', 'Kyoko', 'Google 日本語'].map((name) => ({ name, lang: 'ja-JP' }))
+    expect(pickJapaneseVoice(voices, 'Google 日本語')!.name).toBe('Google 日本語')
+    expect(pickJapaneseVoice(voices, 'Otoya')!.name).toBe('Kyoko')
   })
   it('non chiama guasto il blocco dell’audio automatico', () => {
     const speaker = speakerOf(fakeSynth('not-allowed'))

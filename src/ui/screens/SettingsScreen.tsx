@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { PageHead } from '../components/layout.tsx'
 import { AudioButton } from '../components/voice.tsx'
-import { useApp } from '../context.ts'
+import { useApp, useJapaneseVoice } from '../context.ts'
 
 const isPreview = import.meta.env.MODE === 'preview'
 
 export function SettingsScreen() {
   const { service, settings, cards, speaker } = useApp()
+  // Le voci arrivano in ritardo: quando ci sono, la schermata si aggiorna.
+  const voice = useJapaneseVoice()
   const [backup, setBackup] = useState('')
   const [message, setMessage] = useState('')
 
@@ -74,10 +76,18 @@ export function SettingsScreen() {
       </section>
       <section>
       <h2>Voce</h2>
+      {voice && speaker.voices().length > 1 && (
+        <>
+          <label htmlFor="scelta-voce">Voce giapponese</label>
+          <select id="scelta-voce" value={speaker.voiceName()} onChange={(e) => service.updateSettings({ voice: e.target.value })}>
+            {speaker.voices().map((v) => <option key={v} value={v}>{v}{v.startsWith('Google') ? ' (richiede internet)' : ''}</option>)}
+          </select>
+        </>
+      )}
       <div className="tools"><AudioButton text="こんにちは。これはテストです。" label="Prova la voce" /></div>
       <p className="note">
-        {speaker.voiceName() ? `Voce in uso: ${speaker.voiceName()}. ` : ''}Se sul tasto compaiono le barre ma non senti nulla, la voce
-        sta uscendo: controlla il volume e il dispositivo di uscita del computer o del telefono.
+        {speaker.voiceName() ? `Voce in uso: ${speaker.voiceName()}. ` : ''}Se sul tasto compaiono le barre ma non senti nulla, prova
+        un’altra voce qui sopra, poi controlla volume e dispositivo di uscita.
       </p>
 
       </section>

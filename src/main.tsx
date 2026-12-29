@@ -21,7 +21,7 @@ async function start() {
   // Chiede al browser di non cancellare i progressi quando libera spazio.
   navigator.storage?.persist?.().catch(() => {})
   createRoot(document.getElementById('root')!).render(
-    <AppContext value={{ service, speaker: createWebSpeaker(), recognizer: createWebRecognizer(), persistent }}>
+    <AppContext value={{ service, speaker: createWebSpeaker(() => service.getSnapshot().settings.voice), recognizer: createWebRecognizer(), persistent }}>
       <App />
     </AppContext>,
   )

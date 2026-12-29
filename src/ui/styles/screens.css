@@ -351,3 +351,4 @@ input[type='file'] { min-height: 44px; font-size: var(--fs-s); }
 .written-list [data-ok] { color: var(--ok); }
 .cells ~ .pad svg:not(.icon) { width: min(100%, 360px, max(148px, calc(var(--vh, 100dvh) - 430px))); }
 .chat #risposta { margin: 8px 0 4px; }
+select { font: inherit; color: inherit; width: 100%; min-height: 52px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--control); border-radius: var(--radius); }

@@ -132,6 +132,8 @@ export interface Settings {
   knownDecks: DeckId[]
   showReading: boolean
   autoSpeak: boolean
+  /** Nome della voce scelta su questo dispositivo; null lascia scegliere all'app. */
+  voice: string | null
   showRomaji: boolean
   /** Testi di cui si sono già risolte le domande. */
   readTexts: string[]
@@ -147,6 +149,7 @@ export const DEFAULT_SETTINGS: Settings = {
   knownDecks: [],
   showReading: true,
   autoSpeak: true,
+  voice: null,
   showRomaji: true,
   readTexts: [],
   doneDialogues: [],

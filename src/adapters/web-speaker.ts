@@ -7,16 +7,22 @@ const KNOWN = /Kyoko|O-?Ren|Hattori|Otoya|Nanami|Keita|Google/i
 
 const score = (name: string) => (NOVELTY.test(name) ? -1 : NATURAL.test(name) ? 2 : KNOWN.test(name) ? 1 : 0)
 
-export function pickJapaneseVoice<T extends { name: string; lang: string }>(voices: T[]): T | undefined {
-  return voices
-    .filter((v) => v.lang.replace('_', '-').startsWith('ja'))
-    .sort((a, b) => score(b.name) - score(a.name))[0]
+const japaneseVoices = <T extends { name: string; lang: string }>(voices: T[]): T[] =>
+  voices.filter((v) => v.lang.replace('_', '-').startsWith('ja')).sort((a, b) => score(b.name) - score(a.name))
+
+/** La voce scelta dall'utente se c'è ancora, altrimenti la migliore. */
+export function pickJapaneseVoice<T extends { name: string; lang: string }>(voices: T[], preferred?: string | null): T | undefined {
+  const all = japaneseVoices(voices)
+  return all.find((v) => v.name === preferred) ?? all[0]
 }
 
 /** Oltre questo tempo senza un inizio la voce è bloccata, non lenta. */
 const START_TIMEOUT = 4000
 
-export function createWebSpeaker(synth = typeof window === 'undefined' ? undefined : window.speechSynthesis): Speaker {
+export function createWebSpeaker(
+  preferred: () => string | null = () => null,
+  synth = typeof window === 'undefined' ? undefined : window.speechSynthesis,
+): Speaker {
   const listeners = new Set<() => void>()
   let state: SpeakerState = { playing: undefined, failed: false }
   let latest: SpeechSynthesisUtterance | undefined
@@ -25,7 +31,7 @@ export function createWebSpeaker(synth = typeof window === 'undefined' ? undefin
     state = { ...state, ...next }
     listeners.forEach((l) => l())
   }
-  const japanese = () => pickJapaneseVoice(synth?.getVoices() ?? [])
+  const japanese = () => pickJapaneseVoice(synth?.getVoices() ?? [], preferred())
 
   const start = (text: string, voice: SpeechSynthesisVoice, retry: boolean) => {
     const utterance = new SpeechSynthesisUtterance(text)
@@ -91,6 +97,11 @@ export function createWebSpeaker(synth = typeof window === 'undefined' ? undefin
       start(text, voice, true)
     },
     voiceName: () => japanese()?.name,
+    voices: () => {
+      const names = japaneseVoices(synth?.getVoices() ?? []).map((v) => v.name)
+      const good = names.filter((n) => !NOVELTY.test(n))
+      return good.length ? good : names
+    },
     dismiss: () => set({ failed: false }),
     current: () => state,
     subscribe(listener) {
