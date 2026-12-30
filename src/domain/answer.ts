@@ -50,11 +50,20 @@ function tokenRomaji({ kana, romaji }: Token): string[] {
   return [said]
 }
 
+const spellings = (tokens: Token[]) =>
+  tokens.reduce<string[]>((all, t) => all.flatMap((a) => tokenRomaji(t).map((r) => a + r)), ['']).map(foldRomaji)
+
 /** Confronta una frase scritta in romaji, senza badare a spazi, maiuscole e punteggiatura. */
 export function isSentenceRomajiCorrect(tokens: Token[], answer: string): boolean {
-  const accepted = tokens.reduce<string[]>((all, t) => all.flatMap((a) => tokenRomaji(t).map((r) => a + r)), [''])
   const typed = foldRomaji(answer)
-  return typed !== '' && accepted.some((a) => foldRomaji(a) === typed)
+  return typed !== '' && spellings(tokens).includes(typed)
+}
+
+/** Quante parole sono giuste dall'inizio: dice dove guardare senza dare la soluzione. */
+export function correctWords(tokens: Token[], answer: string): number {
+  const typed = foldRomaji(answer)
+  for (let n = tokens.length; n > 0; n--) if (spellings(tokens.slice(0, n)).some((s) => typed.startsWith(s))) return n
+  return 0
 }
 
 const normalizeSpeech = (s: string) =>

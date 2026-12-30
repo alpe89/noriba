@@ -98,6 +98,7 @@ export class StudyService {
     const union = (a: string[], b: string[] | undefined) => [...new Set([...a, ...(b ?? [])])]
     await this.updateSettings({
       readTexts: union(settings.readTexts, backup.settings?.readTexts),
+      transcribed: union(settings.transcribed, backup.settings?.transcribed),
       doneDialogues: union(settings.doneDialogues, backup.settings?.doneDialogues),
       written: union(settings.written, backup.settings?.written),
     })

@@ -135,8 +135,10 @@ export interface Settings {
   /** Nome della voce scelta su questo dispositivo; null lascia scegliere all'app. */
   voice: string | null
   showRomaji: boolean
-  /** Testi di cui si sono già risolte le domande. */
+  /** Testi completati: ogni riga traslitterata e domande risolte. */
   readTexts: string[]
+  /** Righe già traslitterate, come `testo:indice`. */
+  transcribed: string[]
   doneDialogues: string[]
   /** Carte scritte a mano senza aiuti: caratteri e parole. */
   written: string[]
@@ -152,6 +154,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voice: null,
   showRomaji: true,
   readTexts: [],
+  transcribed: [],
   doneDialogues: [],
   written: [],
   lastLesson: null,

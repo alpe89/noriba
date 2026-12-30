@@ -4,7 +4,7 @@ PWA per studiare giapponese verso il JLPT, partendo da zero. *Noriba* è il punt
 
 Il primo tratto copre l'N5: 208 kana, 716 vocaboli con traduzione italiana, 79 kanji, 27 lezioni di grammatica con 162
 frasi da comporre e dire ad alta voce, 8 dialoghi (konbini, ristorante, stazione e altri), 10 testi da leggere in cui
-ogni parola e ogni kanji si tocca per vederne la lettura, esercizi di scrittura a mano che controllano forma, ordine e
+ogni parola e ogni kanji si tocca per vederne la lettura e ogni riga si trascrive in romaji, esercizi di scrittura a mano che controllano forma, ordine e
 verso dei tratti. Chi non può parlare in quel momento scrive le frasi in romaji invece di dirle. Le carte tornano con la
 ripetizione spaziata [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Funziona offline e i progressi restano
 sul dispositivo.

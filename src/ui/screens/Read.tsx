@@ -1,18 +1,20 @@
 import { useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { kanjiInfo, readings } from '../../content/ja/index.ts'
 import { toRomaji } from '../../content/ja/romaji.ts'
-import { shuffle } from '../../domain/answer.ts'
+import { correctWords, isSentenceRomajiCorrect, shuffle } from '../../domain/answer.ts'
 import { stationCode } from '../../domain/route.ts'
 import type { Reading, ReadingToken } from '../../domain/types.ts'
 import { Icon } from '../components/Icon.tsx'
 import { PageHead } from '../components/layout.tsx'
 import { RouteList, StationCode } from '../components/rail.tsx'
-import { isKanji, plainText } from '../components/text.tsx'
+import { isKanji, plainText, romajiOf } from '../components/text.tsx'
 import { AudioButton } from '../components/voice.tsx'
 import { useApp } from '../context.ts'
 
 /** Toglie la punteggiatura finale, che nel testo serve ma nella scheda della parola no. */
 const bare = (s: string) => s.replace(/[。、.,]$/, '')
+
+const lineId = (text: string, line: number) => `${text}:${line}`
 
 export function Readings() {
   const { settings } = useApp()
@@ -20,17 +22,19 @@ export function Readings() {
   return (
     <>
       <PageHead native="読解" title="Leggi">
-        Testi brevi, dal più facile. Tocca una parola o un singolo ideogramma per vedere come si legge.
+        Testi brevi, dal più facile. Tocca una parola o un ideogramma per vedere come si legge, poi trascrivi
+        ogni riga in romaji per completare il testo.
       </PageHead>
       <RouteList
         line="neutral"
         stops={readings.map((r, i) => {
           const done = settings.readTexts.includes(r.id)
+          const lines = r.sentences.filter((_, l) => settings.transcribed.includes(lineId(r.id, l))).length
           return {
             href: `#testo-${r.id}`, code: stationCode('R', i), detail: `${r.title}. ${r.level}`,
             title: <span lang="ja">{plainText(r.heading)}</span>,
             state: done ? 'done' : r === next ? 'here' : 'ahead',
-            status: done ? 'Letto' : r === next ? 'Prossimo' : 'Da leggere',
+            status: done ? 'Letto' : lines ? `${lines}/${r.sentences.length} righe` : r === next ? 'Prossimo' : 'Da leggere',
           }
         })}
       />
@@ -45,13 +49,14 @@ interface Selection {
 }
 
 export function ReadingScreen({ id }: { id: string }) {
-  const { settings } = useApp()
+  const { settings, service, speaker } = useApp()
   const index = readings.findIndex((r) => r.id === id)
   const reading = readings[index]
   const [selected, setSelected] = useState<Selection>()
   const [furigana, setFurigana] = useState(false)
   const panel = useRef<HTMLElement>(null)
   const [translation, setTranslation] = useState(false)
+  const [answered, setAnswered] = useState(false)
 
   // Il pannello cresce con il contenuto: la parola toccata non deve finirci sotto.
   useLayoutEffect(() => {
@@ -62,6 +67,30 @@ export function ReadingScreen({ id }: { id: string }) {
 
   if (!reading) return <><h1>Testo non trovato</h1><a href="#leggi">Torna ai testi</a></>
   const next = readings[index + 1]
+  const isWritten = (line: number) => settings.transcribed.includes(lineId(id, line))
+  const written = reading.sentences.filter((_, i) => isWritten(i)).length
+  const complete = settings.readTexts.includes(id)
+  const missing = [
+    written < reading.sentences.length && (reading.sentences.length - written === 1 ? 'una riga da trascrivere' : `${reading.sentences.length - written} righe da trascrivere`),
+    !answered && 'le domande',
+  ].filter(Boolean).join(' e ')
+
+  const completeIf = (allLines: boolean, questions: boolean) =>
+    allLines && questions && !complete ? { readTexts: [...settings.readTexts, id] } : {}
+  const onLine = async (line: number) => {
+    await service.updateSettings({
+      transcribed: [...settings.transcribed, lineId(id, line)],
+      ...completeIf(written + 1 === reading.sentences.length, answered),
+    })
+    if (settings.autoSpeak) speaker.speak(plainText(reading.sentences[line]!.tokens))
+    // Si prosegue sulla prossima riga ancora da scrivere, senza staccare le mani dalla tastiera.
+    document.querySelector<HTMLInputElement>('.transcribe input')?.focus()
+  }
+  const onAnswered = () => {
+    setAnswered(true)
+    const patch = completeIf(written === reading.sentences.length, true)
+    if (patch.readTexts) service.updateSettings(patch)
+  }
   const sentence = selected && reading.sentences[selected.sentence]!
   const token = selected && sentence!.tokens[selected.token]!
 
@@ -80,7 +109,7 @@ export function ReadingScreen({ id }: { id: string }) {
           <h1 lang="ja" tabIndex={-1}>
             {reading.heading.map((t, i) => <span className="token" key={i}><Word token={t} furigana active={undefined} /></span>)}
           </h1>
-          <p>{reading.title}. {reading.level}{settings.readTexts.includes(id) && ', già letto'}</p>
+          <p>{reading.title}. {reading.level}{complete && ', completato'}</p>
         </header>
         <div className="tools" role="group" aria-label="Aiuti alla lettura">
           <button type="button" className="tool" aria-pressed={furigana} onClick={() => setFurigana(!furigana)}>Furigana</button>
@@ -103,12 +132,18 @@ export function ReadingScreen({ id }: { id: string }) {
                   )
                 })}
               </p>
+              {isWritten(si)
+                ? <p className="transcribed"><Icon name="check" /><span lang="ja-Latn">{romajiOf(s.tokens)}</span></p>
+                : <Transcribe tokens={s.tokens} line={si + 1} onDone={() => onLine(si)} />}
               {translation && <p className="translation">{s.it}</p>}
             </div>
           ))}
         </div>
 
-        <Questions reading={reading} />
+        <Questions reading={reading} onAnswered={onAnswered} />
+        <p className="reader-status" role="status" data-done={complete || undefined}>
+          {complete ? <><Icon name="check" />Testo completato</> : `Per completare il testo: ${missing}.`}
+        </p>
         {next && <a className="secondary" href={`#testo-${next.id}`}>Prossimo testo: {next.title}<Icon name="next" /></a>}
       </article>
 
@@ -185,15 +220,49 @@ function Lookup({ token, active, onPick, sentence, onClose }: LookupProps) {
   )
 }
 
-function Questions({ reading }: { reading: Reading }) {
-  const { service, settings } = useApp()
+/** Una riga da trascrivere in romaji. Dopo due errori si può vedere la soluzione, ma va comunque scritta. */
+function Transcribe({ tokens, line, onDone }: { tokens: ReadingToken[]; line: number; onDone: () => void }) {
+  const [typed, setTyped] = useState('')
+  const [misses, setMisses] = useState(0)
+  const [wrong, setWrong] = useState(false)
+  const [shown, setShown] = useState(false)
+  const right = wrong ? correctWords(tokens, typed) : 0
+  const check = () => {
+    if (!typed.trim()) return
+    if (isSentenceRomajiCorrect(tokens, typed)) return onDone()
+    setWrong(true)
+    setMisses(misses + 1)
+  }
+  return (
+    <form className="transcribe" onSubmit={(e) => { e.preventDefault(); check() }}>
+      <div>
+        <input
+          aria-label={`Riga ${line} in romaji`} placeholder="Scrivi la riga in romaji" value={typed}
+          onChange={(e) => { setTyped(e.target.value); setWrong(false) }} data-result={wrong ? 'no' : undefined}
+          autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done"
+        />
+        <button type="submit" className="tool" aria-label={`Controlla la riga ${line}`}><Icon name="check" /></button>
+      </div>
+      <p role="status" data-miss={wrong || undefined}>
+        {wrong && (right === 0
+          ? 'Rivedi dalla prima parola.'
+          : right === tokens.length
+            ? 'C’è qualcosa di troppo alla fine.'
+            : <>Giusto fino a <span lang="ja">{bare(tokens[right - 1]!.text)}</span>, poi rivedi.</>)}
+      </p>
+      {shown && <p lang="ja-Latn">{romajiOf(tokens)}</p>}
+      {misses >= 2 && !shown && <button type="button" className="link" onClick={() => setShown(true)}>Mostra la soluzione</button>}
+    </form>
+  )
+}
+
+function Questions({ reading, onAnswered }: { reading: Reading; onAnswered: () => void }) {
   const shuffled = useMemo(() => reading.questions.map((q) => shuffle(q.options)), [reading])
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const answer = (i: number, option: string) => {
     const next = { ...answers, [i]: option }
     setAnswers(next)
-    if (Object.keys(next).length === reading.questions.length && !settings.readTexts.includes(reading.id))
-      service.updateSettings({ readTexts: [...settings.readTexts, reading.id] })
+    if (Object.keys(next).length === reading.questions.length) onAnswered()
   }
   return (
     <section className="questions">

@@ -7,7 +7,7 @@ import { pickJapaneseVoice } from '../src/adapters/web-speaker.ts'
 import { StudyService } from '../src/application/study-service.ts'
 import { allVocab, decks, dialogues, kanjiInfo, lessons, phrases as allPhrases, loadStrokes, readings } from '../src/content/ja/index.ts'
 import { toRomaji } from '../src/content/ja/romaji.ts'
-import { heardMatches, isPhraseCorrect, isSentenceRomajiCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
+import { heardMatches, isPhraseCorrect, correctWords, isSentenceRomajiCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
 import { buildQueue, DAY, planToday, startOfTomorrow } from '../src/domain/session.ts'
 import { DEFAULT_SETTINGS, type CardState, type KanaItem } from '../src/domain/types.ts'
 
@@ -206,6 +206,14 @@ describe('frasi scritte in romaji', () => {
     expect(isSentenceRomajiCorrect(t(['しゅっちょう', 'shucchou']), 'syuttyou')).toBe(true)
     expect(isSentenceRomajiCorrect(t(['まって', 'matte']), 'matte')).toBe(true)
     expect(isSentenceRomajiCorrect(t(['みず', 'mizu'], ['を', 'o']), 'mizu wo')).toBe(true)
+  })
+  it('accetta il romaji di ogni riga delle letture e dice fin dove è giusta', () => {
+    const rows = readings.flatMap((r) => r.sentences.map((s) => s.tokens))
+    expect(rows.filter((tokens) => !isSentenceRomajiCorrect(tokens, tokens.map((x) => x.romaji).join(' ')))).toEqual([])
+    const line = t(['まいあさ', 'maiasa'], ['ろくじ', 'rokuji'], ['に', 'ni'], ['おきます', 'okimasu.'])
+    expect(correctWords(line, 'maiasa rokuji de okimasu')).toBe(2)
+    expect(correctWords(line, 'boh')).toBe(0)
+    expect(correctWords(line, 'maiasa rokuji ni okimasu ne')).toBe(4)
   })
   it('rifiuta parole sbagliate, vocali corte e risposte vuote', () => {
     expect(isSentenceRomajiCorrect(t(['おばあさん', 'obaasan']), 'obasan')).toBe(false)

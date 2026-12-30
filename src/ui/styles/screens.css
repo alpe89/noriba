@@ -352,3 +352,20 @@ input[type='file'] { min-height: 44px; font-size: var(--fs-s); }
 .cells ~ .pad svg:not(.icon) { width: min(100%, 360px, max(148px, calc(var(--vh, 100dvh) - 430px))); }
 .chat #risposta { margin: 8px 0 4px; }
 select { font: inherit; color: inherit; width: 100%; min-height: 52px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--control); border-radius: var(--radius); }
+
+/* Trascrizione delle righe */
+.transcribe { margin-top: 8px; display: grid; gap: 4px; }
+.transcribe > div { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 8px; }
+.transcribe input { min-height: 48px; scroll-margin-block: 160px 320px; }
+.transcribe input[data-result='no'] { border-color: var(--error); }
+.transcribe .tool { padding: 0; }
+.transcribe p { font-size: var(--fs-s); }
+.transcribe p:empty { display: none; }
+.transcribe [data-miss] { color: var(--error); }
+.transcribe .link { justify-self: start; }
+.transcribed { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-size: var(--fs-m); color: var(--text-2); }
+.transcribed .icon { color: var(--ok); margin-top: 2px; }
+.text { gap: 32px; }
+.reader-status { display: flex; align-items: center; gap: 8px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--divider); }
+.reader-status[data-done] { color: var(--ok); font-weight: 500; }
+.reader .reader-status + .secondary { margin-top: 16px; }
