@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { decks, lessons, phrases } from '../../content/ja/index.ts'
 import { buildLine } from '../../domain/route.ts'
 import { Icon } from '../components/Icon.tsx'
 import { PageHead } from '../components/layout.tsx'
@@ -8,10 +7,9 @@ import { Japanese, Mixed, plainText } from '../components/text.tsx'
 import { useSpeaking } from '../components/voice.tsx'
 import { useApp } from '../context.ts'
 
-const deck = decks.find((d) => d.id === 'phrases')!
-
 export function Grammar() {
-  const { cards, settings } = useApp()
+  const { cards, settings, course: { decks, lessons } } = useApp()
+  const deck = decks.find((d) => d.id === 'phrases')!
   const { stations } = buildLine(deck, decks, cards, settings, false)
   const last = lessons.findIndex((l) => l.id === settings.lastLesson)
   return (
@@ -41,7 +39,7 @@ export function Grammar() {
 }
 
 export function LessonScreen({ id }: { id: string }) {
-  const { speaker, service, settings } = useApp()
+  const { speaker, service, settings, course: { lessons, phrases } } = useApp()
   const speaking = useSpeaking()
   const index = lessons.findIndex((l) => l.id === id)
   const lesson = lessons[index]

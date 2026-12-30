@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { decks, dialogues, readings } from '../../content/ja/index.ts'
 import { buildNetwork, neighbours, type Line, type Network } from '../../domain/route.ts'
 import { DAY, planToday, startOfDay } from '../../domain/session.ts'
 import type { DeckId } from '../../domain/types.ts'
@@ -9,7 +8,7 @@ import { Display, Mixed } from '../components/text.tsx'
 import { useApp } from '../context.ts'
 
 export function Home() {
-  const { cards, settings, persistent } = useApp()
+  const { cards, settings, persistent, course: { decks } } = useApp()
   // L'ora resta ferma finché la schermata è aperta: il tabellone non cambia sotto gli occhi.
   const [now] = useState(Date.now)
   const network = buildNetwork(decks, cards, settings)
@@ -91,7 +90,7 @@ function StationSign({ network }: { network: Network }) {
 
 /** Dialoghi, letture e scrittura non fanno parte della coda di carte: si prendono quando si vuole. */
 function Connections() {
-  const { settings } = useApp()
+  const { settings, course: { dialogues, readings } } = useApp()
   const dialogue = dialogues.find((d) => !settings.doneDialogues.includes(d.id))
   const reading = readings.find((r) => !settings.readTexts.includes(r.id))
   const links = [
@@ -127,7 +126,7 @@ function Connections() {
 }
 
 function RouteMap({ network, now }: { network: Network; now: number }) {
-  const { cards, settings, service } = useApp()
+  const { cards, settings, service, course: { decks } } = useApp()
   const remaining = decks
     .filter((d) => !settings.knownDecks.includes(d.id))
     .reduce((n, d) => n + d.items.filter((i) => !cards.has(i.id)).length, 0)
@@ -162,6 +161,7 @@ function RouteMap({ network, now }: { network: Network; now: number }) {
 }
 
 function MapLine({ line, onToggle }: { line: Line; onToggle: (id: DeckId) => void }) {
+  const { course: { decks } } = useApp()
   const { deck, status, progress, stations } = line
   const required = [...new Set(deck.items.flatMap((i) => i.requires))]
   const missing = decks.filter((d) => required.includes(d.id)).map((d) => d.name).join(' e ')

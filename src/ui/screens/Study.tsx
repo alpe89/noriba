@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { decks, lessons, phrases } from '../../content/ja/index.ts'
 import { isPhraseCorrect, isRomajiCorrect, isSentenceRomajiCorrect, phraseTiles } from '../../domain/answer.ts'
 import { buildNetwork, stationCode } from '../../domain/route.ts'
 import { buildQueue, DAY, pickNew, planToday, reinsert, startOfTomorrow } from '../../domain/session.ts'
@@ -38,7 +37,7 @@ function interval(ms: number) {
 }
 
 export function Study() {
-  const { service, speaker, cards, settings } = useApp()
+  const { service, speaker, cards, settings, course: { decks, phrases } } = useApp()
   const [queue, setQueue] = useState<StudyItem[]>(() => buildQueue(planToday(decks, cards, settings, Date.now())))
   const [introduced, setIntroduced] = useState<ReadonlySet<string>>(new Set())
   const [revealed, setRevealed] = useState(false)
@@ -300,6 +299,7 @@ export function Study() {
 }
 
 function PhraseNotes({ item, intro }: { item: PhraseItem; intro: boolean }) {
+  const { course: { lessons, phrases } } = useApp()
   const lesson = lessons.find((l) => l.id === item.lesson)!
   const firstOfLesson = phrases.find((p) => p.lesson === item.lesson) === item
   return (
@@ -328,7 +328,7 @@ interface TerminalProps {
 
 /** Il capolinea della sessione: solo numeri veri e la prossima cosa da fare. */
 function Terminal({ answers, undo, onMore }: TerminalProps) {
-  const { cards, settings } = useApp()
+  const { cards, settings, course: { decks } } = useApp()
   const now = Date.now()
   const tomorrow = [...cards.values()].filter((c) => c.due < startOfTomorrow(now) + DAY).length
   const canAdd = pickNew(decks, cards, settings, 1).length > 0

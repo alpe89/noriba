@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadStrokes } from '../../content/ja/index.ts'
+import { loadStrokes } from '../../content/ja/script.ts'
 
 /** Disegna il carattere un tratto alla volta, nell'ordine giusto. Un tocco lo ripete. */
 export function StrokeOrder({ char }: { char: string }) {

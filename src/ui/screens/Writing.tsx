@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { decks, loadStrokes } from '../../content/ja/index.ts'
+import { loadStrokes } from '../../content/ja/script.ts'
 import { stationCode } from '../../domain/route.ts'
 import { reinsert, type Cards } from '../../domain/session.ts'
 import type { Deck, DeckId, StudyItem } from '../../domain/types.ts'
@@ -12,7 +12,7 @@ import { WritingPad } from '../components/WritingPad.tsx'
 import { useApp } from '../context.ts'
 
 const ROUND = 6
-const lines = decks.filter((d) => d.id !== 'phrases')
+const linesOf = (decks: Deck[]) => decks.filter((d) => d.id !== 'phrases')
 const NOUN: Partial<Record<DeckId, string>> = { vocab: 'parole', kanji: 'kanji' }
 
 /** Quello che si scrive: il carattere, o la parola in kana. */
@@ -26,7 +26,8 @@ function poolOf(deck: Deck, cards: Cards) {
 }
 
 export function Writing() {
-  const { cards, settings } = useApp()
+  const { cards, settings, course } = useApp()
+  const lines = linesOf(course.decks)
   return (
     <>
       <PageHead native="書取" title="Scrittura">
@@ -62,8 +63,9 @@ interface Task {
 }
 
 export function WritingRound({ line }: { line: string }) {
+  const { service, speaker, cards, settings, course } = useApp()
+  const lines = linesOf(course.decks)
   const deck = lines.find((d) => d.id === line) ?? lines[0]!
-  const { service, speaker, cards, settings } = useApp()
   const newRound = (): Task[] =>
     pickWriting(poolOf(deck, cards).items, new Set(settings.written), ROUND)
       // Un carattere mai scritto prima si ricalca; le parole si scrivono direttamente.

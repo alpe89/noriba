@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react'
+import type { Course } from '../domain/course.ts'
 import type { StudyService } from '../application/study-service.ts'
 import type { Recognizer, Speaker } from '../ports/index.ts'
 
@@ -6,6 +7,7 @@ interface AppServices {
   service: StudyService
   speaker: Speaker
   recognizer: Recognizer
+  course: Course
   /** false se il browser nega IndexedDB: i progressi si perdono chiudendo. */
   persistent: boolean
 }

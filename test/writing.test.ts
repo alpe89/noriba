@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { decks, loadStrokes } from '../src/content/ja/index.ts'
+import { decks } from '../src/content/ja/index.ts'
+import { loadStrokes } from '../src/content/ja/script.ts'
 import { judgeStroke, pickWriting, strokePoints, type Point } from '../src/domain/writing.ts'
 
 const all = Object.entries(await loadStrokes()).map(([char, paths]) => ({ char, strokes: paths.map(strokePoints) }))

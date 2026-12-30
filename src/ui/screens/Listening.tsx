@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { allVocab } from '../../content/ja/index.ts'
 import { listeningOptions } from '../../domain/answer.ts'
 import type { VocabItem } from '../../domain/types.ts'
 import { Icon } from '../components/Icon.tsx'
@@ -7,14 +6,14 @@ import { PageHead } from '../components/layout.tsx'
 import { useSpeaking } from '../components/voice.tsx'
 import { useApp, useJapaneseVoice } from '../context.ts'
 
-const speakable = allVocab.filter((v) => !v.word.includes('～'))
 const pick = (pool: VocabItem[], not?: VocabItem) => {
   const others = pool.filter((v) => v !== not)
   return others[Math.floor(Math.random() * others.length)]!
 }
 
 export function Listening() {
-  const { cards, speaker } = useApp()
+  const { cards, speaker, course } = useApp()
+  const speakable = useMemo(() => course.vocab.filter((v) => !v.word.includes('～')), [course])
   const voice = useJapaneseVoice()
   const playing = useSpeaking() !== undefined
   const seen = useMemo(() => speakable.filter((v) => cards.has(v.id)), [cards])

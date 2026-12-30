@@ -1,18 +1,12 @@
+import type { Course } from '../../domain/course.ts'
 import type { Deck, DeckId, Dialogue, KanaItem, KanjiItem, Lesson, PhraseItem, Reading, StationInfo, StudyItem, VocabItem } from '../../domain/types.ts'
 import { hiragana, kanaRows, katakana } from './kana.ts'
 import dialoguesData from './generated/dialogues.json'
-import glossaryData from './generated/glossary.json'
 import kanjiData from './generated/kanji.json'
 import lessonsData from './generated/lessons.json'
 import phrasesData from './generated/phrases.json'
 import readingsData from './generated/readings.json'
 import vocabData from './generated/vocab.json'
-
-
-/** Tracciati dei tratti, uno per carattere. Le combinazioni come きゃ si scrivono con ゃ in piccolo. */
-let strokes: Promise<Record<string, string[]>> | undefined
-/** I tratti pesano quanto un quinto dell'app e servono solo per disegnare: si caricano a parte. */
-export const loadStrokes = () => (strokes ??= import('./generated/strokes.json').then((m) => m.default as Record<string, string[]>))
 
 const kana = (deck: DeckId, source: typeof hiragana, requires: DeckId[]): KanaItem[] =>
   source.map((k) => ({ ...k, kind: 'kana', deck, requires, id: `ja:${deck}:${k.char}` }))
@@ -31,10 +25,6 @@ const kanji: KanjiItem[] = kanjiData.map((k) => ({
   // Le letture on si scrivono in katakana.
   requires: ['hiragana', 'katakana'],
 }))
-
-const glossary = new Map(glossaryData.map((k) => [k.char, k]))
-/** Significato e letture di un kanji, anche fuori dalla lista N5 se compare nei testi. */
-export const kanjiInfo = (char: string) => glossary.get(char)
 
 export const lessons: Lesson[] = lessonsData
 export const readings: Reading[] = readingsData
@@ -97,3 +87,7 @@ export const decks: Deck[] = [
 ]
 
 export const allVocab = vocab
+
+export const course: Course = {
+  id: 'ja', name: 'Giapponese', decks, lessons, phrases, dialogues, readings, vocab,
+}

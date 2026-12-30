@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { decks } from '../../content/ja/index.ts'
 import { kanaRows, toKatakana } from '../../content/ja/kana.ts'
 import { memoryOf, type Memory } from '../../domain/route.ts'
 import type { DeckId, KanaItem, StudyItem } from '../../domain/types.ts'
@@ -7,8 +6,6 @@ import { Icon } from '../components/Icon.tsx'
 import { PageHead } from '../components/layout.tsx'
 import { MEMORY_LABEL, MemoryMark, StationCode } from '../components/rail.tsx'
 import { useApp } from '../context.ts'
-
-const lists = decks.filter((d) => d.id !== 'phrases')
 
 const searchText = (i: StudyItem) =>
   i.kind === 'kana' ? `${i.char} ${i.accepted.join(' ')}`
@@ -32,7 +29,8 @@ const SECTIONS = [
 ]
 
 export function Lists() {
-  const { cards, settings, speaker } = useApp()
+  const { cards, settings, speaker, course } = useApp()
+  const lists = course.decks.filter((d) => d.id !== 'phrases')
   const [deckId, setDeckId] = useState<DeckId>('hiragana')
   const [query, setQuery] = useState('')
   const deck = lists.find((d) => d.id === deckId)!

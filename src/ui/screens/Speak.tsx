@@ -1,4 +1,3 @@
-import { dialogues } from '../../content/ja/index.ts'
 import { stationCode } from '../../domain/route.ts'
 import { Icon } from '../components/Icon.tsx'
 import { PageHead } from '../components/layout.tsx'
@@ -6,7 +5,7 @@ import { RouteList } from '../components/rail.tsx'
 import { useApp } from '../context.ts'
 
 export function Speak() {
-  const { settings } = useApp()
+  const { settings, course: { dialogues } } = useApp()
   const next = dialogues.find((d) => !settings.doneDialogues.includes(d.id))
   return (
     <>

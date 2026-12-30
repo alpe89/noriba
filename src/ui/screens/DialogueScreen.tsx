@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { dialogues } from '../../content/ja/index.ts'
 import { isSentenceRomajiCorrect } from '../../domain/answer.ts'
 import { Icon } from '../components/Icon.tsx'
 import { Focus } from '../components/layout.tsx'
@@ -12,8 +11,8 @@ import { useSilence } from '../silence.ts'
 const plus = (set: ReadonlySet<number>, i: number) => new Set(set).add(i)
 
 export function DialogueScreen({ id }: { id: string }) {
-  const dialogue = dialogues.find((d) => d.id === id)
-  const { speaker, service, settings } = useApp()
+  const { speaker, service, settings, course } = useApp()
+  const dialogue = course.dialogues.find((d) => d.id === id)
   const voice = useJapaneseVoice()
   const speaking = useSpeaking()
   const [at, setAt] = useState(-1)

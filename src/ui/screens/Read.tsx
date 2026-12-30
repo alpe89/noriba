@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
-import { kanjiInfo, readings } from '../../content/ja/index.ts'
+import { kanjiInfo } from '../../content/ja/script.ts'
 import { toRomaji } from '../../content/ja/romaji.ts'
 import { correctWords, isSentenceRomajiCorrect, shuffle } from '../../domain/answer.ts'
 import { stationCode } from '../../domain/route.ts'
@@ -17,7 +17,7 @@ const bare = (s: string) => s.replace(/[。、.,]$/, '')
 const lineId = (text: string, line: number) => `${text}:${line}`
 
 export function Readings() {
-  const { settings } = useApp()
+  const { settings, course: { readings } } = useApp()
   const next = readings.find((r) => !settings.readTexts.includes(r.id))
   return (
     <>
@@ -49,7 +49,7 @@ interface Selection {
 }
 
 export function ReadingScreen({ id }: { id: string }) {
-  const { settings, service, speaker } = useApp()
+  const { settings, service, speaker, course: { readings } } = useApp()
   const index = readings.findIndex((r) => r.id === id)
   const reading = readings[index]
   const [selected, setSelected] = useState<Selection>()
