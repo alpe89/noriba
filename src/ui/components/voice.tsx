@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { heardMatches } from '../../domain/answer.ts'
 import type { Token } from '../../domain/types.ts'
-import { useApp, useJapaneseVoice } from '../context.ts'
+import { useApp, useVoice } from '../context.ts'
 import { useSilence } from '../silence.ts'
 import { Icon } from './Icon.tsx'
 
@@ -28,7 +28,7 @@ export function VoiceNotice() {
 
 export function AudioButton({ text, label = 'Ascolta' }: { text: string; label?: string }) {
   const { speaker } = useApp()
-  const voice = useJapaneseVoice()
+  const voice = useVoice()
   const playing = useSpeaking() === text
   return (
     <button type="button" className="tool" data-active={playing || undefined} disabled={voice === false} onClick={() => speaker.speak(text)}>
@@ -86,6 +86,7 @@ export function MicButton({ mic }: { mic: Mic }) {
 }
 
 export function MicResult({ mic }: { mic: Mic }) {
+  const { course } = useApp()
   return (
     <p className="mic-result" role="status">
       {mic.phase === 'listening' && 'Registrazione in corso. Tocca di nuovo per fermare.'}
@@ -93,7 +94,7 @@ export function MicResult({ mic }: { mic: Mic }) {
       {mic.phase === 'idle' && mic.result && (
         <>
           {mic.result.ok && <Icon name="check" />}
-          {mic.result.text} {mic.result.heard && <span lang="ja">{mic.result.heard}</span>}
+          {mic.result.text} {mic.result.heard && <span lang={course.id}>{mic.result.heard}</span>}
         </>
       )}
     </p>

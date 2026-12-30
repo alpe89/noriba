@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
             manifest: {
               name: 'Noriba',
               short_name: 'Noriba',
-              description: 'Giapponese verso il JLPT, partendo da zero',
+              description: 'Giapponese verso il JLPT e inglese verso il C2, per chi parla italiano',
               lang: 'it',
               display: 'standalone',
               start_url: './',

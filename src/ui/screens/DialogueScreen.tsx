@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { isSentenceRomajiCorrect } from '../../domain/answer.ts'
+import { isSentenceCorrect } from '../../domain/answer.ts'
 import { Icon } from '../components/Icon.tsx'
+import { Native } from '../components/Native.tsx'
 import { Focus } from '../components/layout.tsx'
 import { ROMAJI_FORM, RomajiForm } from '../components/RomajiForm.tsx'
 import { Japanese, plainText, romajiOf } from '../components/text.tsx'
 import { MicButton, MicResult, SilenceButton, useMic, useSpeaking } from '../components/voice.tsx'
-import { useApp, useJapaneseVoice } from '../context.ts'
+import { useApp, useVoice } from '../context.ts'
 import { useSilence } from '../silence.ts'
 
 const plus = (set: ReadonlySet<number>, i: number) => new Set(set).add(i)
@@ -13,7 +14,7 @@ const plus = (set: ReadonlySet<number>, i: number) => new Set(set).add(i)
 export function DialogueScreen({ id }: { id: string }) {
   const { speaker, service, settings, course } = useApp()
   const dialogue = course.dialogues.find((d) => d.id === id)
-  const voice = useJapaneseVoice()
+  const voice = useVoice()
   const speaking = useSpeaking()
   const [at, setAt] = useState(-1)
   const [revealed, setRevealed] = useState(false)
@@ -69,13 +70,13 @@ export function DialogueScreen({ id }: { id: string }) {
   const writes = myTurn && silent
   const check = () => {
     if (!line || !writes || !typed.trim()) return
-    setResult(isSentenceRomajiCorrect(line.tokens, typed))
+    setResult(isSentenceCorrect(line.tokens, typed))
     reveal()
   }
   const turn = done ? 'Dialogo completato'
     : at < 0 ? 'Quando sei pronto, comincia'
-    : writes ? 'Tocca a te: scrivilo in romaji'
-    : myTurn ? 'Tocca a te: dillo in giapponese'
+    : writes ? `Tocca a te: scrivilo in ${course.script ? 'romaji' : 'inglese'}`
+    : myTurn ? `Tocca a te: dillo in ${course.name.toLowerCase()}`
     : line?.mine ? (silent ? 'Confronta con la tua risposta' : 'Confronta con quello che hai detto')
     : 'Ascolta l’altra persona'
 
@@ -112,14 +113,14 @@ export function DialogueScreen({ id }: { id: string }) {
           <h1 tabIndex={-1}>{dialogue.title}</h1>
           <p>{dialogue.scene}</p>
         </header>
-        {voice === false && <p className="notice">Manca una voce giapponese su questo dispositivo: leggi le battute dell’altra persona.</p>}
+        {voice === false && <p className="notice">Su questo dispositivo manca una voce per questa lingua: leggi le battute dell’altra persona.</p>}
         <ol className="chat">
           {lines.slice(0, at + 1).map((l, i) => {
             const hidden = l.mine && i === at && !revealed
             const text = plainText(l.tokens)
             return (
               <li key={i} data-mine={l.mine || undefined} data-now={i === at || undefined}>
-                <p className="who"><span lang="ja">{l.mine ? '自分' : '相手'}</span> {l.mine ? 'Tu' : 'Altra persona'}</p>
+                <p className="who"><Native>{l.mine ? '自分' : '相手'}</Native> {l.mine ? 'Tu' : 'Altra persona'}</p>
                 {l.mine && <p className="cue">{l.it}</p>}
                 {!hidden && (
                   <button type="button" className="spoken" data-active={speaking === text || undefined} onClick={() => say(i)} aria-label={`Riascolta: ${text}`}>
@@ -130,12 +131,12 @@ export function DialogueScreen({ id }: { id: string }) {
                 {i === at && (writes || result !== undefined) && (
                   <RomajiForm
                     value={typed} onChange={setTyped} onSubmit={check} result={result}
-                    label="La tua risposta" placeholder="in romaji"
-                    verdict={result ? 'Giusto' : settings.showRomaji ? 'Non proprio, confronta' : <span lang="ja-Latn">{romajiOf(l.tokens)}</span>}
+                    label="La tua risposta" placeholder={course.script ? 'in romaji' : 'in inglese'}
+                    verdict={result ? 'Giusto' : settings.showRomaji || !course.script ? 'Non proprio, confronta' : <span lang="ja-Latn">{romajiOf(l.tokens)}</span>}
                   />
                 )}
                 {hidden && (hinted.has(i)
-                  ? <p className="hint">Comincia con <b lang="ja">{l.tokens[0]!.text.replace('、', '')}</b> <span lang="ja-Latn">{l.tokens[0]!.romaji.replace(',', '')}</span></p>
+                  ? <p className="hint">Comincia con <b lang={course.id}>{course.script ? l.tokens[0]!.text.replace('、', '') : plainText(l.tokens.slice(0, 2))}</b> <span lang="ja-Latn">{l.tokens[0]!.romaji.replace(',', '')}</span></p>
                   : <button type="button" className="link" onClick={() => setHinted(plus(hinted, i))}>Suggerimento</button>)}
                 {!l.mine && (translated.has(i)
                   ? <p className="translation">{l.it}</p>

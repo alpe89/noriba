@@ -13,8 +13,8 @@ export function Verdict({ ok, children }: { ok: boolean | undefined; children: R
 
 /** Compone una frase toccando le parole. */
 export function Builder({ tiles, picked, onChange }: { tiles: Token[]; picked: number[]; onChange: (picked: number[]) => void }) {
-  const { settings } = useApp()
-  const tile = (t: Token) => (
+  const { settings, course } = useApp()
+  const tile = (t: Token) => !course.script ? <span lang={course.id}>{t.kana}</span> : (
     <>
       <span lang="ja">{t.text}</span>
       <small lang={settings.showRomaji ? 'ja-Latn' : 'ja'}>{settings.showRomaji ? t.romaji : t.kana}</small>

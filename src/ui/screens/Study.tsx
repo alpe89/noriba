@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { isPhraseCorrect, isRomajiCorrect, isSentenceRomajiCorrect, phraseTiles } from '../../domain/answer.ts'
+import { isClozeCorrect, isPhraseCorrect, isRomajiCorrect, isSentenceCorrect, phraseTiles, spokenWord } from '../../domain/answer.ts'
 import { buildNetwork, stationCode } from '../../domain/route.ts'
 import { buildQueue, DAY, pickNew, planToday, reinsert, startOfTomorrow } from '../../domain/session.ts'
-import type { DeckId, Grade, PhraseItem, StudyItem } from '../../domain/types.ts'
+import type { DeckId, Grade, PhraseItem, StudyItem, VocabItem } from '../../domain/types.ts'
 import { Builder, Verdict } from '../components/Builder.tsx'
 import { Icon } from '../components/Icon.tsx'
+import { Native } from '../components/Native.tsx'
 import { ROMAJI_FORM, RomajiForm } from '../components/RomajiForm.tsx'
 import { Focus } from '../components/layout.tsx'
 import { StationCode } from '../components/rail.tsx'
@@ -24,9 +25,12 @@ const GRADES: { grade: Grade; label: string }[] = [
 /** Quante carte far passare prima di rivedere quella appena vista. */
 const GAP = { intro: 3, again: 3, learning: 8 }
 
-const speech = (item: StudyItem) =>
+const exampleText = ({ before, answer, after }: NonNullable<VocabItem['example']>) => before + answer + after
+
+/** Un vocabolo nuovo si sente da solo, poi dentro la sua frase. */
+const speech = (item: StudyItem, intro: boolean) =>
   item.kind === 'phrase' ? plainText(item.tokens)
-  : item.kind === 'vocab' ? item.reading.split('・')[0]!.replace('～', '') : item.char
+  : item.kind === 'vocab' ? (item.example && !intro ? exampleText(item.example) : spokenWord(item)) : item.char
 
 function interval(ms: number) {
   const minutes = Math.max(1, Math.round(ms / 60_000))
@@ -37,7 +41,8 @@ function interval(ms: number) {
 }
 
 export function Study() {
-  const { service, speaker, cards, settings, course: { decks, phrases } } = useApp()
+  const { service, speaker, cards, settings, course } = useApp()
+  const { decks, phrases } = course
   const [queue, setQueue] = useState<StudyItem[]>(() => buildQueue(planToday(decks, cards, settings, Date.now())))
   const [introduced, setIntroduced] = useState<ReadonlySet<string>>(new Set())
   const [revealed, setRevealed] = useState(false)
@@ -59,11 +64,14 @@ export function Study() {
   // Finché la frase è in apprendimento si compone; quando è un ripasso si dice a memoria.
   const builds =
     item?.kind === 'phrase' && item.tokens.length >= 3 && cards.get(item.id)?.phase !== 'review'
-  // Chi non può parlare scrive in romaji la frase che dovrebbe dire.
+  // Con una frase d'esempio il vocabolo si scrive dentro la frase, invece di riconoscerlo soltanto.
+  const word = item?.kind === 'vocab' ? item : undefined
+  const cloze = word?.example
+  // Chi non può parlare scrive la frase che dovrebbe dire.
   const writes = item?.kind === 'phrase' && silent && !builds && !isIntro
-  const quiz = item?.kind === 'kana' ? !isIntro : writes
+  const quiz = item?.kind === 'kana' || cloze ? !isIntro : writes
   const correct =
-    item?.kind === 'kana' ? isRomajiCorrect(item, typed) : item?.kind === 'phrase' && isSentenceRomajiCorrect(item.tokens, typed)
+    item?.kind === 'kana' ? isRomajiCorrect(item, typed) : item?.kind === 'vocab' ? isClozeCorrect(item, typed) : item?.kind === 'phrase' && isSentenceCorrect(item.tokens, typed)
 
   const reset = () => {
     setRevealed(false)
@@ -121,8 +129,8 @@ export function Study() {
   }
 
   useEffect(() => {
-    if (item && showBack && settings.autoSpeak) speaker.speak(speech(item))
-  }, [item, showBack, settings.autoSpeak, speaker])
+    if (item && showBack && settings.autoSpeak) speaker.speak(speech(item, isIntro))
+  }, [item, showBack, isIntro, settings.autoSpeak, speaker])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -234,18 +242,26 @@ export function Study() {
               ? showBack
                 ? <h1 className="sentence" data-long={plainText(phrase.tokens).length > 12 || undefined}><Japanese tokens={phrase.tokens} /></h1>
                 : <h1 className="prompt">{phrase.it}</h1>
+              : cloze && !isIntro
+                ? (
+                  <h1 className="sentence cloze" data-long={exampleText(cloze).length > 24 || undefined} lang={course.id}>
+                    {cloze.before}{revealed ? <b>{cloze.answer}</b> : <span className="gap"><span className="sr">parola da scrivere</span></span>}{cloze.after}
+                  </h1>
+                )
               : <Display as="h1" max={item.kind === 'vocab' ? 112 : 176}>{item.kind === 'vocab' ? item.word : 'char' in item ? item.char : ''}</Display>}
           <p className="stage-sub">
             {item.kind === 'kana' && showBack && <span className="reading">{item.romaji}</span>}
-            {item.kind === 'vocab' && (showBack || settings.showReading) && item.reading !== item.word && <span lang="ja">{item.reading}</span>}
-            {item.kind === 'vocab' && showBack && <span className="meaning">{item.it}</span>}
+            {cloze && !isIntro && <span className="meaning">{cloze.it}</span>}
+            {item.kind === 'vocab' && !cloze && (showBack || settings.showReading) && item.reading !== item.word && <span lang="ja">{item.reading}</span>}
+            {cloze && showBack && <span className="ipa">{isIntro ? '' : `${word!.word} `}{word!.reading}</span>}
+            {item.kind === 'vocab' && (isIntro || (showBack && !cloze)) && <span className="meaning">{item.it}</span>}
             {item.kind === 'kanji' && showBack && <span className="meaning">{item.it}</span>}
             {phrase && showBack && <span className="meaning">{phrase.it}</span>}
           </p>
         </div>
 
         <div className="tools">
-          {showBack && <AudioButton text={speech(item)} />}
+          {showBack && <AudioButton text={speech(item, isIntro)} />}
           {showBack && canDraw && (
             <button type="button" className="tool" aria-pressed={drawing} onClick={() => setDrawing(!drawing)}>
               <Icon name="strokes" />Tratti
@@ -264,17 +280,20 @@ export function Study() {
           {quiz && (
             <RomajiForm
               ref={input} value={typed} onChange={setTyped} onSubmit={check}
-              label={writes ? 'Come si dice? Scrivilo in romaji' : 'Come si legge?'}
-              placeholder={writes ? 'in romaji' : 'in romaji, per esempio ka'}
+              label={word ? `Completa la frase: ${word.it}` : writes ? `Come si dice? Scrivilo in ${course.script ? 'romaji' : 'inglese'}` : 'Come si legge?'}
+              placeholder={!course.script ? 'in inglese' : writes ? 'in romaji' : 'in romaji, per esempio ka'}
               result={revealed ? correct : undefined}
-              verdict={correct ? 'Giusto' : phrase && !settings.showRomaji ? <span lang="ja-Latn">{romajiOf(phrase.tokens)}</span> : 'Da rivedere'}
+              verdict={correct ? 'Giusto' : phrase && course.script && !settings.showRomaji ? <span lang="ja-Latn">{romajiOf(phrase.tokens)}</span> : 'Da rivedere'}
             />
           )}
           {phrase && builds && !isIntro && (revealed
             ? <Verdict ok={built}>{built ? 'Giusto' : 'Non proprio'}{silent ? (built ? '' : '. Rileggila con calma') : '. Ora dilla ad alta voce'}</Verdict>
             : <Builder tiles={tiles} picked={picked} onChange={setPicked} />)}
           {!showBack && !builds && !quiz && (
-            <p className="ask">{item.kind === 'phrase' ? 'Dillo in giapponese, ad alta voce.' : item.kind === 'vocab' ? 'Che cosa significa?' : 'Significato e letture?'}</p>
+            <p className="ask">{item.kind === 'phrase' ? `Dillo in ${course.name.toLowerCase()}, ad alta voce.` : item.kind === 'vocab' ? 'Che cosa significa?' : 'Significato e letture?'}</p>
+          )}
+          {cloze && isIntro && (
+            <ul className="examples solo"><li><b lang={course.id}>{exampleText(cloze)}</b><span>{cloze.it}</span></li></ul>
           )}
           {phrase && showBack && <PhraseNotes key={turn} item={phrase} intro={isIntro} />}
           {item.kind === 'kanji' && showBack && (
@@ -304,7 +323,7 @@ function PhraseNotes({ item, intro }: { item: PhraseItem; intro: boolean }) {
   const firstOfLesson = phrases.find((p) => p.lesson === item.lesson) === item
   return (
     <div className="notes">
-      {item.tokens.length > 1 && (
+      {item.tokens.length > 1 && item.tokens.some((t) => t.gloss) && (
         <details open={intro}>
           <summary>Parola per parola</summary>
           <ul className="gloss">
@@ -349,7 +368,7 @@ function Terminal({ answers, undo, onMore }: TerminalProps) {
     >
       <article className="terminal">
         <header>
-          <h1 tabIndex={-1}><span lang="ja">終点</span><span>{answers.length ? 'Sessione completata' : 'Nessuna partenza ora'}</span></h1>
+          <h1 tabIndex={-1}><Native>終点</Native><span>{answers.length ? 'Sessione completata' : 'Nessuna partenza ora'}</span></h1>
         </header>
         {rows.length > 0 && (
           <table>
@@ -370,7 +389,7 @@ function Terminal({ answers, undo, onMore }: TerminalProps) {
           {!finished && (
             <div>
               <dt>Prossima stazione</dt>
-              <dd><StationCode code={station.code} line={current.deck.id} size="s" /> <span lang="ja">{station.name}</span> {station.label}</dd>
+              <dd><StationCode code={station.code} line={current.deck.id} size="s" /> <Native>{station.name}</Native> {station.label}</dd>
             </div>
           )}
         </dl>

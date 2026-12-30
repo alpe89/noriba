@@ -6,6 +6,12 @@ export type CourseId = 'ja' | 'en'
 export interface Course {
   id: CourseId
   name: string
+  /** Dove porta il percorso: JLPT N5, C2. */
+  goal: string
+  /** Tratti del percorso non ancora scritti, da dichiarare sulla mappa. */
+  upcoming?: string[]
+  /** La lingua ha una scrittura sua, da leggere, traslitterare e scrivere a mano. */
+  script: boolean
   decks: Deck[]
   lessons: Lesson[]
   phrases: PhraseItem[]

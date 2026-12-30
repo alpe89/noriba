@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { kanaRows, toKatakana } from '../../content/ja/kana.ts'
+import { spokenWord } from '../../domain/answer.ts'
 import { memoryOf, type Memory } from '../../domain/route.ts'
 import type { DeckId, KanaItem, StudyItem } from '../../domain/types.ts'
 import { Icon } from '../components/Icon.tsx'
+import { Native } from '../components/Native.tsx'
 import { PageHead } from '../components/layout.tsx'
 import { MEMORY_LABEL, MemoryMark, StationCode } from '../components/rail.tsx'
 import { useApp } from '../context.ts'
@@ -14,7 +16,7 @@ const searchText = (i: StudyItem) =>
   : `${i.char} ${i.it} ${i.on.join(' ')} ${i.kun.join(' ').replaceAll('.', '')}`
 
 const spoken = (i: StudyItem) =>
-  i.kind === 'vocab' ? i.reading.split('・')[0]!.replace('～', '') : i.kind === 'phrase' ? i.it : i.char
+  i.kind === 'vocab' ? spokenWord(i) : i.kind === 'phrase' ? i.it : i.char
 
 /** Le cinque colonne a, i, u, e, o: le righe や e わ lasciano vuoti i posti che non esistono. */
 const place = (chars: string[]): (string | undefined)[] =>
@@ -31,7 +33,7 @@ const SECTIONS = [
 export function Lists() {
   const { cards, settings, speaker, course } = useApp()
   const lists = course.decks.filter((d) => d.id !== 'phrases')
-  const [deckId, setDeckId] = useState<DeckId>('hiragana')
+  const [deckId, setDeckId] = useState<DeckId>(lists[0]!.id)
   const [query, setQuery] = useState('')
   const deck = lists.find((d) => d.id === deckId)!
   const q = query.trim().toLowerCase()
@@ -65,7 +67,7 @@ export function Lists() {
         ))}
       </div>
       <div className="search">
-        <label htmlFor="cerca">Cerca in giapponese o in italiano</label>
+        <label htmlFor="cerca">Cerca in {course.name.toLowerCase()} o in italiano</label>
         <Icon name="search" />
         <input id="cerca" type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
       </div>
@@ -76,11 +78,11 @@ export function Lists() {
       </ul>
       {settings.knownDecks.includes(deckId) && <p className="note">Hai segnato questa linea come già nota: le sue carte non entrano nello studio.</p>}
       <p className="note" role="status">{q ? `${items.length} risultati. ` : ''}Tocca una voce per ascoltarla.</p>
-      <a className="side-link" href={`#scrittura-${deckId}`}>
-        <span lang="ja" aria-hidden="true">書取</span>
+      {course.script && <a className="side-link" href={`#scrittura-${deckId}`}>
+        <Native hidden>書取</Native>
         <span><b>Scrivi a mano</b><span>{deckId === 'vocab' ? 'Le parole, in kana' : `${deck.name}, tratto per tratto`}</span></span>
         <Icon name="next" />
-      </a>
+      </a>}
 
       {isKana && !q && SECTIONS.map((s) => (
         <section key={s.title}>
@@ -95,8 +97,8 @@ export function Lists() {
         <table className="entries">
           <thead>
             <tr>
-              <th scope="col">{deckId === 'vocab' ? 'Parola' : 'Kanji'}</th>
-              <th scope="col">Lettura</th>
+              <th scope="col">{deckId === 'kanji' ? 'Kanji' : 'Parola'}</th>
+              <th scope="col">{course.script ? 'Lettura' : 'Pronuncia'}</th>
               <th scope="col">Significato</th>
               <th scope="col"><span className="sr">Stato</span></th>
             </tr>
@@ -105,10 +107,10 @@ export function Lists() {
             {items.map((i) => (i.kind === 'vocab' || i.kind === 'kanji') && (
               <tr key={i.id} onClick={() => speaker.speak(spoken(i))}>
                 <th scope="row">
-                  <button type="button" lang="ja" aria-label={`${i.kind === 'vocab' ? i.word : i.char}, ascolta`}>{i.kind === 'vocab' ? i.word : i.char}</button>
+                  <button type="button" lang={course.id} aria-label={`${i.kind === 'vocab' ? i.word : i.char}, ascolta`}>{i.kind === 'vocab' ? i.word : i.char}</button>
                 </th>
-                <td lang="ja">
-                  {i.kind === 'vocab' ? i.reading : <><span>{i.on.join('、')}</span>{i.kun.length > 0 && <span>{i.kun.join('、')}</span>}</>}
+                <td lang={course.id}>
+                  {i.kind === 'vocab' ? (course.script || i.reading !== i.word) && i.reading : <><span>{i.on.join('、')}</span>{i.kun.length > 0 && <span>{i.kun.join('、')}</span>}</>}
                 </td>
                 <td>{i.it}</td>
                 <td><MemoryMark memory={memory(i)} /><span className="sr">{MEMORY_LABEL[memory(i)]}</span></td>

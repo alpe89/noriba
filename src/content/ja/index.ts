@@ -89,5 +89,5 @@ export const decks: Deck[] = [
 export const allVocab = vocab
 
 export const course: Course = {
-  id: 'ja', name: 'Giapponese', decks, lessons, phrases, dialogues, readings, vocab,
+  id: 'ja', name: 'Giapponese', goal: 'JLPT N5', script: true, decks, lessons, phrases, dialogues, readings, vocab,
 }

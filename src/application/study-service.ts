@@ -1,5 +1,6 @@
 import { mergeCards, parseBackup, type Backup } from '../domain/backup.ts'
 import { DEFAULT_SETTINGS, type CardState, type Grade, type ReviewEntry, type Settings } from '../domain/types.ts'
+import type { CourseId } from '../domain/course.ts'
 import type { ReviewStore, Scheduler } from '../ports/index.ts'
 
 export interface Snapshot {
@@ -21,7 +22,10 @@ export class StudyService {
   private readonly scheduler: Scheduler
   private readonly clock: () => number
 
-  constructor(store: ReviewStore, scheduler: Scheduler, clock: () => number = Date.now) {
+  private readonly course: CourseId
+
+  constructor(store: ReviewStore, scheduler: Scheduler, clock: () => number = Date.now, course: CourseId = 'ja') {
+    this.course = course
     this.store = store
     this.scheduler = scheduler
     this.clock = clock
@@ -82,6 +86,7 @@ export class StudyService {
       app: 'noriba',
       version: 1,
       exportedAt: this.clock(),
+      course: this.course,
       cards: [...this.snapshot.cards.values()],
       reviews: await this.store.allReviews(),
       settings: this.snapshot.settings,
@@ -91,6 +96,7 @@ export class StudyService {
 
   async importBackup(text: string): Promise<number> {
     const backup = parseBackup(text)
+    if ((backup.course ?? 'ja') !== this.course) throw new Error('Questo backup è di un’altra lingua: cambia corso qui sopra e riprova.')
     const cards = mergeCards(this.snapshot.cards.values(), backup.cards)
     await this.store.importAll(cards, backup.reviews)
     this.last = undefined

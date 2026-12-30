@@ -1,0 +1,199 @@
+# verbi di tutti i giorni
+get up | alzarsi | I [get up] at seven on weekdays. | Nei giorni feriali mi alzo alle sette.
+leave | partire, uscire | We [leave] home at eight every morning. | Ogni mattina usciamo di casa alle otto.
+arrive | arrivare | The train will [arrive] in ten minutes. | Il treno arriverà tra dieci minuti.
+bring | portare qui | Can you [bring] me a glass of water? | Mi porti un bicchiere d'acqua?
+take | prendere, portare via | You should [take] an umbrella with you. | Dovresti prendere un ombrello con te.
+carry | portare, reggere | Let me [carry] that bag for you. | Lascia che ti porti io quella borsa.
+wear | indossare | She always [wears] black shoes. | Porta sempre scarpe nere.
+spend | spendere, passare (tempo) | We [spend] August at the beach. | Passiamo agosto al mare.
+save | risparmiare, salvare | I want to [save] money for a car. | Voglio risparmiare per un'auto.
+borrow | prendere in prestito | Can I [borrow] your pen? | Posso prendere in prestito la tua penna?
+lend | prestare | Could you [lend] me ten euros? | Potresti prestarmi dieci euro?
+forget | dimenticare | Don't [forget] your keys! | Non dimenticare le chiavi!
+remember | ricordare | I can't [remember] his name. | Non riesco a ricordare il suo nome.
+remind | ricordare a qualcuno | Please [remind] me to call the dentist. | Per favore, ricordami di chiamare il dentista.
+learn | imparare | I'd like to [learn] how to swim. | Mi piacerebbe imparare a nuotare.
+teach | insegnare | My aunt [teaches] math at a high school. | Mia zia insegna matematica in un liceo.
+try | provare | You should [try] this cake, it's great. | Dovresti provare questa torta, è ottima.
+hope | sperare | I [hope] you feel better soon. | Spero che tu ti senta presto meglio.
+wait | aspettare | Please [wait] for me outside. | Per favore, aspettami fuori.
+happen | succedere | What [happened] to your arm? | Che cosa è successo al tuo braccio?
+choose | scegliere | It's hard to [choose] just one. | È difficile sceglierne solo uno.
+agree | essere d'accordo | I [agree] with you. | Sono d'accordo con te.
+believe | credere | I don't [believe] that story. | Non credo a quella storia.
+explain | spiegare | Can you [explain] this word to me? | Mi puoi spiegare questa parola?
+lose | perdere (un oggetto, una partita) | I often [lose] my phone at home. | Perdo spesso il telefono in casa.
+miss | perdere (un treno), sentire la mancanza | Hurry up or we'll [miss] the bus! | Sbrigati o perderemo l'autobus!
+win | vincere | I hope our team will [win] tonight. | Spero che stasera la nostra squadra vinca.
+earn | guadagnare | Nurses should [earn] more money. | Gli infermieri dovrebbero guadagnare di più.
+build | costruire | They want to [build] a new school here. | Vogliono costruire una nuova scuola qui.
+break | rompere | Be careful, don't [break] the glass. | Attento, non rompere il bicchiere.
+fix | riparare | My neighbor can [fix] your bike. | Il mio vicino può riparare la tua bici.
+share | condividere | We can [share] a pizza. | Possiamo dividere una pizza.
+follow | seguire | Just [follow] this road to the station. | Segui questa strada fino alla stazione.
+enjoy | godersi, apprezzare | Did you [enjoy] the movie? | Ti è piaciuto il film?
+worry | preoccuparsi | Don't [worry], everything is fine. | Non preoccuparti, va tutto bene.
+
+# passati irregolari
+bought | comprò, comprato | I [bought] these shoes last week. | Ho comprato queste scarpe la settimana scorsa.
+brought | portò, portato | She [brought] a cake to the party. | Ha portato una torta alla festa.
+thought | pensò, pensato | I [thought] you were at work. | Pensavo che fossi al lavoro.
+caught | prese, preso (al volo) | We [caught] the last train home. | Abbiamo preso l'ultimo treno per casa.
+taught | insegnò, insegnato | My father [taught] me to drive. | Mio padre mi ha insegnato a guidare.
+felt | sentì, sentito (una sensazione) | I [felt] very tired yesterday. | Ieri mi sentivo molto stanco.
+found | trovò, trovato | He [found] a wallet in the street. | Ha trovato un portafoglio per strada.
+told | disse, raccontato (a qualcuno) | She [told] me the truth. | Mi ha detto la verità.
+said | disse, detto | He [said] nothing about it. | Non ha detto niente in proposito.
+knew | sapeva, conosceva | I [knew] the answer, but I was shy. | Sapevo la risposta, ma ero timido.
+gave | diede | My sister [gave] me this book. | Mia sorella mi ha dato questo libro.
+wrote | scrisse | He [wrote] a long email to his boss. | Ha scritto una lunga email al suo capo.
+spoke | parlò | We [spoke] on the phone last night. | Ci siamo parlati al telefono ieri sera.
+drove | guidò | They [drove] all night to get here. | Hanno guidato tutta la notte per arrivare qui.
+slept | dormì, dormito | I [slept] for ten hours on Sunday. | Domenica ho dormito dieci ore.
+paid | pagò, pagato | We [paid] by card. | Abbiamo pagato con la carta.
+sold | vendette, venduto | They [sold] their house in May. | Hanno venduto la casa a maggio.
+kept | tenne, tenuto | I [kept] all your letters. | Ho tenuto tutte le tue lettere.
+heard | udì, sentito | I [heard] a strange noise. | Ho sentito uno strano rumore.
+met | incontrò, conosciuto | We [met] in college. | Ci siamo conosciuti all'università.
+
+# phrasal verb di base
+turn on | accendere | Can you [turn on] the light, please? | Puoi accendere la luce, per favore?
+turn off | spegnere | Remember to [turn off] the oven. | Ricordati di spegnere il forno.
+put on | mettersi (addosso) | It's cold, [put on] your coat. | Fa freddo, mettiti il cappotto.
+take off | togliersi, decollare | Please [take off] your shoes. | Per favore, togliti le scarpe.
+pick up | andare a prendere, raccogliere | I have to [pick up] the kids at four. | Devo andare a prendere i bambini alle quattro.
+look for | cercare | I have to [look for] my glasses. | Devo cercare i miei occhiali.
+look after | badare a | Who can [look after] the dog this weekend? | Chi può badare al cane questo fine settimana?
+find out | scoprire | We need to [find out] what time it opens. | Dobbiamo scoprire a che ora apre.
+give up | rinunciare, smettere | Don't [give up], you're nearly there. | Non mollare, ci sei quasi.
+come back | tornare | When will you [come back] from Chicago? | Quando tornerai da Chicago?
+wake up | svegliarsi | I usually [wake up] before the alarm. | Di solito mi sveglio prima della sveglia.
+grow up | crescere | Children [grow up] so fast. | I bambini crescono così in fretta.
+get on | salire (su un mezzo) | We can [get on] the bus here. | Possiamo salire sull'autobus qui.
+get off | scendere (da un mezzo) | You need to [get off] at the next stop. | Devi scendere alla prossima fermata.
+fill out | compilare | Please [fill out] this form. | Per favore, compili questo modulo.
+throw away | buttare via | Don't [throw away] that box. | Non buttare via quella scatola.
+
+# falsi amici
+actually | in realtà | I look Spanish, but [actually] I'm Italian. | Sembro spagnolo, ma in realtà sono italiano.
+currently | attualmente | She is [currently] looking for a job. | Attualmente sta cercando lavoro.
+library | biblioteca | You can borrow books from the [library]. | Puoi prendere in prestito i libri dalla biblioteca.
+bookstore | libreria (negozio) | I bought this novel at the [bookstore]. | Ho comprato questo romanzo in libreria.
+factory | fabbrica | He works in a car [factory]. | Lavora in una fabbrica di automobili.
+farm | fattoria | They keep cows on their [farm]. | Tengono delle mucche nella loro fattoria.
+parents | genitori | My [parents] live near Rome. | I miei genitori vivono vicino a Roma.
+relatives | parenti | We visit our [relatives] at Christmas. | A Natale andiamo a trovare i parenti.
+sensible | ragionevole, assennato | Be [sensible] and take a taxi. | Sii ragionevole e prendi un taxi.
+sensitive | sensibile | He is very [sensitive], so be kind. | È molto sensibile, quindi sii gentile.
+polite | educato | The waiter was very [polite]. | Il cameriere era molto educato.
+annoyed | infastidito | She was [annoyed] because I was late. | Era infastidita perché ero in ritardo.
+eventually | alla fine | It took hours, but [eventually] we found it. | Ci sono volute ore, ma alla fine l'abbiamo trovato.
+education | istruzione | A good [education] opens many doors. | Una buona istruzione apre molte porte.
+argument | litigio, discussione | They had an [argument] about money. | Hanno litigato per i soldi.
+
+# casa e oggetti
+kitchen | cucina | Dad is in the [kitchen], making lunch. | Papà è in cucina a preparare il pranzo.
+bedroom | camera da letto | My [bedroom] is on the second floor. | La mia camera da letto è al secondo piano.
+furniture | mobili | We need new [furniture] for the living room. | Ci servono mobili nuovi per il soggiorno.
+fridge | frigorifero | There's some milk in the [fridge]. | C'è del latte nel frigorifero.
+drawer | cassetto | The spoons are in the top [drawer]. | I cucchiai sono nel primo cassetto in alto.
+stairs | scale | The elevator is broken, so take the [stairs]. | L'ascensore è rotto, quindi prendi le scale.
+neighbor | vicino di casa | Our [neighbor] has a noisy dog. | Il nostro vicino ha un cane rumoroso.
+rent | affitto | We pay the [rent] on the first of the month. | Paghiamo l'affitto il primo del mese.
+towel | asciugamano | Is there a clean [towel] in the bathroom? | C'è un asciugamano pulito in bagno?
+trash | spazzatura | Could you take out the [trash]? | Potresti portare fuori la spazzatura?
+wall | muro, parete | There is a big map on the [wall]. | C'è una grande mappa sulla parete.
+tidy | ordinato | Her desk is always [tidy]. | La sua scrivania è sempre ordinata.
+
+# cibo e ristorante
+meal | pasto | Breakfast is my favorite [meal]. | La colazione è il mio pasto preferito.
+dish | piatto, pietanza | This is a typical [dish] from Naples. | Questo è un piatto tipico di Napoli.
+check | conto (al ristorante) | Could we have the [check], please? | Potremmo avere il conto, per favore?
+menu | menù | Can I see the [menu], please? | Posso vedere il menù, per favore?
+appetizer | antipasto | I'll have soup as an [appetizer]. | Come antipasto prendo la zuppa.
+dessert | dolce, dessert | We're too full for [dessert]. | Siamo troppo sazi per il dolce.
+vegetables | verdure | Children often don't like [vegetables]. | Ai bambini spesso non piacciono le verdure.
+spicy | piccante | This curry is too [spicy] for me. | Questo curry è troppo piccante per me.
+thirsty | assetato | I'm [thirsty], let's get some water. | Ho sete, prendiamo dell'acqua.
+hungry | affamato | Are you [hungry]? Dinner is ready. | Hai fame? La cena è pronta.
+delicious | delizioso | Thank you, that was [delicious]. | Grazie, era delizioso.
+waiter | cameriere | Ask the [waiter] for another fork. | Chiedi al cameriere un'altra forchetta.
+bottle | bottiglia | We ordered a [bottle] of red wine. | Abbiamo ordinato una bottiglia di vino rosso.
+slice | fetta | Would you like a [slice] of bread? | Vuoi una fetta di pane?
+
+# viaggi e città
+journey | viaggio (il tragitto) | The [journey] takes about two hours. | Il viaggio dura circa due ore.
+trip | gita, viaggio | We went on a school [trip] to Venice. | Siamo andati in gita scolastica a Venezia.
+flight | volo | Our [flight] leaves at six in the morning. | Il nostro volo parte alle sei di mattina.
+luggage | bagagli | How much [luggage] do you have? | Quanti bagagli ha?
+ticket | biglietto | I'd like a round-trip [ticket] to Boston. | Vorrei un biglietto di andata e ritorno per Boston.
+track | binario | The train leaves from [track] four. | Il treno parte dal binario quattro.
+delay | ritardo | There is a [delay] of twenty minutes. | C'è un ritardo di venti minuti.
+abroad | all'estero | Have you ever lived [abroad]? | Hai mai vissuto all'estero?
+map | mappa, cartina | Can you show me on the [map]? | Me lo può mostrare sulla cartina?
+corner | angolo | The bank is on the [corner]. | La banca è all'angolo.
+crowded | affollato | The beach is very [crowded] in July. | A luglio la spiaggia è molto affollata.
+crosswalk | strisce pedonali | Use the [crosswalk], the street is busy. | Usa le strisce, la strada è trafficata.
+traffic light | semaforo | Turn left at the [traffic light]. | Al semaforo gira a sinistra.
+town | cittadina | I grew up in a small [town] in Sicily. | Sono cresciuto in una cittadina siciliana.
+countryside | campagna | They moved to the [countryside]. | Si sono trasferiti in campagna.
+weather | tempo atmosferico | The [weather] was awful all week. | Il tempo è stato pessimo tutta la settimana.
+
+# lavoro e soldi
+job | lavoro, impiego | He got a new [job] in a bank. | Ha trovato un nuovo lavoro in banca.
+coworker | collega | I have lunch with a [coworker]. | Pranzo con un collega.
+meeting | riunione | The [meeting] starts at nine thirty. | La riunione inizia alle nove e mezza.
+company | azienda | She works for a small [company]. | Lavora per una piccola azienda.
+boss | capo | My [boss] is on vacation this week. | Il mio capo è in vacanza questa settimana.
+customer | cliente | The [customer] wants his money back. | Il cliente rivuole i suoi soldi.
+busy | impegnato, occupato | I'm [busy] now, can I call you later? | Ora sono impegnato, posso chiamarti dopo?
+appointment | appuntamento (dal medico, in ufficio) | I have an [appointment] with the doctor. | Ho un appuntamento dal medico.
+cheap | economico | This hotel is [cheap] but clean. | Questo albergo è economico ma pulito.
+expensive | costoso | New York is more [expensive] than Turin. | New York è più cara di Torino.
+receipt | scontrino | Keep the [receipt] in case you change your mind. | Tieni lo scontrino, nel caso cambiassi idea.
+change | resto, spiccioli | Here's your [change], two dollars and fifty cents. | Ecco il suo resto, due dollari e cinquanta.
+discount | sconto | Students get a ten percent [discount]. | Gli studenti hanno uno sconto del dieci per cento.
+size | taglia | Do you have this shirt in a bigger [size]? | Avete questa camicia in una taglia più grande?
+
+# salute e persone
+headache | mal di testa | I have a terrible [headache]. | Ho un terribile mal di testa.
+cold | raffreddore | I can't smell anything, I have a [cold]. | Non sento gli odori, ho il raffreddore.
+cough | tosse | That [cough] sounds bad. | Quella tosse non promette bene.
+medicine | medicina | Take this [medicine] twice a day. | Prenda questa medicina due volte al giorno.
+hurt | fare male | My feet [hurt] after a long walk. | Mi fanno male i piedi dopo una lunga camminata.
+healthy | sano | Fruit is a [healthy] snack. | La frutta è uno spuntino sano.
+tired | stanco | I'm too [tired] to go out. | Sono troppo stanco per uscire.
+friendly | cordiale, amichevole | The people here are very [friendly]. | Le persone qui sono molto cordiali.
+shy | timido | He was [shy] when he was a child. | Da bambino era timido.
+lazy | pigro | Don't be [lazy], come for a walk! | Non essere pigro, vieni a fare due passi!
+proud | orgoglioso | We are very [proud] of you. | Siamo molto orgogliosi di te.
+bored | annoiato | The kids are [bored], let's play a game. | I bambini si annoiano, facciamo un gioco.
+excited | entusiasta, emozionato | She is [excited] about the vacation. | È entusiasta per la vacanza.
+worried | preoccupato | Mom is [worried] about the exam. | La mamma è preoccupata per l'esame.
+surprised | sorpreso | I was [surprised] to see him there. | Ero sorpreso di vederlo lì.
+husband | marito | Her [husband] cooks every evening. | Suo marito cucina ogni sera.
+nephew | nipote maschio (di zii) | My [nephew] is my brother's son. | Mio nipote è il figlio di mio fratello.
+grandchildren | nipoti (di nonni) | My grandmother has six [grandchildren]. | Mia nonna ha sei nipoti.
+
+# parole che legano
+because | perché (nelle risposte) | I'm late [because] I missed the bus. | Sono in ritardo perché ho perso l'autobus.
+although | anche se, benché | We went out [although] it was raining. | Siamo usciti anche se pioveva.
+while | mentre | I read [while] the baby sleeps. | Leggo mentre il bambino dorme.
+until | fino a | The store is open [until] eight. | Il negozio è aperto fino alle otto.
+during | durante | Phones are off [during] the lesson. | I telefoni sono spenti durante la lezione.
+already | già | I've [already] had lunch, thanks. | Ho già pranzato, grazie.
+yet | ancora (nelle negative) | I haven't finished [yet]. | Non ho ancora finito.
+still | ancora (continua) | It's [still] raining outside. | Fuori sta ancora piovendo.
+too | troppo | This coffee is [too] hot to drink. | Questo caffè è troppo caldo da bere.
+enough | abbastanza | We don't have [enough] time. | Non abbiamo abbastanza tempo.
+together | insieme | Let's have dinner [together]. | Ceniamo insieme.
+instead | invece | There was no tea, so I had coffee [instead]. | Non c'era tè, quindi ho preso un caffè.
+almost | quasi | Wait, I'm [almost] ready. | Aspetta, sono quasi pronto.
+perhaps | forse | [Perhaps] she's stuck in traffic. | Forse è bloccata nel traffico.
+between | tra (due cose) | The coffee shop is [between] the bank and the church. | Il bar è tra la banca e la chiesa.
+behind | dietro | The cat is hiding [behind] the couch. | Il gatto si nasconde dietro il divano.
+in front of | davanti a | Our car is [in front of] the house. | La nostra auto è davanti alla casa.
+next to | accanto a | Come and sit [next to] me. | Vieni a sederti accanto a me.
+toward | verso | A man was walking [toward] us. | Un uomo camminava verso di noi.
+through | attraverso | We walked [through] the park. | Abbiamo camminato attraverso il parco.

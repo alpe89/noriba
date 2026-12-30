@@ -8,10 +8,12 @@ export type LineColor = DeckId | 'neutral'
 
 /** Il codice di stazione: lettera della linea e numero, nel colore della linea. */
 export function StationCode({ code, line, size = 'm' }: { code: string; line: LineColor; size?: 's' | 'm' | 'l' }) {
+  // Una linea è una lettera (F01) o un livello (A2-01).
+  const [, name, number] = code.match(/^([A-Z]\d(?=-|$)|[A-Z])-?(.*)$/)!
   return (
     <span className="code" data-line={line} data-size={size}>
-      <b>{code[0]}</b>
-      {code.length > 1 && <span>{code.slice(1)}</span>}
+      <b>{name}</b>
+      {number && <span>{number}</span>}
     </span>
   )
 }

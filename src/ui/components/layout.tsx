@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { Icon } from './Icon.tsx'
+import { Native } from './Native.tsx'
 import { ProgressTrack, type LineColor } from './rail.tsx'
 
 /** Titolo di sezione: giapponese in grande, italiano accanto, così il significato è sempre leggibile. */
@@ -7,7 +8,7 @@ export function PageHead({ native, title, children }: { native: string; title: s
   return (
     <header className="page-head">
       <h1 tabIndex={-1}>
-        <span lang="ja">{native}</span>
+        <Native>{native}</Native>
         <span>{title}</span>
       </h1>
       {children && <p>{children}</p>}

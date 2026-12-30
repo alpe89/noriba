@@ -3,6 +3,7 @@ import { buildNetwork, neighbours, type Line, type Network } from '../../domain/
 import { DAY, planToday, startOfDay } from '../../domain/session.ts'
 import type { DeckId } from '../../domain/types.ts'
 import { Icon } from '../components/Icon.tsx'
+import { Native } from '../components/Native.tsx'
 import { StationCode, StationTrack } from '../components/rail.tsx'
 import { Display, Mixed } from '../components/text.tsx'
 import { useApp } from '../context.ts'
@@ -22,7 +23,7 @@ export function Home() {
         <StationSign network={network} />
         <section className="board" aria-labelledby="partenze">
           <header>
-            <h2 id="partenze"><span lang="ja">発車</span> Sessione di oggi</h2>
+            <h2 id="partenze"><Native>発車</Native> Sessione di oggi</h2>
             {todo > 0 && <span>{todo} carte</span>}
           </header>
           {todo > 0 ? (
@@ -63,6 +64,7 @@ export function Home() {
 }
 
 function StationSign({ network }: { network: Network }) {
+  const { course } = useApp()
   const { current: line, finished } = network
   const { previous, next } = neighbours(network)
   const station = line.stations[line.at]!
@@ -70,19 +72,19 @@ function StationSign({ network }: { network: Network }) {
   return (
     <section className="sign" data-line={deck.id} aria-label="Dove sei">
       <div className="sign-line">
-        <span>Linea {deck.name} <span lang="ja">{deck.native}</span></span>
+        <span>{course.script && 'Linea '}{deck.name} <Native>{deck.native}</Native></span>
         <span>{finished ? 'Capolinea' : `Stazione ${line.at + 1} di ${line.stations.length}`}</span>
       </div>
       <div className="sign-name">
         <StationCode code={station.code} line={deck.id} size="l" />
         <Display as="h1" max={92}>{finished ? '終点' : station.name}</Display>
-        <p>{finished ? 'Hai visto tutte le carte per l’N5' : station.label}</p>
+        <p>{finished ? 'Hai visto tutte le carte del percorso' : station.label}</p>
       </div>
       <div className="sign-band" aria-hidden="true"><i /><b /><i data-ahead={!finished || undefined} /></div>
       <div className="sign-stops">
-        <p>{previous ? <><small>Da {previous.code}</small><span lang="ja">{previous.name}</span></> : <><small>Da</small>Partenza</>}</p>
+        <p>{previous ? <><small>Da {previous.code}</small><Native>{previous.name}</Native></> : <><small>Da</small>Partenza</>}</p>
         <p><strong>Sei qui</strong></p>
-        <p>{next ? <><small>Per {next.code}</small><span lang="ja">{next.name}</span></> : <><small>Per</small>JLPT N5</>}</p>
+        <p>{next ? <><small>Per {next.code}</small><Native>{next.name}</Native></> : <><small>Per</small>{course.goal}</>}</p>
       </div>
     </section>
   )
@@ -90,7 +92,7 @@ function StationSign({ network }: { network: Network }) {
 
 /** Dialoghi, letture e scrittura non fanno parte della coda di carte: si prendono quando si vuole. */
 function Connections() {
-  const { settings, course: { dialogues, readings } } = useApp()
+  const { settings, course: { dialogues, readings, script } } = useApp()
   const dialogue = dialogues.find((d) => !settings.doneDialogues.includes(d.id))
   const reading = readings.find((r) => !settings.readTexts.includes(r.id))
   const links = [
@@ -102,16 +104,18 @@ function Connections() {
       href: reading ? `#testo-${reading.id}` : '#leggi', native: '読解', title: 'Leggi',
       detail: reading?.title ?? 'Testi tutti letti', done: settings.readTexts.length, total: readings.length,
     },
-    { href: '#scrittura', native: '書取', title: 'Scrivi', detail: 'Kana, kanji e parole a mano' },
+    script
+      ? { href: '#scrittura', native: '書取', title: 'Scrivi', detail: 'Kana, kanji e parole a mano' }
+      : { href: '#ascolto', native: '聴解', title: 'Ascolta', detail: 'Riconosci le parole a orecchio' },
   ]
   return (
     <section className="connections" aria-labelledby="coincidenze">
-      <h2 id="coincidenze"><span lang="ja">乗換</span> Coincidenze</h2>
+      <h2 id="coincidenze"><Native>乗換</Native> Coincidenze</h2>
       <ul>
         {links.map((l) => (
           <li key={l.title}>
             <a href={l.href}>
-              <span lang="ja" aria-hidden="true">{l.native}</span>
+              <Native hidden>{l.native}</Native>
               <span><b>{l.title}</b><span>{l.detail}</span></span>
               {l.total === undefined
                 ? <span />
@@ -126,7 +130,8 @@ function Connections() {
 }
 
 function RouteMap({ network, now }: { network: Network; now: number }) {
-  const { cards, settings, service, course: { decks } } = useApp()
+  const { cards, settings, service, course } = useApp()
+  const { decks } = course
   const remaining = decks
     .filter((d) => !settings.knownDecks.includes(d.id))
     .reduce((n, d) => n + d.items.filter((i) => !cards.has(i.id)).length, 0)
@@ -139,13 +144,18 @@ function RouteMap({ network, now }: { network: Network; now: number }) {
     })
   return (
     <section className="map" aria-labelledby="mappa">
-      <h2 id="mappa"><span lang="ja">路線図</span> La linea per l’N5</h2>
+      <h2 id="mappa"><Native>路線図</Native> Verso il {course.goal}</h2>
       <ol className="map-main">
         {network.main.map((l) => <MapLine key={l.deck.id} line={l} onToggle={toggleKnown} />)}
-        <li className="map-end" data-reached={network.finished || undefined}>
+        {course.upcoming?.length ? (
+          <li className="map-end">
+            <span className="map-terminal" aria-hidden="true" />
+            <p><b>{course.upcoming.join(', ')}</b> <span>in preparazione</span></p>
+          </li>
+        ) : <li className="map-end" data-reached={network.finished || undefined}>
           <span className="map-terminal" aria-hidden="true" />
-          <p><b>JLPT N5</b> <span lang="ja">終点</span></p>
-        </li>
+          <p><b>{course.goal}</b> <Native>終点</Native></p>
+        </li>}
       </ol>
       <h3>In parallelo, dal primo giorno</h3>
       <ol><MapLine line={network.phrases} onToggle={toggleKnown} /></ol>
@@ -178,7 +188,7 @@ function MapLine({ line, onToggle }: { line: Line; onToggle: (id: DeckId) => voi
       <StationCode code={deck.code} line={deck.id} />
       <div>
         <p className="map-title">
-          <b>{deck.name}</b> <span lang="ja">{deck.native}</span>
+          <b>{deck.name}</b> <Native>{deck.native}</Native>
           <span className="status">{label}</span>
         </p>
         <StationTrack stations={stations} line={deck.id} label={`${done} stazioni completate su ${stations.length}`} />
@@ -190,6 +200,11 @@ function MapLine({ line, onToggle }: { line: Line; onToggle: (id: DeckId) => voi
         )}
         {deck.id === 'phrases' && status !== 'completed' && (
           <p className="map-next"><Mixed>{`Prossima lezione: ${stations[line.at]!.label}`}</Mixed></p>
+        )}
+        {/^[abc]\d$/.test(deck.id) && status !== 'completed' && (
+          <button type="button" className="link" onClick={() => onToggle(deck.id)}>
+            {status === 'known' ? `Rimetti le parole di livello ${deck.code} tra le carte` : `So già le parole di livello ${deck.code}`}
+          </button>
         )}
         {(deck.id === 'hiragana' || deck.id === 'katakana') && status !== 'completed' && (
           <button type="button" className="link" onClick={() => onToggle(deck.id)}>

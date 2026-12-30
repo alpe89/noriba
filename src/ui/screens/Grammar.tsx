@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { buildLine } from '../../domain/route.ts'
 import { Icon } from '../components/Icon.tsx'
+import { Native } from '../components/Native.tsx'
 import { PageHead } from '../components/layout.tsx'
 import { RouteList, StationCode } from '../components/rail.tsx'
 import { Japanese, Mixed, plainText } from '../components/text.tsx'
@@ -66,7 +67,7 @@ export function LessonScreen({ id }: { id: string }) {
         </section>
       ))}
       <section className="sentences">
-        <h2><span lang="ja">例文</span> Esempi</h2>
+        <h2><Native>例文</Native> Esempi</h2>
         <ul>
           {phrases.filter((p) => p.lesson === id).map((p) => {
             const text = plainText(p.tokens)

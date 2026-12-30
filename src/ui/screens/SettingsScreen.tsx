@@ -1,14 +1,15 @@
 import { useState } from 'react'
+import { COURSES } from '../../content/courses.ts'
 import { PageHead } from '../components/layout.tsx'
 import { AudioButton } from '../components/voice.tsx'
-import { useApp, useJapaneseVoice } from '../context.ts'
+import { useApp, useVoice } from '../context.ts'
 
 const isPreview = import.meta.env.MODE === 'preview'
 
 export function SettingsScreen() {
-  const { service, settings, cards, speaker } = useApp()
+  const { service, settings, cards, speaker, course, changeCourse } = useApp()
   // Le voci arrivano in ritardo: quando ci sono, la schermata si aggiorna.
-  const voice = useJapaneseVoice()
+  const voice = useVoice()
   const [backup, setBackup] = useState('')
   const [message, setMessage] = useState('')
 
@@ -34,7 +35,7 @@ export function SettingsScreen() {
     const url = URL.createObjectURL(new Blob([await service.exportBackup()], { type: 'application/json' }))
     const a = document.createElement('a')
     a.href = url
-    a.download = `noriba-${new Date().toLocaleDateString('sv')}.json`
+    a.download = `noriba-${course.id}-${new Date().toLocaleDateString('sv')}.json`
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     return 'File scaricato.'
@@ -44,6 +45,15 @@ export function SettingsScreen() {
     <div className="settings">
       <PageHead native="設定" title="Opzioni" />
       <section>
+      <h2>Lingua da studiare</h2>
+      <div className="picker" role="group" aria-label="Lingua da studiare">
+        {COURSES.map((c) => (
+          <button type="button" key={c.id} aria-pressed={c.id === course.id} onClick={() => c.id !== course.id && changeCourse(c.id)}>{c.name}</button>
+        ))}
+      </div>
+      <p className="note">Ogni lingua ha carte, progressi e opzioni sue. Cambiando non si perde niente.</p>
+      </section>
+      <section>
       <h2>Studio</h2>
       <label className="range-label" htmlFor="nuove">Carte nuove al giorno <span className="count">{settings.newPerDay}</span></label>
       <input
@@ -51,7 +61,7 @@ export function SettingsScreen() {
         onChange={(e) => service.updateSettings({ newPerDay: Number(e.target.value) })}
       />
       <p className="note">Ogni carta nuova si porta dietro molti ripassi nei giorni dopo. Oltre 20 il carico cresce in fretta.</p>
-      <label className="check">
+      {course.script && <><label className="check">
         <input
           type="checkbox" id="lettura" checked={settings.showReading}
           onChange={(e) => service.updateSettings({ showReading: e.target.checked })}
@@ -64,7 +74,7 @@ export function SettingsScreen() {
           onChange={(e) => service.updateSettings({ showRomaji: e.target.checked })}
         />
         Mostra il romaji nelle frasi
-      </label>
+      </label></>}
       <label className="check">
         <input
           type="checkbox" id="voce" checked={settings.autoSpeak}
@@ -78,13 +88,13 @@ export function SettingsScreen() {
       <h2>Voce</h2>
       {voice && speaker.voices().length > 1 && (
         <>
-          <label htmlFor="scelta-voce">Voce giapponese</label>
+          <label htmlFor="scelta-voce">Voce per il {course.name.toLowerCase()}</label>
           <select id="scelta-voce" value={speaker.voiceName()} onChange={(e) => service.updateSettings({ voice: e.target.value })}>
             {speaker.voices().map((v) => <option key={v} value={v}>{v}{v.startsWith('Google') ? ' (richiede internet)' : ''}</option>)}
           </select>
         </>
       )}
-      <div className="tools"><AudioButton text="こんにちは。これはテストです。" label="Prova la voce" /></div>
+      <div className="tools"><AudioButton text={course.script ? 'こんにちは。これはテストです。' : 'Hello! This is a test.'} label="Prova la voce" /></div>
       <p className="note">
         {speaker.voiceName() ? `Voce in uso: ${speaker.voiceName()}. ` : ''}Se sul tasto compaiono le barre ma non senti nulla, prova
         un’altra voce qui sopra, poi controlla volume e dispositivo di uscita.
@@ -118,12 +128,16 @@ export function SettingsScreen() {
       </section>
       <section>
       <h2>Fonti</h2>
-      <p className="note">
+      {course.script ? <p className="note">
         Il JLPT non pubblica liste ufficiali: vocaboli e kanji N5 seguono quelle di Jonathan Waller (tanos.co.uk, CC BY),
         tramite open-anki-jlpt-decks. Letture dei kanji verificate su KANJIDIC dell'EDRDG (CC BY-SA 4.0). Tratti di
         KanjiVG, Ulrich Apel (CC BY-SA 3.0). Traduzioni, spiegazioni, frasi, dialoghi e
         testi sono stati scritti da un'IA e non rivisti da un madrelingua: se qualcosa non ti torna, controllalo.
-      </p>
+      </p> : <p className="note">
+        Inglese americano. Pronuncia dal CMU Pronouncing Dictionary della Carnegie Mellon University (BSD), convertita in
+        alfabeto fonetico. Scelta delle parole per livello, traduzioni, spiegazioni, frasi, dialoghi e testi sono stati scritti da
+        un'IA e non rivisti da un madrelingua: il livello è una stima, non una lista ufficiale.
+      </p>}
       </section>
     </div>
   )

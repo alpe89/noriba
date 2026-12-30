@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import { listeningOptions } from '../../domain/answer.ts'
+import { listeningOptions, spokenWord } from '../../domain/answer.ts'
 import type { VocabItem } from '../../domain/types.ts'
 import { Icon } from '../components/Icon.tsx'
 import { PageHead } from '../components/layout.tsx'
 import { useSpeaking } from '../components/voice.tsx'
-import { useApp, useJapaneseVoice } from '../context.ts'
+import { useApp, useVoice } from '../context.ts'
 
 const pick = (pool: VocabItem[], not?: VocabItem) => {
   const others = pool.filter((v) => v !== not)
@@ -14,7 +14,7 @@ const pick = (pool: VocabItem[], not?: VocabItem) => {
 export function Listening() {
   const { cards, speaker, course } = useApp()
   const speakable = useMemo(() => course.vocab.filter((v) => !v.word.includes('～')), [course])
-  const voice = useJapaneseVoice()
+  const voice = useVoice()
   const playing = useSpeaking() !== undefined
   const seen = useMemo(() => speakable.filter((v) => cards.has(v.id)), [cards])
   // Con poche parole viste si pesca dalle prime 40 del percorso.
@@ -23,7 +23,7 @@ export function Listening() {
   const options = useMemo(() => listeningOptions(target, pool), [target])
   const [chosen, setChosen] = useState<VocabItem>()
   const [score, setScore] = useState({ right: 0, total: 0 })
-  const say = (v: VocabItem) => speaker.speak(v.reading.split('・')[0]!)
+  const say = (v: VocabItem) => speaker.speak(spokenWord(v))
 
   const choose = (v: VocabItem) => {
     if (chosen) return
@@ -41,11 +41,11 @@ export function Listening() {
     <div className="listening">
       <a className="bar-action" href="#parla"><Icon name="back" />Parla</a>
       <PageHead native="聴解" title="Ascolto">
-        Senti una parola, scegli il significato. All’esame l’ascolto ha una soglia minima sua: 19 punti su 60.
+        Senti una parola, scegli il significato.{course.script && ' All’esame l’ascolto ha una soglia minima sua: 19 punti su 60.'}
       </PageHead>
       {voice === false ? (
         <p className="notice">
-          Questo dispositivo non ha una voce giapponese. Installala dalle impostazioni di sistema,
+          Questo dispositivo non ha una voce per questa lingua. Installala dalle impostazioni di sistema,
           alla voce sintesi vocale, poi riapri la pagina.
         </p>
       ) : (
@@ -68,7 +68,7 @@ export function Listening() {
           <div className="reveal" role="status">
             {chosen && (
               <>
-                <p><b lang="ja">{target.word}</b> <span lang="ja">{target.reading !== target.word && target.reading}</span></p>
+                <p><b lang={course.id}>{target.word}</b> <span lang={course.id}>{target.reading !== target.word && target.reading}</span></p>
                 <button type="button" className="primary" onClick={next}>Prossima</button>
               </>
             )}

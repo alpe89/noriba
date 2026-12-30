@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon } from './components/Icon.tsx'
+import { Native } from './components/Native.tsx'
 import { VoiceNotice } from './components/voice.tsx'
 import { DialogueScreen } from './screens/DialogueScreen.tsx'
 import { Grammar, LessonScreen } from './screens/Grammar.tsx'
@@ -80,7 +81,7 @@ function Routes() {
           <nav className="tabs" aria-label="Sezioni">
             {TABS.map((t) => (
               <a key={t.id} href={`#${t.id}`} aria-current={tabOf(route) === t.id ? 'page' : undefined}>
-                <span lang="ja" aria-hidden="true">{t.native}</span>
+                <Native hidden>{t.native}</Native>
                 <b>{t.label}</b>
               </a>
             ))}

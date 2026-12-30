@@ -1,0 +1,92 @@
+# checkin | Arrivo in albergo | Sei alla reception, hai prenotato una camera.
+< Buonasera, posso aiutarla? | Good evening, how can I help you?
+> Salve, ho una prenotazione a nome Rossi. | Hello, I have a booking under the name Rossi.
+< Due notti, giusto? | Two nights, is that right?
+> Sì, esatto. La colazione è inclusa? | Yes, that's right. Is breakfast included?
+< Sì, dalle sette alle dieci. | Yes, it is. It's from seven to ten.
+> Perfetto. Qual è la password del wifi? | Perfect. What's the wifi password?
+< È sulla sua chiave magnetica. Camera 204, secondo piano. | It's on your key card. You're in room 204, on the second floor.
+> Grazie mille. C'è un ascensore? | Thank you very much. Is there an elevator?
+
+# ristorante | Al ristorante | Ordini la cena e chiedi il conto.
+< Siete pronti per ordinare? | Are you ready to order?
+> Sì, vorrei la zuppa, per favore. | Yes, I'd like the soup, please.
+< E come piatto principale? | And for your main course?
+> Prendo il pollo. È piccante? | I'll have the chicken. Is it spicy?
+< Un po', ma possiamo farlo senza peperoncino. | A little, but we can make it without chili.
+> Senza peperoncino, per favore. | Without chili, please.
+< Qualcosa da bere? | Anything to drink?
+> Solo dell'acqua del rubinetto, grazie. | Just some tap water, thanks.
+< Era tutto di suo gradimento? | Was everything all right?
+> Sì, era delizioso. Potremmo avere il conto? | Yes, it was delicious. Could we have the check?
+
+# medico | Dal medico | Non ti senti bene da qualche giorno.
+< Che problema c'è? | What seems to be the problem?
+> Ho mal di gola e un brutto raffreddore. | I have a sore throat and a bad cold.
+< Da quanto tempo si sente così? | How long have you felt like this?
+> Da tre giorni. | For three days.
+< Ha la febbre? | Do you have a fever?
+> Ieri sera sì, ma oggi sto un po' meglio. | I did last night, but I feel a bit better today.
+< Prenda questa medicina due volte al giorno. | Take this medicine twice a day.
+> Devo restare a casa? | Do I have to stay at home?
+< Sì, dovrebbe riposare fino a lunedì. | Yes, you should rest until Monday.
+> Va bene. Grazie, dottore. | All right. Thank you, doctor.
+
+# indicazioni | Chiedere la strada | Cerchi il museo e fermi una passante.
+> Mi scusi, sa come si arriva al museo? | Excuse me, do you know how to get to the museum?
+< Certo. Vada dritto fino al semaforo. | Sure. Go straight until the traffic light.
+> E poi? | And then?
+< Giri a sinistra. È accanto alla biblioteca. | Turn left. It's next to the library.
+> È lontano a piedi? | Is it a long walk?
+< No, circa dieci minuti. | No, about ten minutes.
+> Quindi dritto, poi a sinistra al semaforo. | So straight ahead, then left at the traffic light.
+< Esatto. Non può sbagliare. | That's right. You can't miss it.
+> Grazie del suo aiuto! | Thanks for your help!
+
+# negozio | Un reso | Vuoi restituire un maglione comprato sabato.
+< Salve, posso aiutarla? | Hi there, can I help you?
+> Sì, vorrei restituire questo maglione. | Yes, I'd like to return this sweater.
+< C'è qualche problema? | Is there anything wrong with it?
+> È troppo piccolo. L'ho comprato sabato. | It's too small. I bought it on Saturday.
+< Ha lo scontrino? | Do you have the receipt?
+> Sì, eccolo. Avete una taglia più grande? | Yes, here it is. Do you have a bigger size?
+< Mi dispiace, solo in blu. | I'm sorry, only in blue.
+> Allora preferirei un rimborso. | Then I'd prefer a refund.
+< Nessun problema. Ha pagato con la carta? | No problem. Did you pay by card?
+> Sì, con questa. | Yes, with this one.
+
+# telefono | Al telefono | Devi spostare un appuntamento.
+< Studio dentistico, buongiorno. | Dentist's office, good morning.
+> Buongiorno, sono Paola Rossi. | Good morning, this is Paola Rossi.
+< Salve, signora Rossi. Come posso aiutarla? | Hello, Mrs. Rossi. How can I help?
+> Ho un appuntamento martedì, ma non posso venire. | I have an appointment on Tuesday, but I can't come.
+< Vuole spostarlo? | Would you like to change it?
+> Sì, per favore. È possibile giovedì? | Yes, please. Is Thursday possible?
+< Giovedì alle quattro e mezza va bene? | Is four thirty on Thursday OK?
+> Mi dispiace, può ripetere? | I'm sorry, could you say that again?
+< Giovedì, alle quattro e mezza. | Thursday, at four thirty.
+> Sì, va benissimo. A giovedì. | Yes, that's great. See you on Thursday.
+
+# lavoro | Il primo giorno | Una collega ti accoglie in ufficio.
+< Ciao! Devi essere la persona nuova. | Hi! You must be the new person.
+> Sì, ho iniziato oggi. Piacere di conoscerti. | Yes, I started today. Nice to meet you.
+< Piacere mio. Dove lavoravi prima? | Nice to meet you too. Where did you work before?
+> Lavoravo in un piccolo negozio. | I used to work in a small store.
+< Com'è andata la mattinata? | How was your morning?
+> Bene, ma ci sono molte cose da imparare. | Good, but there's a lot to learn.
+< Non preoccuparti, è normale. Hai già pranzato? | Don't worry, that's normal. Have you had lunch yet?
+> Non ancora. C'è un bar qui vicino? | Not yet. Is there a café near here?
+< Sì, ci andiamo insieme. | Yes, let's go together.
+> Volentieri, grazie! | I'd love to, thanks!
+
+# finesettimana | Un invito | Un'amica ti propone qualcosa per sabato.
+< Che cosa fai questo fine settimana? | What are you doing this weekend?
+> Niente di speciale. Perché? | Nothing special. Why?
+< Andiamo al lago. Vuoi venire? | We're going to the lake. Do you want to come?
+> Mi piacerebbe! A che ora partite? | I'd love to! What time are you leaving?
+< Verso le nove. Possiamo passare a prenderti. | Around nine. We can pick you up.
+> Fantastico. Devo portare qualcosa? | That's great. Should I bring anything?
+< Magari un po' di frutta. E un asciugamano. | Maybe some fruit. And a towel.
+> E se piove? | What if it rains?
+< Se piove, andiamo al cinema. | If it rains, we'll go to the movies.
+> Buona idea. Ci vediamo sabato! | Good idea. See you on Saturday!

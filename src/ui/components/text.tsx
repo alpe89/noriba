@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties } from 'react'
+import { plainText } from '../../domain/answer.ts'
 import type { Token } from '../../domain/types.ts'
 import { useApp } from '../context.ts'
 
@@ -6,7 +7,7 @@ const KANJI = /\p{Script=Han}/u
 const JAPANESE_RUN = /([\u3005-\u30ff\u3400-\u9fff～]+)/
 
 export const isKanji = (c: string) => KANJI.test(c)
-export const plainText = (tokens: Token[]) => tokens.map((t) => t.text).join('')
+export { plainText } from '../../domain/answer.ts'
 
 export const romajiOf = (tokens: Token[]) => tokens.map((t) => t.romaji).join(' ')
 
@@ -21,19 +22,21 @@ export function Mixed({ children }: { children: string }) {
   )
 }
 
-/** Giapponese in grande, ridotto quanto basta per stare su una riga. */
+/** La lingua studiata in grande, ridotta quanto basta per stare su una riga. */
 export function Display({ children, max, as: Tag = 'span' }: { children: string; max: number; as?: 'h1' | 'span' }) {
-  const style = { '--n': [...children].length, '--max': `${max}px` } as CSSProperties
+  const { course } = useApp()
+  const style = { '--n': course.script ? [...children].length : Math.ceil(children.length * 0.62), '--max': `${max}px` } as CSSProperties
   return (
     <span className="fit">
-      <Tag lang="ja" className="display" style={style}>{children}</Tag>
+      <Tag lang={course.id} className="display" style={style}>{children}</Tag>
     </span>
   )
 }
 
 /** Una frase con la lettura sopra i kanji e, se attivo, il romaji sotto. */
 export function Japanese({ tokens, romaji = true }: { tokens: Token[]; romaji?: boolean }) {
-  const { settings } = useApp()
+  const { settings, course } = useApp()
+  if (!course.script) return <span className="japanese"><span lang={course.id}>{plainText(tokens)}</span></span>
   return (
     <span className="japanese">
       <span lang="ja">

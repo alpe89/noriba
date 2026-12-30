@@ -1,0 +1,85 @@
+# mattina | La mattina di Emma | A2 | Emma's morning
+- Emma si sveglia alle sei e mezza ogni giorno. | Emma {wakes up=si sveglia} at six thirty every day.
+- Per prima cosa porta fuori il cane. | First, she {takes the dog out=porta fuori il cane} for a walk.
+- Poi fa colazione con suo marito. | Then she {has breakfast=fa colazione} with her husband.
+- Di solito va al lavoro in bici, ma oggi piove. | She {usually=di solito} cycles to work, but today it's raining.
+- Così sta aspettando l'autobus con un grande ombrello. | So she is waiting for the bus with a big {umbrella=ombrello}.
+- L'autobus è in ritardo, ma Emma non è preoccupata. | The bus is {late=in ritardo}, but Emma isn't {worried=preoccupata}.
+? Che cosa fa Emma per prima cosa? | Porta fuori il cane | Fa colazione | Prende l'autobus
+? Perché oggi non va in bici? | Perché piove | Perché la bici è rotta | Perché è in ritardo
+
+# valigia | La valigia sbagliata | A2 | The wrong suitcase
+- L'anno scorso Tom è andato a Dublino per lavoro. | Last year Tom went to Dublin {on business=per lavoro}.
+- All'aeroporto ha preso una valigia nera ed è andato in albergo. | At the airport he {picked up=prese} a black {suitcase=valigia} and went to his hotel.
+- Quando l'ha aperta, è rimasto molto sorpreso. | When he opened it, he was very {surprised=sorpreso}.
+- Era piena di giocattoli e vestiti da bambino. | It was {full of=piena di} {toys=giocattoli} and children's clothes.
+- Ha chiamato subito l'aeroporto. | He called the airport {straight away=subito}.
+- Un'ora dopo una famiglia è arrivata con la sua valigia. | An hour later, a family arrived with his suitcase.
+- Hanno riso tutti, e Tom ha cenato con loro. | They all {laughed=risero}, and Tom had dinner with them.
+? Che cosa c'era nella valigia? | Giocattoli e vestiti | Documenti di lavoro | Libri
+? Com'è finita la storia? | Hanno cenato insieme | Tom ha perso la valigia | La famiglia si è arrabbiata
+
+# vicino | Il nuovo vicino | A2 | The new neighbor
+- Un mese fa un uomo anziano si è trasferito nella casa accanto. | A month ago an old man {moved into=si trasferì in} the house next door.
+- Non parlava mai con nessuno. | He never {spoke=parlava} to anyone.
+- Una sera stavo cucinando quando è andata via la luce. | One evening I was cooking when the lights {went out=si spensero}.
+- Qualcuno ha bussato alla mia porta. | Somebody {knocked on=bussò a} my door.
+- Era il mio vicino, con due candele in mano. | It was my {neighbor=vicino}, with two {candles=candele} in his hand.
+- «Ho pensato che ne avessi bisogno», ha detto. | "I thought you might need these," he said.
+- Da allora beviamo il tè insieme ogni domenica. | {Since then=da allora}, we have had tea together every Sunday.
+? Che cosa ha portato il vicino? | Due candele | Del tè | La cena
+? Che cosa fanno ora la domenica? | Bevono il tè insieme | Cucinano insieme | Vanno a camminare
+
+# lavoro | Un nuovo lavoro | A2 | A new job
+- Sara lavora in un ospedale da otto anni. | Sara has worked in a hospital for eight years.
+- Le piacciono i suoi colleghi, ma è spesso stanca. | She likes her {coworkers=colleghi}, but she is often tired.
+- La settimana scorsa ha visto un annuncio per una piccola clinica. | Last week she saw an {ad=annuncio} for a small clinic.
+- Lo stipendio è più basso, ma non dovrebbe lavorare di notte. | The {salary=stipendio} is lower, but she wouldn't have to work at night.
+- Ha un colloquio giovedì mattina. | She has an {interview=colloquio} on Thursday morning.
+- Se le offrono il posto, dirà di sì. | If they {offer=offrono} her the job, she'll say yes.
+? Qual è il vantaggio del nuovo lavoro? | Niente turni di notte | Uno stipendio più alto | È più vicino a casa
+? Quando ha il colloquio? | Giovedì mattina | La settimana scorsa | Lunedì sera
+
+# ricetta | La torta della nonna | A2 | Grandma's cake
+- Mia nonna faceva la migliore torta di mele del paese. | My grandmother used to make the best apple cake in the village.
+- Non ha mai scritto la ricetta. | She never wrote down the {recipe=ricetta}.
+- «Un po' di zucchero e abbastanza farina», diceva sempre. | "A little sugar and enough {flour=farina}," she always said.
+- Dopo che è morta, ho provato a farla molte volte. | After she {died=morì}, I tried to make it many times.
+- Era troppo secca, o troppo dolce. | It was too {dry=secca}, or too {sweet=dolce}.
+- Ieri mia figlia ne ha assaggiata una fetta e ha sorriso. | Yesterday my daughter {tasted=assaggiò} a slice and {smiled=sorrise}.
+- «Sa di casa», ha detto. | "It {tastes like=sa di} home," she said.
+? Perché è difficile rifare la torta? | La ricetta non è mai stata scritta | Gli ingredienti sono cari | Il forno è vecchio
+? Che cosa pensa la figlia della torta? | Che sa di casa | Che è troppo dolce | Che è troppo secca
+
+# telefoni | Una settimana senza telefono | A2 | A week without a phone
+- Leo passava cinque ore al giorno sul telefono. | Leo used to {spend=passare} five hours a day on his phone.
+- Il mese scorso ha deciso di spegnerlo per una settimana. | Last month he {decided=decise} to {turn it off=spegnerlo} for a week.
+- Il primo giorno è stato il più difficile. | The first day was the {hardest=più difficile}.
+- Si annoiava e non sapeva che cosa fare. | He was {bored=annoiato} and didn't know what to do.
+- Il terzo giorno ha iniziato a leggere un romanzo. | On the third day he started reading a {novel=romanzo}.
+- Alla fine della settimana dormiva meglio. | {By the end=alla fine} of the week, he was sleeping better.
+- Adesso lascia il telefono in cucina ogni sera. | Now he {leaves=lascia} his phone in the kitchen every night.
+? Che cosa ha fatto il terzo giorno? | Ha iniziato un romanzo | Ha riacceso il telefono | Ha dormito tutto il giorno
+? Che cosa fa adesso la sera? | Lascia il telefono in cucina | Legge sul telefono | Spegne il telefono alle otto
+
+# mercato | Il mercato del sabato | A2 | The Saturday market
+- Ogni sabato c'è un mercato davanti alla chiesa. | Every Saturday there is a market {in front of=davanti a} the church.
+- È più economico del supermercato, e la frutta è più fresca. | It's {cheaper=più economico} than the supermarket, and the fruit is fresher.
+- Il signor Green vende verdure lì da trent'anni. | Mr. Green has sold vegetables there for thirty years.
+- Conosce tutti i clienti per nome. | He knows all his {customers=clienti} by name.
+- Se arrivi presto, ti offre una tazza di tè. | If you arrive early, he'll offer you a cup of tea.
+- L'anno prossimo andrà in pensione. | Next year he is going to {retire=andare in pensione}.
+- Suo nipote prenderà il suo posto. | His {grandson=nipote (di nonno)} will {take his place=prendere il suo posto}.
+? Da quanto tempo lavora lì il signor Green? | Da trent'anni | Da tre anni | Dall'anno scorso
+? Chi prenderà il suo posto? | Suo nipote | Sua moglie | Un cliente
+
+# isola | Vivere su un'isola | A2 | Living on an island
+- Solo sessanta persone vivono su quest'isola scozzese. | Only sixty people live on this {Scottish=scozzese} {island=isola}.
+- C'è una scuola, un negozio e nessun semaforo. | There is one school, one store and no {traffic lights=semafori}.
+- La posta arriva in barca due volte alla settimana. | The mail arrives by boat {twice a week=due volte a settimana}.
+- D'inverno le tempeste possono durare giorni. | In winter, {storms=tempeste} can {last=durare} for days.
+- Molti giovani se ne vanno, ma alcuni tornano. | Many young people leave, but some of them {come back=tornano}.
+- «Qui nessuno chiude a chiave la porta», dice la maestra. | "{Nobody=nessuno} {locks=chiude a chiave} their door here," says the teacher.
+- «Non ho mai vissuto in un posto più tranquillo.» | "I have never lived in a {quieter=più tranquillo} place."
+? Come arriva la posta? | In barca | In aereo | Su strada
+? Che cosa dice la maestra delle porte? | Nessuno le chiude a chiave | Sono sempre rotte | Sono tutte blu

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react'
-import type { Course } from '../domain/course.ts'
+import type { Course, CourseId } from '../domain/course.ts'
 import type { StudyService } from '../application/study-service.ts'
 import type { Recognizer, Speaker } from '../ports/index.ts'
 
@@ -8,6 +8,8 @@ interface AppServices {
   speaker: Speaker
   recognizer: Recognizer
   course: Course
+  /** Passa a un'altra lingua e riapre l'app. */
+  changeCourse: (id: CourseId) => void
   /** false se il browser nega IndexedDB: i progressi si perdono chiudendo. */
   persistent: boolean
 }
@@ -21,7 +23,7 @@ export function useApp() {
   return { ...app, ...snapshot }
 }
 
-export function useJapaneseVoice(): boolean | undefined {
+export function useVoice(): boolean | undefined {
   const { speaker } = useApp()
   const [ok, setOk] = useState<boolean>()
   useEffect(() => {

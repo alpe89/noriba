@@ -1,5 +1,6 @@
 import { stationCode } from '../../domain/route.ts'
 import { Icon } from '../components/Icon.tsx'
+import { Native } from '../components/Native.tsx'
 import { PageHead } from '../components/layout.tsx'
 import { RouteList } from '../components/rail.tsx'
 import { useApp } from '../context.ts'
@@ -10,7 +11,7 @@ export function Speak() {
   return (
     <>
       <PageHead native="会話" title="Parla">
-        Otto situazioni reali. L’altra persona parla, tu rispondi ad alta voce, poi controlli.
+        Situazioni reali. L’altra persona parla, tu rispondi ad alta voce, poi controlli.
       </PageHead>
       <RouteList
         line="phrases"
@@ -24,7 +25,7 @@ export function Speak() {
         })}
       />
       <a className="side-link" href="#ascolto">
-        <span lang="ja" aria-hidden="true">聴解</span>
+        <Native hidden>聴解</Native>
         <span><b>Ascolto</b><span>Senti una parola e scegli il significato</span></span>
         <Icon name="next" />
       </a>

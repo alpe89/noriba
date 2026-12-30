@@ -10,7 +10,7 @@
     "build:preview": "vite build --mode preview",
     "preview": "vite preview",
     "test": "vitest run",
-    "content": "node scripts/build-content.mjs",
+    "content": "node scripts/build-content.mjs && node scripts/build-english.mjs",
     "fonts": "node scripts/build-fonts.mjs"
   },
   "dependencies": {
@@ -28,6 +28,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "cmu-pronouncing-dictionary": "^3.0.0",
     "fake-indexeddb": "^6.2.9",
     "subset-font": "^2.10.0",
     "typescript": "^7.1.2",

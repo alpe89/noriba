@@ -1,18 +1,29 @@
+import type { CourseId } from '../domain/course.ts'
 import type { Speaker, SpeakerState } from '../ports/index.ts'
 
-// Voci caricaturali di macOS e iOS: parlano giapponese, ma non sono un buon modello di pronuncia.
-const NOVELTY = /^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/
+// Voci caricaturali di macOS e iOS: parlano la lingua, ma non sono un buon modello di pronuncia.
+const NOVELTY = /^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Good News|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/
 const NATURAL = /premium|enhanced|natural|siri/i
-const KNOWN = /Kyoko|O-?Ren|Hattori|Otoya|Nanami|Keita|Google/i
+const KNOWN = /Kyoko|O-?Ren|Hattori|Otoya|Nanami|Keita|Google|Samantha|Ava|Allison|Daniel|Aria|Jenny|Guy/i
 
-const score = (name: string) => (NOVELTY.test(name) ? -1 : NATURAL.test(name) ? 2 : KNOWN.test(name) ? 1 : 0)
+/** Lingua predefinita e velocità: in giapponese un po' più piano, chi studia parte da zero. */
+const SPEECH: Record<CourseId, { lang: string; rate: number }> = {
+  ja: { lang: 'ja-JP', rate: 0.85 },
+  en: { lang: 'en-US', rate: 0.95 },
+}
 
-const japaneseVoices = <T extends { name: string; lang: string }>(voices: T[]): T[] =>
-  voices.filter((v) => v.lang.replace('_', '-').startsWith('ja')).sort((a, b) => score(b.name) - score(a.name))
+type Voice = { name: string; lang: string }
+const langOf = (v: Voice) => v.lang.replace('_', '-')
+const score = (v: Voice, lang: string) =>
+  (NOVELTY.test(v.name) ? -10 : NATURAL.test(v.name) ? 4 : KNOWN.test(v.name) ? 2 : 0) + (langOf(v) === lang ? 3 : 0)
+
+const voicesFor = <T extends Voice>(course: CourseId, voices: T[]): T[] =>
+  voices.filter((v) => langOf(v).startsWith(course))
+    .sort((a, b) => score(b, SPEECH[course].lang) - score(a, SPEECH[course].lang))
 
 /** La voce scelta dall'utente se c'è ancora, altrimenti la migliore. */
-export function pickJapaneseVoice<T extends { name: string; lang: string }>(voices: T[], preferred?: string | null): T | undefined {
-  const all = japaneseVoices(voices)
+export function pickVoice<T extends Voice>(course: CourseId, voices: T[], preferred?: string | null): T | undefined {
+  const all = voicesFor(course, voices)
   return all.find((v) => v.name === preferred) ?? all[0]
 }
 
@@ -20,6 +31,7 @@ export function pickJapaneseVoice<T extends { name: string; lang: string }>(voic
 const START_TIMEOUT = 4000
 
 export function createWebSpeaker(
+  course: CourseId,
   preferred: () => string | null = () => null,
   synth = typeof window === 'undefined' ? undefined : window.speechSynthesis,
 ): Speaker {
@@ -31,13 +43,13 @@ export function createWebSpeaker(
     state = { ...state, ...next }
     listeners.forEach((l) => l())
   }
-  const japanese = () => pickJapaneseVoice(synth?.getVoices() ?? [], preferred())
+  const best = () => pickVoice(course, synth?.getVoices() ?? [], preferred())
 
   const start = (text: string, voice: SpeechSynthesisVoice, retry: boolean) => {
     const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = 'ja-JP'
+    utterance.lang = langOf(voice)
     utterance.voice = voice
-    utterance.rate = 0.85
+    utterance.rate = SPEECH[course].rate
     latest = utterance
     clearTimeout(timer)
     // `cancel` fa scattare gli eventi della voce precedente: conta solo l'ultima richiesta.
@@ -80,25 +92,25 @@ export function createWebSpeaker(
   return {
     async available() {
       if (!synth) return false
-      if (japanese()) return true
+      if (best()) return true
       // Chrome carica le voci in ritardo.
       await new Promise<void>((resolve) => {
         const wait = setTimeout(resolve, 1500)
         synth.addEventListener?.('voiceschanged', () => (clearTimeout(wait), resolve()), { once: true })
       })
-      return Boolean(japanese())
+      return Boolean(best())
     },
     speak(text) {
-      const voice = japanese()
+      const voice = best()
       if (!synth || !voice) return
       // Safari può perdere una frase chiesta subito dopo `cancel`: si interrompe solo se serve.
       latest = undefined
       if (synth.speaking || synth.pending) synth.cancel()
       start(text, voice, true)
     },
-    voiceName: () => japanese()?.name,
+    voiceName: () => best()?.name,
     voices: () => {
-      const names = japaneseVoices(synth?.getVoices() ?? []).map((v) => v.name)
+      const names = voicesFor(course, synth?.getVoices() ?? []).map((v) => v.name)
       const good = names.filter((n) => !NOVELTY.test(n))
       return good.length ? good : names
     },

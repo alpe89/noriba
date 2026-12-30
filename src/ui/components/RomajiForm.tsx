@@ -15,7 +15,7 @@ interface RomajiFormProps {
   ref?: Ref<HTMLInputElement>
 }
 
-/** Risposta scritta in romaji. Il pulsante di invio sta fuori, nei comandi fissi. */
+/** Risposta scritta, in romaji o in inglese. Il pulsante di invio sta fuori, nei comandi fissi. */
 export function RomajiForm({ label, placeholder, value, onChange, onSubmit, result, verdict, ref }: RomajiFormProps) {
   return (
     <form id={ROMAJI_FORM} onSubmit={(e) => { e.preventDefault(); onSubmit() }}>

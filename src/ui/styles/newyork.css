@@ -1,0 +1,83 @@
+/* Corso di inglese: cartelli della metropolitana di New York. Nero, riga bianca in alto, Helvetica bianca, dischi colorati.
+   Il testo resta bianco: i colori delle linee stanno solo su dischi, binari e bordi. */
+[data-course='en'] {
+  --ny-black: #000000;
+  --ny-white: #ffffff;
+  --ny-red: #d92f27;
+  --ny-green: #00853a;
+  --ny-blue: #2b62d9;
+  --ny-purple: #b933ad;
+  --ny-orange: #c24a00;
+  --ny-yellow: #fccc0a;
+
+  --bg: #000000;
+  --surface: #1a1a1a;
+  --text: #ffffff;
+  --text-2: #b0b0b0;
+  --divider: #3a3a3a;
+  --control: #7a7a7a;
+  --ink: #000000;
+  --bullet-ink: var(--ny-white);
+  --latin: 'Helvetica Neue', Helvetica, Arial, 'Inter', sans-serif;
+  --jp: var(--latin);
+  --display: var(--latin);
+  --mono: var(--latin);
+  --radius: 0px;
+}
+[data-course='en'] :is([data-line='a2']) { --line: var(--ny-red); }
+[data-course='en'] :is([data-line='b1']) { --line: var(--ny-green); }
+[data-course='en'] :is([data-line='b2']) { --line: var(--ny-blue); }
+[data-course='en'] :is([data-line='c1']) { --line: var(--ny-purple); }
+[data-course='en'] :is([data-line='c2']) { --line: var(--ny-orange); }
+[data-course='en'] :is([data-line='phrases']) { --line: var(--ny-yellow); --bullet-ink: var(--ny-black); }
+[data-course='en'] :is([data-line='neutral']) { --line: var(--ny-white); --bullet-ink: var(--ny-black); }
+
+[data-course='en'] {
+  /* Il cartello: riga bianca staccata dal bordo superiore. */
+  & .sign, & .page-head h1, & .lesson-head, & .reader-head { position: relative; border-top: 2px solid var(--text); padding-top: 16px; }
+  & .page-head h1 { flex-direction: row; }
+  & .page-head h1 > [lang='en'] { font-size: 44px; font-weight: 700; letter-spacing: -.03em; }
+  & .page-head h1 > :last-child { color: var(--text-2); font-weight: 500; }
+  & :is(.display, .page h2 > [lang='en'], .sentence, .prompt) { font-weight: 700; letter-spacing: -.03em; }
+  & .page h2 > [lang='en'] { font-size: var(--fs-l); }
+
+  /* Dischi di linea */
+  & .code { border-radius: 50%; color: var(--bullet-ink); font-weight: 700; letter-spacing: -.02em; }
+  & .code b { font-size: 18px; font-weight: 700; }
+  & .code span { display: none; }
+  & .code[data-size='s'], & .code[data-size='s'] b { padding: 0; font-size: 12px; font-weight: 700; }
+  & .code[data-size='s'] { width: 26px; height: 26px; }
+  & .code[data-size='l'] b { font-size: 26px; }
+  & .map-line[data-status='locked'] > .code { background: var(--bg); color: var(--text); }
+  & .map-line[data-status='current'] > .code { outline-color: var(--text); }
+
+  /* Binari colorati con fermate tonde, come sulla mappa */
+  & .sign-band b { width: 30px; height: 30px; border: 6px solid var(--text); border-radius: 50%; background: var(--ny-black); }
+  & .sign-band i { height: 12px; }
+  & .sign-band i[data-ahead] { background: var(--line); border: 0; opacity: .45; }
+  & .station-track::before { inset: 6px 0; }
+  & .station-track i[data-state='done']::before { inset: 6px 0; }
+  & .station-track i::after { border-radius: 50%; }
+  & .station-track i[data-state='done']::after { background: var(--ny-black); border-color: var(--text); }
+  & .station-track i[data-state='here']::after { border-color: var(--text); background: var(--line); }
+  & .route-node::before, & .route li[data-state='done'] .route-node { border-radius: 50%; }
+  & .route li[data-state='done'] .route-node { color: var(--bullet-ink); }
+  & .route li[data-state='here'] .route-node::before { border: 5px solid var(--line); background: var(--text); }
+  & .map-terminal { width: 18px; height: 18px; margin: 0 auto; border-radius: 50%; background: var(--ny-black); }
+  & .tabs a::before { border-radius: 50%; }
+  & .progress b { border-radius: 50%; background: var(--text); }
+
+  /* Testo sempre bianco */
+  & :is(.sign-line > :first-child, .map-line .status, .route li[data-state='here'] :is(.route-code, .route-status), .chat [data-mine] .who,
+    .tool[data-active], .tool[aria-pressed='true'], .cloze b) { color: var(--text); }
+  & .tool[aria-pressed='true'] { box-shadow: inset 0 -3px var(--line); }
+  & .cloze b { border-bottom: 3px solid var(--line); }
+  & .play[data-active] { background: var(--text); color: var(--ink); }
+
+  & .connections a { grid-template-columns: 76px minmax(0, 1fr) auto auto; }
+  & :is(.connections a, .side-link) > [lang='en'] { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+  & .tabs a span { font-weight: 700; letter-spacing: -.01em; }
+  & .count, & .board td { font-variant-numeric: tabular-nums; }
+  & .spoken { line-height: 1.5; padding-block: 10px; }
+  & .spoken .icon { margin-top: 4px; }
+}

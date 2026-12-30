@@ -22,7 +22,8 @@ export interface Line {
   at: number
 }
 
-export const stationCode = (letter: string, index: number) => `${letter}${String(index + 1).padStart(2, '0')}`
+export const stationCode = (line: string, index: number) =>
+  `${line}${line.length > 1 ? '-' : ''}${String(index + 1).padStart(2, '0')}`
 
 export function buildLine(deck: Deck, decks: Deck[], cards: Cards, settings: Settings, isCurrent: boolean): Line {
   const known = settings.knownDecks.includes(deck.id)

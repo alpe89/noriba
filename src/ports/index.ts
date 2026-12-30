@@ -32,11 +32,11 @@ export interface SpeakerState {
 }
 
 export interface Speaker {
-  /** false se il dispositivo non ha una voce giapponese. */
+  /** false se il dispositivo non ha una voce nella lingua del corso. */
   available(): Promise<boolean>
   speak(text: string): void
   voiceName(): string | undefined
-  /** Le voci giapponesi adatte a studiare, dalla migliore. */
+  /** Le voci adatte a studiare, dalla migliore. */
   voices(): string[]
   current(): SpeakerState
   /** Chiude l'avviso di voce non partita. */

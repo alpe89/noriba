@@ -1,7 +1,8 @@
+import type { CourseId } from '../domain/course.ts'
 import type { Recognizer } from '../ports/index.ts'
 
 /** Riconoscimento vocale del browser. L'audio passa dai server di Google o Apple. */
-export function createWebRecognizer(): Recognizer {
+export function createWebRecognizer(course: CourseId): Recognizer {
   const w = typeof window === 'undefined' ? undefined : (window as any)
   // Le anteprime incorporate non danno accesso al microfono.
   const Api = import.meta.env.MODE === 'preview' ? undefined : (w?.SpeechRecognition ?? w?.webkitSpeechRecognition)
@@ -14,7 +15,7 @@ export function createWebRecognizer(): Recognizer {
         const session = new Api()
         current = session
         let heard = ''
-        session.lang = 'ja-JP'
+        session.lang = course === 'ja' ? 'ja-JP' : 'en-US'
         session.interimResults = false
         session.maxAlternatives = 1
         session.onresult = (e: any) => {

@@ -1,4 +1,5 @@
-export type DeckId = 'phrases' | 'hiragana' | 'katakana' | 'vocab' | 'kanji'
+export type Level = 'a2' | 'b1' | 'b2' | 'c1' | 'c2'
+export type DeckId = 'phrases' | 'hiragana' | 'katakana' | 'vocab' | 'kanji' | Level
 
 interface BaseItem {
   id: string
@@ -17,9 +18,12 @@ export interface KanaItem extends BaseItem {
 export interface VocabItem extends BaseItem {
   kind: 'vocab'
   word: string
+  /** Come si legge: kana in giapponese, alfabeto fonetico in inglese. Uguale a `word` se non serve. */
   reading: string
   it: string
   theme: string
+  /** Se c'è, la carta chiede di completare questa frase con `answer`. */
+  example?: { before: string; answer: string; after: string; it: string }
 }
 
 export interface KanjiItem extends BaseItem {
@@ -31,6 +35,7 @@ export interface KanjiItem extends BaseItem {
   examples: { word: string; reading: string; it: string }[]
 }
 
+/** Una parola di una frase. In inglese `romaji` è vuoto e `kana` è la parola senza maiuscola iniziale né punteggiatura. */
 export interface Token {
   text: string
   kana: string
@@ -72,6 +77,8 @@ export interface Lesson {
   id: string
   title: string
   goal: string
+  /** Livello del Quadro europeo, per i corsi che ne hanno più di uno. */
+  level?: string
   grammar: { title: string; text: string }[]
 }
 

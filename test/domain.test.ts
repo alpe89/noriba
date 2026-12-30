@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest'
 import { createDexieStore } from '../src/adapters/dexie-store.ts'
 import { createFsrsScheduler } from '../src/adapters/fsrs-scheduler.ts'
 import { createMemoryStore } from '../src/adapters/memory-store.ts'
-import { pickJapaneseVoice } from '../src/adapters/web-speaker.ts'
+import { pickVoice } from '../src/adapters/web-speaker.ts'
 import { StudyService } from '../src/application/study-service.ts'
 import { kanjiInfo, loadStrokes } from '../src/content/ja/script.ts'
 import { allVocab, decks, dialogues, lessons, phrases as allPhrases, readings } from '../src/content/ja/index.ts'
 import { toRomaji } from '../src/content/ja/romaji.ts'
-import { heardMatches, isPhraseCorrect, correctWords, isSentenceRomajiCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
+import { heardMatches, isPhraseCorrect, correctWords, isSentenceCorrect, isRomajiCorrect, listeningOptions, phraseTiles } from '../src/domain/answer.ts'
 import { buildQueue, DAY, planToday, startOfTomorrow } from '../src/domain/session.ts'
 import { DEFAULT_SETTINGS, type CardState, type KanaItem } from '../src/domain/types.ts'
 
@@ -120,12 +120,12 @@ describe('letture', () => {
 })
 
 describe('voce', () => {
-  const pick = (...names: string[]) => pickJapaneseVoice(names.map((name) => ({ name, lang: 'ja-JP' })))?.name
+  const pick = (...names: string[]) => pickVoice('ja', names.map((name) => ({ name, lang: 'ja-JP' })))?.name
   it('preferisce una voce naturale a quelle caricaturali di macOS', () => {
     expect(pick('Eddy (Japanese (Japan))', 'Kyoko', 'Rocko (Japanese (Japan))')).toBe('Kyoko')
     expect(pick('Kyoko', 'Kyoko (Enhanced)')).toBe('Kyoko (Enhanced)')
     expect(pick('Eddy (Japanese (Japan))')).toBe('Eddy (Japanese (Japan))')
-    expect(pickJapaneseVoice([{ name: 'Alice', lang: 'it-IT' }])).toBeUndefined()
+    expect(pickVoice('ja', [{ name: 'Alice', lang: 'it-IT' }])).toBeUndefined()
   })
 })
 
@@ -195,30 +195,30 @@ describe('frasi scritte in romaji', () => {
   it('ogni frase accetta il romaji mostrato, anche senza spazi e punteggiatura', () => {
     const refused = mine.filter((tokens) => {
       const shown = tokens.map((x) => x.romaji)
-      return !isSentenceRomajiCorrect(tokens, shown.join(' ')) || !isSentenceRomajiCorrect(tokens, shown.join('').replace(/[^a-z]/g, '').toUpperCase())
+      return !isSentenceCorrect(tokens, shown.join(' ')) || !isSentenceCorrect(tokens, shown.join('').replace(/[^a-z]/g, '').toUpperCase())
     })
     expect(refused).toEqual([])
   })
   it('accetta le particelle scritte come in kana e le grafie equivalenti', () => {
     const where = t(['トイレ', 'toire'], ['は', 'wa'], ['どこ', 'doko'], ['です', 'desu'], ['か', 'ka?'])
-    expect(isSentenceRomajiCorrect(where, 'Toire ha doko desu ka')).toBe(true)
-    expect(isSentenceRomajiCorrect(t(['こんにちは', 'konnichiwa']), 'konnichiha')).toBe(true)
-    expect(isSentenceRomajiCorrect(t(['ありがとう', 'arigatou']), 'arigatō')).toBe(true)
-    expect(isSentenceRomajiCorrect(t(['しゅっちょう', 'shucchou']), 'syuttyou')).toBe(true)
-    expect(isSentenceRomajiCorrect(t(['まって', 'matte']), 'matte')).toBe(true)
-    expect(isSentenceRomajiCorrect(t(['みず', 'mizu'], ['を', 'o']), 'mizu wo')).toBe(true)
+    expect(isSentenceCorrect(where, 'Toire ha doko desu ka')).toBe(true)
+    expect(isSentenceCorrect(t(['こんにちは', 'konnichiwa']), 'konnichiha')).toBe(true)
+    expect(isSentenceCorrect(t(['ありがとう', 'arigatou']), 'arigatō')).toBe(true)
+    expect(isSentenceCorrect(t(['しゅっちょう', 'shucchou']), 'syuttyou')).toBe(true)
+    expect(isSentenceCorrect(t(['まって', 'matte']), 'matte')).toBe(true)
+    expect(isSentenceCorrect(t(['みず', 'mizu'], ['を', 'o']), 'mizu wo')).toBe(true)
   })
   it('accetta il romaji di ogni riga delle letture e dice fin dove è giusta', () => {
     const rows = readings.flatMap((r) => r.sentences.map((s) => s.tokens))
-    expect(rows.filter((tokens) => !isSentenceRomajiCorrect(tokens, tokens.map((x) => x.romaji).join(' ')))).toEqual([])
+    expect(rows.filter((tokens) => !isSentenceCorrect(tokens, tokens.map((x) => x.romaji).join(' ')))).toEqual([])
     const line = t(['まいあさ', 'maiasa'], ['ろくじ', 'rokuji'], ['に', 'ni'], ['おきます', 'okimasu.'])
     expect(correctWords(line, 'maiasa rokuji de okimasu')).toBe(2)
     expect(correctWords(line, 'boh')).toBe(0)
     expect(correctWords(line, 'maiasa rokuji ni okimasu ne')).toBe(4)
   })
   it('rifiuta parole sbagliate, vocali corte e risposte vuote', () => {
-    expect(isSentenceRomajiCorrect(t(['おばあさん', 'obaasan']), 'obasan')).toBe(false)
-    expect(isSentenceRomajiCorrect(t(['これ', 'kore'], ['は', 'wa']), 'sore wa')).toBe(false)
-    expect(isSentenceRomajiCorrect(t(['はい', 'hai']), ' ')).toBe(false)
+    expect(isSentenceCorrect(t(['おばあさん', 'obaasan']), 'obasan')).toBe(false)
+    expect(isSentenceCorrect(t(['これ', 'kore'], ['は', 'wa']), 'sore wa')).toBe(false)
+    expect(isSentenceCorrect(t(['はい', 'hai']), ' ')).toBe(false)
   })
 })

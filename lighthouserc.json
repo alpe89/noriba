@@ -4,9 +4,9 @@
       "startServerCommand": "npm run preview",
       "startServerReadyPattern": "Local",
       "url": [
-        "http://localhost:4173/",
-        "http://localhost:4173/?p=studio#studio",
-        "http://localhost:4173/?p=elenchi#elenchi"
+        "http://localhost:4173/?corso=ja",
+        "http://localhost:4173/?corso=ja&p=studio#studio",
+        "http://localhost:4173/?corso=ja&p=elenchi#elenchi"
       ],
       "numberOfRuns": 3
     },

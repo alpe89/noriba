@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const css = readFileSync('src/ui/styles/tokens.css', 'utf8')
+const css = ['tokens', 'newyork'].map((f) => readFileSync(`src/ui/styles/${f}.css`, 'utf8')).join('')
 const token = (name: string) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6})`))![1]!
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -21,6 +21,18 @@ describe('sistema grafico', () => {
   })
   it.each([...lines, 'text', 'error'])('l’inchiostro si legge su %s', (c) => {
     expect(contrast('ink', c)).toBeGreaterThanOrEqual(4.5)
+  })
+  describe('metropolitana di New York', () => {
+    const levels = ['ny-red', 'ny-green', 'ny-blue', 'ny-purple', 'ny-orange']
+    it.each(levels)('la lettera bianca si legge sul disco %s', (c) => {
+      expect(contrast(c, 'ny-white')).toBeGreaterThanOrEqual(4.5)
+    })
+    it.each([...levels, 'ny-yellow'])('%s si distingue dal nero dei cartelli', (c) => {
+      expect(contrast(c, 'ny-black')).toBeGreaterThanOrEqual(3)
+    })
+    it('la lettera nera si legge sul disco giallo', () => {
+      expect(contrast('ny-black', 'ny-yellow')).toBeGreaterThanOrEqual(4.5)
+    })
   })
   it('i bordi dei comandi superano 3:1', () => {
     expect(contrast('control', 'bg')).toBeGreaterThanOrEqual(3)

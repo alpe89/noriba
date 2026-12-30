@@ -2,6 +2,7 @@
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 var(--fs-m)/1.5 var(--latin), var(--jp); overflow-x: clip; }
 [lang='ja'] { font-family: var(--jp); }
+[lang='en'] { --jp: var(--latin); --display: var(--latin); font-family: var(--latin); }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
 b, strong { font-weight: 600; }
 ul, ol { list-style: none; }
@@ -82,9 +83,9 @@ h1:focus { outline: none; }
 
 .page { max-width: 1168px; margin: 0 auto; padding: 24px var(--margin) calc(var(--tabs) + 48px + env(safe-area-inset-bottom)); }
 .page h2 { font-size: var(--fs-m); font-weight: 600; }
-.page h2 > [lang='ja'] { font-family: var(--display); font-weight: 900; font-size: 18px; margin-right: 6px; }
+.page h2 > :is([lang='ja'], [lang='en']) { font-family: var(--display); font-weight: 900; font-size: 18px; margin-right: 6px; }
 .page-head h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
-.page-head h1 > [lang='ja'] { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1.15; }
+.page-head h1 > :is([lang='ja'], [lang='en']) { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1.15; }
 .page-head h1 > :last-child { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
 .page-head p { color: var(--text-2); margin-top: 8px; max-width: 46ch; }
 
@@ -108,7 +109,7 @@ h1:focus { outline: none; }
   .listening > .bar-action, .lesson > .bar-action { grid-column: 1 / -1; justify-self: start; margin-top: -24px; margin-bottom: 16px; }
   .listening > .page-head, .lesson > .lesson-head { grid-row: 2 / span 40; }
   .page-head h1 { flex-direction: column; }
-  .page-head h1 > [lang='ja'] { font-size: 64px; }
+  .page-head h1 > :is([lang='ja'], [lang='en']) { font-size: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; }

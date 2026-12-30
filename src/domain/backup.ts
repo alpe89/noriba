@@ -1,9 +1,12 @@
+import type { CourseId } from './course.ts'
 import type { CardState, ReviewEntry, Settings } from './types.ts'
 
 export interface Backup {
   app: 'noriba'
   version: 1
   exportedAt: number
+  /** Assente nei backup fatti quando c'era solo il giapponese. */
+  course?: CourseId
   cards: CardState[]
   reviews: ReviewEntry[]
   settings: Settings
