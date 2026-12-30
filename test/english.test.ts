@@ -70,6 +70,7 @@ describe('corso di inglese', () => {
     const network = buildNetwork(decks, new Map(), DEFAULT_SETTINGS)
     expect(network.current.deck.id).toBe('a2')
     expect(network.current.stations[0]!.code).toBe('A2-01')
+    expect(network.main.map((l) => l.status)).toEqual(['current', 'locked'])
   })
   it('l’ascolto propone quattro significati diversi', () => {
     for (const v of course.vocab) expect(new Set(listeningOptions(v, course.vocab).map((o) => o.it)).size).toBe(4)

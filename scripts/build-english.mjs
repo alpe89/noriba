@@ -71,7 +71,7 @@ for (const level of LEVELS) {
   for (const line of read('vocab')) {
     if (line.startsWith('# ')) { theme = line.slice(2); continue }
     const [word, it, sentence, sentenceIt] = line.split(' | ')
-    const m = sentence?.match(/^(.*)\[(.+)\](.*)$/)
+    const m = sentence?.match(/^([^[]*)\[([^[\]]+)\]([^[]*)$/)
     if (!m || !sentenceIt) fail('vocab', line)
     vocab.push({
       id: `en:vocab:${word}`, level, word, reading: reading(word), it, theme: `${level}:${theme}`,

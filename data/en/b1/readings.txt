@@ -1,0 +1,63 @@
+# lettera | La lettera nel libro | B1 | The letter in the book
+- Nora compra libri usati da quando era studentessa. | Nora has been buying {used=usati} books since she was a student.
+- Lo scorso autunno ha trovato una lettera dentro un vecchio romanzo. | Last fall, she found a letter {inside=dentro} an old novel.
+- Era stata scritta nel 1968 da un soldato a sua sorella. | It had been written in 1968 by a {soldier=soldato} to his sister.
+- La lettera non era mai stata aperta. | The letter had never been opened.
+- Nora si chiese se qualcuno della famiglia fosse ancora vivo. | Nora {wondered=si chiese} whether anyone in the family was still {alive=vivo}.
+- Dopo tre settimane di ricerche ha trovato la sorella, che ora aveva ottantun anni. | After three weeks of {research=ricerche}, she {tracked down=rintracciò} the sister, who was now eighty-one.
+- «Ho pensato per tutta la vita che non mi avesse mai scritto», ha detto. | "My whole life, I thought he had never written to me," she said.
+? Perché la sorella non sapeva della lettera? | Non era mai stata aperta | L'aveva persa | L'aveva letta e dimenticata
+? Come ha fatto Nora a trovare la sorella? | Con settimane di ricerche | Per caso | Tramite un annuncio
+
+# quattro | Quattro giorni alla settimana | B1 | Four days a week
+- Due anni fa una piccola azienda ha provato a chiudere il venerdì. | Two years ago, a small company tried closing on Fridays.
+- Gli stipendi sono rimasti uguali, e anche il carico di lavoro. | Salaries stayed the same, and {so did=e così anche} the {workload=carico di lavoro}.
+- All'inizio i dipendenti erano preoccupati di non farcela. | At first, {employees=dipendenti} were worried they wouldn't {keep up=tenere il passo}.
+- Allora hanno accorciato le riunioni e spento le notifiche. | So they made meetings shorter and turned off {notifications=notifiche}.
+- Alla fine dell'anno le vendite erano aumentate leggermente. | By the end of the year, sales had {increased=aumentate} {slightly=leggermente}.
+- Non tutti sono convinti, però. | Not everyone is {convinced=convinti}, {though=però}.
+- «Funziona per noi, ma un ospedale non può chiudere il venerdì», ammette la direttrice. | "It works for us, but a hospital can't close on Fridays," the director {admits=ammette}.
+? Che cosa è successo alle vendite? | Sono aumentate un po' | Sono crollate | Sono raddoppiate
+? Che cosa ammette la direttrice? | Che non funziona per tutti | Che è stato un errore | Che gli stipendi sono scesi
+
+# silenzio | Un caffè senza parole | B1 | A café without words
+- In questo caffè nessuno prende le ordinazioni ad alta voce. | At this café, nobody takes orders {out loud=ad alta voce}.
+- La maggior parte del personale è sorda e usa la lingua dei segni. | Most of the {staff=personale} are {deaf=sordi} and use {sign language=lingua dei segni}.
+- I clienti possono indicare il menù o imparare qualche segno. | Customers can {point to=indicare} the menu or learn a few signs.
+- La proprietaria ha avuto l'idea dopo essere stata rifiutata in venti colloqui. | The owner {came up with=ebbe} the idea after being {turned down=rifiutata} in twenty interviews.
+- «Se nessuno voleva assumermi, dovevo assumermi da sola», scherza. | "If nobody wanted to {hire=assumere} me, I had to hire myself," she {jokes=scherza}.
+- Il posto è così popolare che al sabato c'è la fila. | The place is so popular that there's a {line=fila} on Saturdays.
+? Come si ordina in questo caffè? | A gesti o indicando il menù | Con un'app | Ad alta voce al bancone
+? Che cosa ha spinto la proprietaria ad aprire? | Venti colloqui andati male | Un'eredità | Un corso di cucina
+
+# sonno | Perché dormiamo male | B1 | Why we sleep badly
+- Molti di noi danno la colpa allo stress quando dormono male. | Many of us {blame=danno la colpa a} stress when we sleep badly.
+- Tuttavia, secondo i medici, il problema spesso inizia nel pomeriggio. | {However=tuttavia}, {according to=secondo} doctors, the problem often starts in the afternoon.
+- Un caffè alle quattro può essere ancora nel sangue a mezzanotte. | A coffee at four can still be in your {blood=sangue} at midnight.
+- Anche la luce degli schermi rende più difficile addormentarsi. | Light from {screens=schermi} also makes it harder to {fall asleep=addormentarsi}.
+- Gli esperti consigliano di alzarsi ogni giorno alla stessa ora, anche la domenica. | Experts {recommend=consigliano} getting up at the same time every day, {even=anche} on Sundays.
+- Se non riesci a dormire, non restare a letto a guardare l'orologio. | If you can't sleep, don't stay in bed {staring at=fissando} the clock.
+- Alzati, leggi qualcosa di noioso e riprova. | Get up, read something {boring=noioso}, and try again.
+? Che cosa si dice del caffè alle quattro? | Può restare in circolo fino a mezzanotte | Aiuta a digerire | Non ha effetti sul sonno
+? Che cosa conviene fare se non si dorme? | Alzarsi e leggere | Restare a letto | Guardare il telefono
+
+# sentiero | Persi sul sentiero | B1 | Lost on the trail
+- Avevamo fatto quel sentiero una dozzina di volte, perciò non avevamo portato una mappa. | We had {hiked=percorso a piedi} that {trail=sentiero} a dozen times, so we hadn't brought a map.
+- Verso le tre è scesa la nebbia, e non vedevamo più a dieci metri. | Around three, {fog=nebbia} came down, and we couldn't see thirty feet ahead.
+- Mio fratello insisteva che dovevamo continuare a camminare. | My brother {insisted=insisteva} that we should {keep walking=continuare a camminare}.
+- Io volevo aspettare, e abbiamo litigato per un quarto d'ora. | I wanted to wait, and we {argued=litigammo} for fifteen minutes.
+- Poi abbiamo sentito una campana, molto debole, alla nostra sinistra. | Then we heard a {bell=campana}, very {faint=debole}, to our left.
+- Era una mucca. L'abbiamo seguita fino alla fattoria. | It was a cow. We followed it {all the way to=fino a} the farm.
+- Da allora porto sempre una mappa, e rispetto le mucche. | Since then, I have always carried a map, and I {respect=rispetto} cows.
+? Perché non avevano una mappa? | Conoscevano già il sentiero | L'avevano persa | Pensavano di comprarla
+? Come hanno trovato la strada? | Seguendo una mucca | Con il telefono | Aspettando i soccorsi
+
+# lingua | Imparare una lingua da adulti | B1 | Learning a language as an adult
+- Si dice spesso che i bambini imparino le lingue senza sforzo. | People often say that children learn languages without {effort=sforzo}.
+- In realtà, passano migliaia di ore ad ascoltare prima di dire una frase. | {In fact=in realtà}, they spend thousands of hours listening before they say a {sentence=frase}.
+- Gli adulti hanno meno tempo, ma sanno come studiare. | Adults have less time, but they know how to study.
+- Quello che ci frena di solito è la paura di sembrare stupidi. | What {holds us back=ci frena} is usually the {fear=paura} of looking stupid.
+- Se aspetti di essere pronto, non inizierai mai a parlare. | If you wait until you're ready, you'll never start {speaking=parlare}.
+- Quindici minuti al giorno valgono più di due ore la domenica. | Fifteen minutes a day {are worth=valgono} more than two hours on Sunday.
+? Che cosa frena di solito gli adulti? | La paura di fare brutta figura | La memoria | La mancanza di talento
+? Quale abitudine consiglia il testo? | Poco ma ogni giorno | Due ore la domenica | Solo ascoltare

@@ -1,0 +1,72 @@
+# colloquio | Un colloquio di lavoro | Ti candidi per un posto in un piccolo hotel.
+< Grazie di essere venuto. Mi parli un po' di lei. | Thanks for coming in. Tell me a little about yourself.
+> Lavoro nel turismo da sei anni. | I've been working in tourism for six years.
+< Perché vuole lasciare il suo lavoro attuale? | Why do you want to leave your current job?
+> Mi piace, ma sto cercando una nuova sfida. | I enjoy it, but I'm looking for a new challenge.
+< Qual è il suo punto di forza? | What would you say is your greatest strength?
+> Direi che resto calmo sotto pressione. | I'd say I stay calm under pressure.
+< Può farmi un esempio? | Can you give me an example?
+> L'estate scorsa ho gestito il ricevimento da solo per due settimane. | Last summer I ran the front desk on my own for two weeks.
+< Notevole. Ha qualche domanda per noi? | Impressive. Do you have any questions for us?
+> Sì, mi chiedevo com'è una giornata tipo. | Yes, I was wondering what a typical day looks like.
+
+# volo | Volo cancellato | Sei al banco della compagnia aerea.
+< Il prossimo, prego. | Next, please.
+> Il mio volo per Boston è stato cancellato. | My flight to Boston has been canceled.
+< Mi dispiace molto. C'è una brutta tempesta. | I'm very sorry about that. There's a bad storm.
+> Quando parte il prossimo volo? | When does the next flight leave?
+< Domani mattina alle sette. | Tomorrow morning at seven.
+> Domani? Devo essere lì stasera. | Tomorrow? I need to be there tonight.
+< Capisco, ma stasera non parte niente. | I understand, but nothing is leaving tonight.
+> Pagherete voi l'albergo? | Will you pay for a hotel?
+< Sì, le daremo un buono. | Yes, we'll give you a voucher.
+> E i miei bagagli? Potrei riaverli? | What about my luggage? Could I get it back?
+< Certo, può ritirarli al nastro quattro. | Of course, you can pick it up at carousel four.
+
+# coinquilini | Una questione delicata | Devi parlare con chi divide la casa con te.
+> Hai un minuto? Volevo parlarti di una cosa. | Do you have a minute? I wanted to talk to you about something.
+< Certo, che succede? | Sure, what's up?
+> Si tratta della cucina. È sempre in disordine. | It's about the kitchen. It's always a mess.
+< Lo so, sono stato molto preso ultimamente. | I know, I've been really busy lately.
+> Lo capisco, ma ho pulito io tutta la settimana. | I get that, but I've been cleaning up all week.
+< Hai ragione, scusa. Non me n'ero accorto. | You're right, I'm sorry. I didn't realize.
+> E se facessimo dei turni? | What if we took turns?
+< Mi sembra giusto. Posso fare io i fine settimana. | That sounds fair. I can do weekends.
+> Ottimo. Grazie di avermi ascoltato. | Great. Thanks for listening.
+
+# assistenza | Al servizio clienti | Un ordine arrivato rotto.
+< Servizio clienti, sono Dana. Come posso aiutarla? | Customer service, this is Dana. How can I help you?
+> Ho ordinato una lampada ed è arrivata rotta. | I ordered a lamp and it arrived broken.
+< Mi dispiace. Ha il numero dell'ordine? | I'm sorry to hear that. Do you have the order number?
+> Sì, un attimo che lo cerco. | Yes, just a second while I look it up.
+< Faccia con calma. | Take your time.
+> È 40718. | It's 40718.
+< Grazie. Preferisce un rimborso o una sostituzione? | Thank you. Would you rather have a refund or a replacement?
+> Preferirei una sostituzione, se possibile. | I'd rather have a replacement, if possible.
+< Dovrebbe arrivare entro venerdì. | It should arrive by Friday.
+> Devo rispedire quella rotta? | Do I have to send the broken one back?
+< No, può buttarla via. | No, you can just throw it away.
+
+# affitto | Visitare un appartamento | Una proprietaria ti mostra un trilocale.
+< Ecco il soggiorno. Prende molta luce. | Here's the living room. It gets a lot of light.
+> È più grande di quanto mi aspettassi. | It's bigger than I expected.
+< La cucina è stata rifatta l'anno scorso. | The kitchen was redone last year.
+> Le bollette sono comprese nell'affitto? | Are utilities included in the rent?
+< L'acqua sì, l'elettricità no. | Water is, but electricity isn't.
+> Com'è il quartiere? È rumoroso di notte? | What's the neighborhood like? Is it noisy at night?
+< Per niente. È una via tranquilla. | Not at all. It's a quiet street.
+> Si possono tenere animali? | Are pets allowed?
+< I gatti sì, i cani purtroppo no. | Cats are fine, but no dogs, I'm afraid.
+> Posso pensarci e farle sapere domani? | Can I think about it and let you know tomorrow?
+
+# amica | Un'amica in crisi | Consoli un'amica che ha litigato con il fratello.
+< Ho litigato di nuovo con mio fratello. | I had another fight with my brother.
+> Oh no, che cosa è successo? | Oh no, what happened?
+< Ha detto che non lo ascolto mai. | He said I never listen to him.
+> E tu che cosa hai risposto? | And what did you say?
+< Gli ho detto di lasciarmi in pace. | I told him to leave me alone.
+> Sembra che foste tutti e due stanchi. | It sounds like you were both tired.
+< Forse. Vorrei non averlo detto. | Maybe. I wish I hadn't said it.
+> Se fossi in te, lo chiamerei stasera. | If I were you, I'd call him tonight.
+< E se non risponde? | What if he doesn't pick up?
+> Allora scrivigli. Capirà. | Then text him. He'll understand.
