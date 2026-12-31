@@ -9,6 +9,8 @@ interface Saved {
   last?: string
   /** Il primo account entrato qui: tiene i progressi che c'erano già sul dispositivo. */
   first?: string
+  /** Chi ha scelto di usare l'app senza account: non glielo si chiede a ogni apertura. */
+  guest?: boolean
 }
 
 function read(): Saved {
@@ -35,9 +37,13 @@ export function rememberUser(user: User) {
 }
 
 export function forgetUser() {
-  const { user: _, ...rest } = read()
-  write(rest)
+  const { last, first } = read()
+  write({ last, first })
 }
+
+export const isGuest = () => Boolean(read().guest)
+
+export const continueAsGuest = () => write({ ...read(), guest: true })
 
 /** Nome da aggiungere all'archivio: niente per il primo account del dispositivo. */
 export function storeOwner(): string | undefined {

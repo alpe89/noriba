@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { forgetUser, rememberedUser, rememberUser, storeOwner } from './adapters/account-memory.ts'
+import { continueAsGuest, forgetUser, isGuest, rememberedUser, rememberUser, storeOwner } from './adapters/account-memory.ts'
 import { readCourseChoice, saveCourseChoice, storeName } from './adapters/course-choice.ts'
 import { createDexieStore } from './adapters/dexie-store.ts'
 import { createFsrsScheduler } from './adapters/fsrs-scheduler.ts'
@@ -13,7 +13,7 @@ import { COURSES } from './content/courses.ts'
 import type { CourseId } from './domain/course.ts'
 import { App } from './ui/App.tsx'
 import { AppContext } from './ui/context.ts'
-import { ChooseCourse } from './ui/screens/ChooseCourse.tsx'
+import { Welcome } from './ui/screens/Welcome.tsx'
 import './ui/styles/index.css'
 
 // Composition root: l'unico punto che conosce gli adapter concreti.
@@ -25,6 +25,7 @@ const hasAccounts = import.meta.env.MODE !== 'preview'
 const signOut = async () => {
   await neon.account.signOut()
   forgetUser()
+  location.hash = 'oggi'
   location.reload()
 }
 
@@ -37,7 +38,7 @@ async function openStore(id: CourseId) {
   return { store, persistent }
 }
 
-async function start(id: CourseId, accountError?: string) {
+async function start(id: CourseId) {
   // La segnaletica cambia con la lingua: ferrovie giapponesi o metropolitana di New York.
   document.documentElement.dataset.course = id
   const loadCourse = COURSES.find((c) => c.id === id)!.load()
@@ -59,7 +60,7 @@ async function start(id: CourseId, accountError?: string) {
     <AppContext
       value={{
         service, course, changeCourse, persistent, recognizer: createWebRecognizer(id),
-        account: hasAccounts ? { user, error: accountError, sync, signIn: neon.account.signIn, signOut } : undefined,
+        account: hasAccounts ? { user, sync, signIn: neon.account.signIn, signOut } : undefined,
         speaker: createWebSpeaker(id, () => service.getSnapshot().settings.voice),
       }}
     >
@@ -75,19 +76,30 @@ function keepInSync(sync: SyncService) {
   document.addEventListener('visibilitychange', () => void sync.sync())
 }
 
+function welcome(initial: CourseId, error?: string) {
+  const pick = (id: CourseId) => {
+    saveCourseChoice(id)
+    document.documentElement.dataset.course = id
+  }
+  pick(initial)
+  root.render(
+    <Welcome
+      initial={initial} user={rememberedUser()} error={error} onPick={pick}
+      signIn={hasAccounts ? neon.account.signIn : undefined}
+      onStart={() => { continueAsGuest(); start(readCourseChoice() ?? initial) }}
+    />,
+  )
+}
+
 async function open() {
   const signedIn = hasAccounts ? await neon.completeSignIn() : undefined
   if (signedIn?.user) rememberUser(signedIn.user)
-  // Al ritorno da Google si vede subito com'è andata.
-  if (signedIn && readCourseChoice()) location.hash = 'opzioni'
+  // Un link che porta a una lingua precisa apre subito quel corso.
+  if (new URL(location.href).searchParams.has('corso')) continueAsGuest()
   const chosen = readCourseChoice()
-  if (chosen) return start(chosen, signedIn?.error)
-  // Chi usava l'app quando c'era solo il giapponese non deve scegliere niente.
-  const { store } = await openStore('ja')
-  const { cards, settings } = await store.load()
-  if (cards.length || settings) return start('ja')
-  root.render(<ChooseCourse user={rememberedUser()} error={signedIn?.error}
-    signIn={hasAccounts ? neon.account.signIn : undefined} onChoose={(id) => { saveCourseChoice(id); start(id) }} />)
+  const inside = rememberedUser() || isGuest() || !hasAccounts
+  if (chosen && inside && !signedIn?.error) return start(chosen)
+  welcome(chosen ?? 'ja', signedIn?.error)
 }
 
 open()

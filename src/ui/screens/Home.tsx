@@ -7,9 +7,10 @@ import { Native } from '../components/Native.tsx'
 import { StationCode, StationTrack } from '../components/rail.tsx'
 import { Display, Mixed } from '../components/text.tsx'
 import { useApp } from '../context.ts'
+import { firstName } from './Welcome.tsx'
 
 export function Home() {
-  const { cards, settings, persistent, course: { decks } } = useApp()
+  const { cards, settings, persistent, account, course: { decks } } = useApp()
   // L'ora resta ferma finché la schermata è aperta: il tabellone non cambia sotto gli occhi.
   const [now] = useState(Date.now)
   const network = buildNetwork(decks, cards, settings)
@@ -20,6 +21,7 @@ export function Home() {
   return (
     <div className="home">
       <div className="home-main">
+        {account?.user && <p className="hello">Ciao, {firstName(account.user)}</p>}
         <StationSign network={network} />
         <section className="board" aria-labelledby="partenze">
           <header>

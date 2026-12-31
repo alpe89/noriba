@@ -372,7 +372,9 @@ select { font: inherit; color: inherit; width: 100%; min-height: 52px; padding: 
 
 /* Corso di inglese e scelta della lingua */
 .choose { display: grid; align-content: center; min-height: 100dvh; gap: 8px; max-width: 520px; margin-inline: auto; }
-.choose .side-link { width: 100%; text-align: left; }
+.choose-list { display: grid; gap: 12px; margin-top: 12px; }
+.choose .side-link { width: 100%; margin-top: 0; text-align: left; }
+.choose [aria-pressed='true'] { border-color: var(--text); box-shadow: inset 4px 0 var(--text); }
 .choose .side-link > :first-child { font-family: var(--display); font-weight: 700; }
 .ipa { font-family: system-ui, sans-serif; font-size: 18px; color: var(--text-2); }
 .entries td[lang='en'] { font-family: system-ui, sans-serif; }
@@ -389,6 +391,8 @@ select { font: inherit; color: inherit; width: 100%; min-height: 52px; padding: 
 .page-head h1 > [lang='en'] { font-size: 36px; }
 .choose h1 { font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
 .map-end p > span { color: var(--text-2); font-size: var(--fs-s); }
-.choose section { display: grid; gap: 12px; justify-items: start; margin-top: 32px; }
+.choose section { display: grid; gap: 12px; margin-top: 24px; }
+.choose .message:empty { display: none; }
+.hello { font-size: var(--fs-l); font-weight: 600; margin-bottom: -16px; overflow-wrap: anywhere; }
 .account-name { overflow-wrap: anywhere; }
 .settings .message:empty { min-height: 0; }

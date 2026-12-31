@@ -6,8 +6,6 @@ import type { Recognizer, Speaker, User } from '../ports/index.ts'
 
 export interface AccountAccess {
   user: User | undefined
-  /** Perché l'ultimo tentativo di accesso non è riuscito. */
-  error: string | undefined
   sync: SyncService
   signIn: () => Promise<void>
   signOut: () => Promise<void>
