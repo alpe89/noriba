@@ -9,8 +9,8 @@ verso dei tratti. Chi non può parlare in quel momento scrive le frasi in romaji
 ripetizione spaziata [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Funziona offline e i progressi restano
 sul dispositivo.
 
-**Inglese americano.** Sono scritti i livelli A2, B1 e B2: 437 parole da completare dentro una frase, con pronuncia in alfabeto
-fonetico, 42 lezioni di grammatica con 252 frasi, 19 dialoghi e 19 testi da leggere e riscrivere sotto dettatura. C1 e C2 sono in preparazione. Ogni lingua ha un archivio suo; `?corso=ja` o `?corso=en` nel link la sceglie da solo.
+**Inglese americano.** Cinque livelli, da A2 a C2: 617 parole da completare dentro una frase, con pronuncia in alfabeto
+fonetico, 60 lezioni di grammatica con 360 frasi, 26 dialoghi e 27 testi da leggere e riscrivere sotto dettatura. Ogni lingua ha un archivio suo; `?corso=ja` o `?corso=en` nel link la sceglie da solo.
 
 Online su https://noriba-theta.vercel.app: ogni push su `main` va in produzione con Vercel.
 

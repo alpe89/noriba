@@ -1,0 +1,38 @@
+# rovine | Contro la nostalgia | C2 | Against nostalgia
+- La nostalgia, in origine, era una diagnosi: nel Seicento un medico svizzero la coniò per i soldati malati di casa. | Nostalgia was originally a {diagnosis=diagnosi}: in the seventeenth century, a Swiss doctor {coined=coniò} the word for homesick soldiers.
+- Oggi non la curiamo più; la vendiamo. | Today we no longer {cure=curiamo} it; we sell it.
+- Non c'è decennio, per quanto abbia fatto soffrire chi lo ha vissuto, che non finisca per tornare di moda. | There is no decade, however miserable for those who lived through it, that doesn't {eventually=prima o poi} come back into fashion.
+- Il guaio non è ricordare con affetto, ma ricordare in modo selettivo. | The trouble lies not in remembering {fondly=con affetto}, but in remembering {selectively=in modo selettivo}.
+- Chi rimpiange i pomeriggi senza telefono tende a sorvolare sulle ore passate ad aspettare qualcuno che non sarebbe venuto. | Those who miss afternoons without phones tend to {gloss over=sorvolare su} the hours spent waiting for someone who was never going to show up.
+- Il passato, insomma, è un paese in cui nessuno ha mai davvero abitato. | The past, {in short=insomma}, is a country in which nobody has ever truly lived.
+? Qual è, secondo l'autore, il problema della nostalgia? | Che ricorda solo una parte | Che è una malattia incurabile | Che costa troppo
+? Che cosa era la nostalgia in origine? | Una diagnosi medica | Uno stile musicale | Una moda svizzera
+
+# rumore | Il critico e il cuoco | C2 | The critic and the cook
+- La recensione era, a detta di tutti, spietata: definiva il brodo «un'eco lontana del sapore». | The review was, {by all accounts=a detta di tutti}, merciless: it called the broth "a distant echo of {flavor=sapore}."
+- Lo chef la incorniciò e la appese all'ingresso, dove nessun cliente poteva evitarla. | The chef {framed=incorniciò} it and hung it by the entrance, where no customer could avoid it.
+- Lungi dal rovinarlo, la stroncatura riempì la sala per mesi. | {Far from=lungi dal} ruining him, the {scathing=sferzante} piece filled the room for months.
+- La gente veniva per dissentire dal critico, che è un appetito come un altro. | People came to disagree with the critic, which is an {appetite=appetito} like any other.
+- Quando il critico tornò, dieci anni dopo, ordinò lo stesso brodo. | When the critic returned ten years later, he ordered the same broth.
+- «È identico», ammise. «Sono io che nel frattempo ho perso il gusto per le frasi a effetto.» | "It's {identical=identico}," he {conceded=ammise}. "It's I who have since lost my taste for clever lines."
+? Che effetto ebbe la recensione? | Portò clienti | Fece chiudere il locale | Passò inosservata
+? Che cosa ammette il critico? | Di essere cambiato lui, non il brodo | Che il brodo è peggiorato | Di non aver mai assaggiato il piatto
+
+# incertezza | Elogio del forse | C2 | In praise of maybe
+- Diffidiamo di chi cambia idea, come se la coerenza fosse una virtù a prescindere da ciò a cui si resta coerenti. | We are {wary=diffidenti} of people who change their minds, as though consistency were a {virtue=virtù} regardless of what one is consistent about.
+- Eppure ogni scoperta degna di questo nome è cominciata con qualcuno disposto ad avere torto. | Yet every discovery {worthy of the name=degna di questo nome} began with someone {willing=disposto} to be wrong.
+- Dire «non lo so» in pubblico è diventato quasi un atto di coraggio. | Saying "I don't know" in public has become {something of=quasi} an act of courage.
+- Il dubbio, beninteso, può essere anche un alibi: c'è chi vi si rifugia per non dover scegliere. | Doubt, {to be sure=beninteso}, can also be an {alibi=alibi}: some take refuge in it so as not to have to choose.
+- Ma tra chi esita e chi non ha mai esitato, è il secondo che dovrebbe toglierci il sonno. | But between those who {hesitate=esitano} and those who never have, it is the {latter=secondi} who should keep us awake at night.
+? Che cosa pensa l'autore del cambiare idea? | Che può essere un merito | Che è sempre debolezza | Che riguarda solo gli scienziati
+? Chi dovrebbe preoccuparci di più? | Chi non esita mai | Chi esita | Chi dice «non lo so»
+
+# archivio | La lingua dell'ultima parlante | C2 | The last speaker
+- Con lei, spiegò il linguista, sarebbero scomparse undici parole per dire «neve» e nemmeno una per dire «proprietà». | With her, the linguist explained, would {vanish=sparirebbero} eleven words for snow and not a single one for {ownership=proprietà}.
+- La vecchia signora lo ascoltava con la pazienza che si riserva ai bambini. | The old woman listened with the {patience=pazienza} one reserves for children.
+- Per tre inverni lui aveva registrato ogni sillaba, per timore che qualcosa andasse perduto. | For three winters he had recorded every syllable, {lest=per timore che} anything be lost.
+- «E con chi la parlerà, tutta questa roba?», chiese infine lei, indicando le scatole. | "And who are you going to speak it with, all this?" she asked {at last=infine}, pointing at the boxes.
+- Lui non seppe rispondere. | He had no answer.
+- La primavera dopo tornò senza registratore, con sua figlia, e chiese di imparare. | The following spring he came back without a {recorder=registratore}, brought his daughter, and asked to be {taught=istruito}.
+? Che cosa mette in luce la domanda della donna? | Una lingua vive solo se si parla | Le registrazioni sono rovinate | Il linguista parla male
+? Che cosa cambia nella primavera successiva? | Lui vuole imparare la lingua | Lui rinuncia al progetto | La donna si trasferisce

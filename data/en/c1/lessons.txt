@@ -1,0 +1,109 @@
+# inversione | Mai prima d'ora | Dare enfasi invertendo l'ordine della frase.
+> Negativo in testa :: Dopo never, rarely, not only, no sooner, little messi all'inizio, la frase prende l'ordine di una domanda: never have I seen…
+> Not until, only when :: L'inversione sta nella seconda parte: only when I got home did I notice.
+> Registro :: È uno stile scritto o solenne. In una chiacchierata suona teatrale.
+- Mai avevo visto una cosa simile. | Never had I seen anything like it.
+- Non solo è arrivato tardi, ma si è anche lamentato. | Not only did he arrive late, but he also complained.
+- Solo quando sono arrivato a casa me ne sono accorto. | Only when I got home did I notice.
+- Raramente abbiamo avuto un'occasione così. | Rarely have we had such an opportunity.
+- Non sapeva affatto che cosa lo aspettava. | Little did he know what was coming.
+- In nessun caso devi aprire quella porta. | Under no circumstances should you open that door.
+
+# senzaif | Condizioni senza if | Rendere formale o fluida un'ipotesi.
+> Had, should, were :: Prendono il posto di if passando davanti: had I known, should you need, were he to resign.
+> Otherwise, but for :: But for your help vuol dire «se non fosse stato per il tuo aiuto».
+> Supposing, what if :: Più colloquiali, per esplorare un'idea.
+- Se l'avessi saputo, sarei rimasto. | Had I known, I would have stayed.
+- Se avesse bisogno di aiuto, ci chiami. | Should you need any help, please call us.
+- Se non fosse stato per te, avrei rinunciato. | But for you, I would have given up.
+- Se dovesse dimettersi, chi prenderebbe il suo posto? | Were he to resign, who would take his place?
+- Supponiamo che ti offrano il lavoro, che faresti? | Supposing they offered you the job, what would you do?
+- Prendi un taxi, altrimenti farai tardi. | Take a cab, otherwise you'll be late.
+
+# congiuntivo | Il congiuntivo inglese | Usare la forma base dopo richieste e proposte.
+> Suggest, insist, demand that :: Il verbo che segue resta alla forma base per tutte le persone: I suggest that he go, senza s.
+> It's essential that :: Stessa regola: it's vital that she be informed.
+> Negazione :: Not va prima del verbo, senza do: they asked that he not speak.
+- Propongo che lui veda uno specialista. | I suggest that he see a specialist.
+- Hanno insistito perché lei restasse. | They insisted that she stay.
+- È fondamentale che tutti siano presenti. | It's essential that everyone be present.
+- Ha chiesto che il suo nome non fosse citato. | She asked that her name not be mentioned.
+- Il giudice ha ordinato che pagasse una multa. | The judge ordered that he pay a fine.
+- È importante che lei lo sappia subito. | It's important that she know right away.
+
+# scisse | Costruire l'enfasi | Far cadere l'accento dove vuoi tu.
+> What, all, the reason :: What struck me was…, all it takes is…, the reason I called is that…
+> Oggetto in testa :: Nel parlato si può anticipare: that movie I could watch forever.
+> The thing is :: Prepara l'ascoltatore a un problema o a una spiegazione.
+- Quello che mi ha colpito è stata la sua calma. | What struck me was how calm she was.
+- Il motivo per cui chiamo è che ho cambiato idea. | The reason I'm calling is that I've changed my mind.
+- Basta una telefonata. | All it takes is one phone call.
+- Il fatto è che non ho soldi. | The thing is, I don't have any money.
+- Quel film potrei guardarlo per sempre. | That movie I could watch forever.
+- Non è tanto il prezzo quanto la qualità. | It's not so much the price as the quality.
+
+# cautela | Affermare con cautela | Prendere posizione senza esporsi troppo.
+> Tend to, seem to, appear to :: Riducono la portata: people tend to forget.
+> It could be argued that :: Introduce una tesi senza firmarla.
+> Avverbi :: Arguably, presumably, supposedly: arguably the best vuol dire «il migliore, si può sostenere».
+- Si potrebbe sostenere che il piano sia fallito. | It could be argued that the plan has failed.
+- La gente tende a dimenticarlo. | People tend to forget that.
+- È probabilmente il suo libro migliore. | It's arguably her best book.
+- Sembra esserci stato un malinteso. | There seems to have been a misunderstanding.
+- Presumo che tu abbia letto il contratto. | Presumably, you've read the contract.
+- Non direi che sia impossibile. | I wouldn't go so far as to say it's impossible.
+
+# comunque | Comunque, chiunque, ovunque | Dire che un dettaglio non cambia il risultato.
+> Parola più ever :: Whoever, whatever, wherever, however. Dopo si usa di solito il presente.
+> However più aggettivo :: However hard you try: per quanto tu ti sforzi.
+> No matter :: Equivalente più colloquiale: no matter what happens.
+- Qualunque cosa succeda, resta calmo. | Whatever happens, stay calm.
+- Per quanto tu ti sforzi, non lo convincerai. | However hard you try, you won't convince him.
+- Chiunque l'abbia fatto deve scusarsi. | Whoever did it needs to apologize.
+- Ovunque vada, incontra qualcuno che conosce. | Wherever she goes, she meets someone she knows.
+- Comunque la si guardi, è un problema. | Whichever way you look at it, it's a problem.
+- Non importa quanto costa. | It doesn't matter how much it costs.
+
+# ellissi | Non ripetere | Togliere parole come fa un madrelingua.
+> Ausiliare da solo :: I haven't seen it, but Ann has: basta l'ausiliare.
+> To da solo :: I'd love to, I didn't mean to: il verbo resta sottinteso.
+> So e not :: I hope so, I hope not, I'm afraid not, if so.
+- Io non l'ho visto, ma Anna sì. | I haven't seen it, but Anna has.
+- Mi piacerebbe, ma non posso. | I'd love to, but I can't.
+- Spero di no. | I hope not.
+- Non volevo. | I didn't mean to.
+- Temo di sì. | I'm afraid so.
+- Non è venuto, anche se aveva detto che l'avrebbe fatto. | He didn't come, even though he said he would.
+
+# nominale | Scrivere in modo formale | Passare dai verbi ai nomi nei testi di lavoro.
+> Dal verbo al nome :: They decided to close diventa the decision to close. Il testo si fa più denso.
+> Verbi vuoti :: Conduct an analysis, reach an agreement, make an assessment.
+> Senza esagerare :: Troppi nomi in fila rendono la frase illeggibile: meglio un verbo ogni riga.
+- La decisione di chiudere la sede ha sorpreso tutti. | The decision to close the office surprised everyone.
+- Le parti hanno raggiunto un accordo. | The parties have reached an agreement.
+- C'è stato un forte aumento della domanda. | There has been a sharp increase in demand.
+- In allegato trova il rapporto. | Please find the report attached.
+- Le scrivo in merito alla sua richiesta. | I am writing with regard to your request.
+- La mancanza di fondi ha causato il ritardo. | The lack of funding led to the delay.
+
+# tempi | Il tempo come distanza | Usare il passato per essere cortesi, non per parlare di ieri.
+> I was hoping, I wondered :: Il passato allontana la richiesta e la rende meno pressante.
+> Would have thought :: I would have thought esprime sorpresa garbata.
+> Was to, was going to :: Il futuro visto dal passato: she was to become a judge.
+- Speravo che potesse aiutarmi. | I was hoping you could help me.
+- Avrei pensato che fosse ovvio. | I would have thought it was obvious.
+- Volevo chiederti un favore. | I wanted to ask you a favor.
+- Sarebbe poi diventata giudice. | She was to become a judge.
+- Stavo per chiamarti. | I was about to call you.
+- Avevi in mente una data precisa? | Did you have a particular date in mind?
+
+# discorso | Tenere il filo | Guidare chi ascolta attraverso un ragionamento lungo.
+> Riprendere :: As I was saying, going back to what you said, that brings me to…
+> Precisare :: That is to say, or rather, to put it another way.
+> Chiudere :: All in all, at the end of the day, long story short.
+- Come stavo dicendo, manca il tempo. | As I was saying, there isn't enough time.
+- Per farla breve, ci siamo persi. | Long story short, we got lost.
+- In altre parole, abbiamo sbagliato. | To put it another way, we were wrong.
+- Questo mi porta al punto successivo. | That brings me to my next point.
+- Tutto sommato, è andata bene. | All in all, it went well.
+- Detto questo, capisco le tue ragioni. | That said, I understand your reasons.

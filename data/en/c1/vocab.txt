@@ -1,0 +1,106 @@
+# verbi precisi
+undermine | minare, indebolire | Constant criticism can [undermine] a child's confidence. | Le critiche continue possono minare la sicurezza di un bambino.
+foster | favorire, coltivare | Good managers [foster] a sense of trust. | I buoni responsabili coltivano un senso di fiducia.
+hinder | ostacolare | Heavy snow [hindered] the rescue effort. | La forte nevicata ha ostacolato i soccorsi.
+alleviate | alleviare | This cream should [alleviate] the itching. | Questa crema dovrebbe alleviare il prurito.
+exacerbate | aggravare | Raising taxes now would only [exacerbate] the crisis. | Alzare le tasse ora aggraverebbe soltanto la crisi.
+overlook | trascurare, non notare | It's easy to [overlook] such a small mistake. | È facile non notare un errore così piccolo.
+acknowledge | riconoscere, ammettere | He refuses to [acknowledge] his part in it. | Si rifiuta di riconoscere la sua parte di colpa.
+convey | trasmettere, comunicare | Photos can't [convey] how big the canyon is. | Le foto non riescono a trasmettere quanto è grande il canyon.
+imply | insinuare, lasciare intendere | Are you [implying] that I lied? | Stai insinuando che ho mentito?
+infer | dedurre | What can we [infer] from these figures? | Che cosa possiamo dedurre da questi dati?
+advocate | sostenere, promuovere | Many doctors [advocate] a shorter work week. | Molti medici sostengono la settimana lavorativa corta.
+curb | frenare, contenere | The city wants to [curb] traffic downtown. | La città vuole contenere il traffico in centro.
+dismiss | liquidare, scartare | Don't [dismiss] the idea before you've heard it. | Non scartare l'idea prima di averla sentita.
+dwell on | rimuginare su | Try not to [dwell on] the past. | Cerca di non rimuginare sul passato.
+embrace | accogliere con favore | The older staff soon [embraced] the new system. | Il personale più anziano ha presto accolto il nuovo sistema.
+grasp | afferrare, comprendere | It took me a while to [grasp] the concept. | Ci ho messo un po' ad afferrare il concetto.
+juggle | conciliare, destreggiarsi tra | She [juggles] two jobs and three kids. | Si destreggia tra due lavori e tre figli.
+linger | indugiare, persistere | The smell of smoke [lingered] for days. | L'odore di fumo è rimasto per giorni.
+mitigate | mitigare | Trees help [mitigate] the effects of the heat. | Gli alberi aiutano a mitigare gli effetti del caldo.
+relinquish | cedere, rinunciare a | He was forced to [relinquish] control of the company. | È stato costretto a cedere il controllo dell'azienda.
+strive | sforzarsi, adoperarsi | We [strive] to answer every email within a day. | Ci sforziamo di rispondere a ogni email entro un giorno.
+thrive | prosperare, fiorire | Some plants [thrive] in the shade. | Alcune piante prosperano all'ombra.
+unveil | svelare, presentare | The company will [unveil] its new model on Monday. | L'azienda presenterà il nuovo modello lunedì.
+withstand | resistere a | The bridge was built to [withstand] earthquakes. | Il ponte è stato costruito per resistere ai terremoti.
+
+# phrasal verb avanzati
+boil down to | ridursi a | It all [boils down to] money in the end. | Alla fine si riduce tutto ai soldi.
+crack down on | usare la mano pesante contro | Police are [cracking down on] illegal parking. | La polizia usa la mano pesante contro la sosta vietata.
+drag on | trascinarsi | The meeting [dragged on] for three hours. | La riunione si è trascinata per tre ore.
+follow through | portare a termine | He makes promises but never [follows through]. | Fa promesse ma non le porta mai a termine.
+gloss over | sorvolare su | The report [glosses over] the real problems. | Il rapporto sorvola sui veri problemi.
+iron out | appianare | We still have a few details to [iron out]. | Abbiamo ancora qualche dettaglio da appianare.
+opt out | scegliere di non aderire | Employees can [opt out] of the pension plan. | I dipendenti possono scegliere di non aderire al piano pensionistico.
+phase out | eliminare gradualmente | The city will [phase out] diesel buses by 2030. | La città eliminerà gradualmente gli autobus diesel entro il 2030.
+shrug off | non dare peso a | She [shrugged off] the criticism and kept going. | Non ha dato peso alle critiche ed è andata avanti.
+stem from | derivare da | Most of his fears [stem from] his childhood. | Gran parte delle sue paure deriva dall'infanzia.
+tap into | attingere a | We need to [tap into] younger markets. | Dobbiamo attingere a mercati più giovani.
+weigh up | soppesare | Take time to [weigh up] the pros and cons. | Prenditi il tempo di soppesare i pro e i contro.
+zero in on | concentrarsi su, puntare | Let's [zero in on] the main cause. | Concentriamoci sulla causa principale.
+play down | minimizzare | The minister tried to [play down] the scandal. | Il ministro ha cercato di minimizzare lo scandalo.
+
+# modi di dire
+the last straw | la goccia che fa traboccare il vaso | When he forgot my birthday, it was [the last straw]. | Quando ha dimenticato il mio compleanno, è stata la goccia che ha fatto traboccare il vaso.
+a blessing in disguise | un male che si rivela un bene | Losing that job was [a blessing in disguise]. | Perdere quel lavoro si è rivelato un bene.
+get cold feet | tirarsi indietro per paura | He [got cold feet] a week before the wedding. | Si è tirato indietro una settimana prima del matrimonio.
+read between the lines | leggere tra le righe | If you [read between the lines], she's not happy. | Se leggi tra le righe, non è contenta.
+take it with a grain of salt | prenderlo con le pinze | He exaggerates, so [take it with a grain of salt]. | Esagera sempre, quindi prendilo con le pinze.
+beat around the bush | girare intorno alle cose | Stop [beating around the bush] and tell me. | Smettila di girarci intorno e dimmelo.
+bite the bullet | stringere i denti, farsi coraggio | I finally [bit the bullet] and called the dentist. | Alla fine mi sono fatto coraggio e ho chiamato il dentista.
+cut corners | fare le cose al risparmio | Never [cut corners] when it comes to safety. | Mai lavorare al risparmio quando si tratta di sicurezza.
+the elephant in the room | l'argomento che tutti evitano | Nobody mentioned [the elephant in the room]. | Nessuno ha nominato l'argomento che tutti evitavano.
+up in the air | ancora incerto | Our vacation plans are still [up in the air]. | I nostri piani per le vacanze sono ancora incerti.
+on the same page | in sintonia, d'accordo | Let's make sure we're all [on the same page]. | Assicuriamoci di essere tutti in sintonia.
+go the extra mile | fare più del dovuto | Our nurses always [go the extra mile]. | Le nostre infermiere fanno sempre più del dovuto.
+a slap on the wrist | una punizione leggera | He stole thousands and got [a slap on the wrist]. | Ha rubato migliaia di dollari e se l'è cavata con poco.
+think outside the box | pensare fuori dagli schemi | We hired her because she can [think outside the box]. | L'abbiamo assunta perché sa pensare fuori dagli schemi.
+
+# aggettivi e sfumature
+ambiguous | ambiguo | The wording of the contract is [ambiguous]. | La formulazione del contratto è ambigua.
+blunt | brusco, diretto | To be [blunt], your plan won't work. | A essere diretti, il tuo piano non funzionerà.
+compelling | convincente, avvincente | She made a [compelling] case for change. | Ha portato argomenti convincenti a favore del cambiamento.
+daunting | che intimorisce | Moving abroad alone can be [daunting]. | Trasferirsi all'estero da soli può intimorire.
+elusive | sfuggente | Success remained [elusive] for years. | Per anni il successo è rimasto sfuggente.
+flawed | difettoso, viziato | The study was seriously [flawed]. | Lo studio era gravemente viziato.
+gullible | credulone | He's so [gullible] that he believed every word. | È così credulone che ha creduto a ogni parola.
+inevitable | inevitabile | With so little sleep, mistakes were [inevitable]. | Con così poco sonno, gli errori erano inevitabili.
+mundane | banale, quotidiano | Even [mundane] tasks can be relaxing. | Anche i compiti più banali possono essere rilassanti.
+obnoxious | odioso, insopportabile | The guy behind us was loud and [obnoxious]. | Il tizio dietro di noi era chiassoso e insopportabile.
+resilient | resiliente, tenace | Children are more [resilient] than we think. | I bambini sono più tenaci di quanto pensiamo.
+subtle | sottile, lieve | There's a [subtle] difference between the two words. | C'è una sottile differenza tra le due parole.
+tedious | noioso, monotono | Filling out these forms is really [tedious]. | Compilare questi moduli è davvero noioso.
+unprecedented | senza precedenti | The storm caused [unprecedented] flooding. | La tempesta ha causato inondazioni senza precedenti.
+wary | diffidente, cauto | Be [wary] of offers that sound too good. | Diffida delle offerte che sembrano troppo belle.
+thorough | accurato, approfondito | The doctor gave me a [thorough] checkup. | Il medico mi ha fatto un controllo approfondito.
+biased | di parte, prevenuto | I'm her mother, so of course I'm [biased]. | Sono sua madre, quindi ovviamente sono di parte.
+candid | franco, schietto | Thank you for being so [candid] with me. | Grazie di essere stato così franco con me.
+versatile | versatile | Eggs are a cheap and [versatile] ingredient. | Le uova sono un ingrediente economico e versatile.
+
+# nomi astratti
+setback | battuta d'arresto | The injury was a serious [setback] for the team. | L'infortunio è stato una grave battuta d'arresto per la squadra.
+drawback | svantaggio | The only [drawback] is the price. | L'unico svantaggio è il prezzo.
+breakthrough | svolta, scoperta decisiva | Scientists announced a major [breakthrough]. | Gli scienziati hanno annunciato una svolta importante.
+insight | intuizione, comprensione profonda | The book offers a rare [insight] into prison life. | Il libro offre uno sguardo raro sulla vita in carcere.
+loophole | scappatoia | They used a legal [loophole] to avoid paying taxes. | Hanno usato una scappatoia legale per non pagare le tasse.
+hindsight | senno di poi | In [hindsight], I should have said no. | Con il senno di poi, avrei dovuto dire di no.
+incentive | incentivo | There's no [incentive] to work harder. | Non c'è nessun incentivo a impegnarsi di più.
+grudge | rancore | She still holds a [grudge] against her brother. | Porta ancora rancore al fratello.
+stigma | stigma | There is less [stigma] around therapy today. | Oggi c'è meno stigma intorno alla terapia.
+scrutiny | esame attento, controllo | The deal is under [scrutiny] by the authorities. | L'accordo è sotto esame da parte delle autorità.
+bottleneck | collo di bottiglia | Customs is the real [bottleneck] in the process. | La dogana è il vero collo di bottiglia del processo.
+trade-off | compromesso (tra due vantaggi) | There's always a [trade-off] between speed and quality. | C'è sempre un compromesso tra velocità e qualità.
+upbringing | educazione familiare | He had a strict religious [upbringing]. | Ha avuto una rigida educazione religiosa.
+plight | situazione difficile | The film shows the [plight] of the refugees. | Il film mostra la drammatica condizione dei rifugiati.
+
+# parole che legano
+albeit | sebbene, seppure | He agreed, [albeit] reluctantly. | Ha accettato, seppure a malincuore.
+hence | da qui, quindi | She grew up in Paris, [hence] her perfect French. | È cresciuta a Parigi, da qui il suo francese perfetto.
+thereby | in tal modo | He quit, [thereby] losing his bonus. | Si è licenziato, perdendo in tal modo il premio.
+insofar as | nella misura in cui | I'll help [insofar as] I can. | Aiuterò nella misura in cui posso.
+notwithstanding | nonostante | [Notwithstanding] the cost, they went ahead. | Nonostante il costo, sono andati avanti.
+as opposed to | invece di, a differenza di | I want facts, [as opposed to] opinions. | Voglio fatti, non opinioni.
+for the sake of | per il bene di | They stayed together [for the sake of] the children. | Sono rimasti insieme per il bene dei figli.
+by and large | nel complesso | [By and large], the changes have been positive. | Nel complesso i cambiamenti sono stati positivi.
+to some extent | in una certa misura | I agree with you [to some extent]. | In una certa misura sono d'accordo con te.
+let alone | figuriamoci, tanto meno | I can't boil an egg, [let alone] cook dinner. | Non so fare un uovo sodo, figuriamoci una cena.

@@ -1,0 +1,41 @@
+# mappe | Le città inventate | C1 | Towns that never existed
+- Nel 1930 due cartografi inserirono di nascosto una città inesistente in una mappa dello stato di New York. | In the 1930s, two {mapmakers=cartografi} {slipped=inserirono di nascosto} a nonexistent town into a map of New York State.
+- La chiamarono Agloe, e serviva da trappola: chi l'avesse copiata si sarebbe tradito. | They called it Agloe, and it served as a trap: anyone who copied it would {give themselves away=si sarebbe tradito}.
+- Anni dopo il nome comparve sulla mappa di un concorrente, e i due pensarono di averlo colto sul fatto. | Years later, the name appeared on a {rival=concorrente} map, and the two thought they had {caught=colto} the company red-handed.
+- Ma il concorrente aveva una difesa sorprendente: ad Agloe esisteva davvero un emporio. | But the rival had a surprising defense: there really was a general store in Agloe.
+- I proprietari avevano visto il nome sulla mappa e avevano battezzato così il negozio. | The owners had seen the name on the map and named their store {accordingly=di conseguenza}.
+- La finzione aveva, per così dire, prodotto la realtà. | {Fiction=finzione} had, {so to speak=per così dire}, produced reality.
+? A che cosa serviva Agloe sulla mappa? | A scoprire chi copiava | Ad attirare turisti | A ricordare un cartografo
+? Perché l'emporio si chiamava così? | I proprietari avevano visto la mappa | Era il loro cognome | Lo aveva deciso lo stato
+
+# attenzione | L'economia dell'attenzione | C1 | The attention economy
+- Un tempo la noia era inevitabile; oggi bisogna quasi andarsela a cercare. | Boredom used to be {inevitable=inevitabile}; today you almost have to {seek it out=andarsela a cercare}.
+- Ogni pausa, per quanto breve, viene riempita da uno schermo. | Every pause, {however=per quanto} brief, is filled by a screen.
+- Non è un caso: le applicazioni sono studiate per rendere difficile smettere. | This is no accident: apps are {engineered=studiate} to make stopping difficult.
+- Eppure è spesso nei momenti vuoti che emergono le idee migliori. | {Yet=eppure} it is often in empty moments that our best ideas {emerge=emergono}.
+- I partecipanti a un esperimento che avevano svolto un compito tedioso si rivelarono più creativi subito dopo. | People in one experiment who had done a {tedious=noioso} task {turned out=si rivelarono} to be more creative right afterward.
+- Sarebbe ingenuo dare tutta la colpa alla tecnologia. | It would be {naive=ingenuo} to blame technology for everything.
+- Ma forse la noia merita di essere difesa, come si difende una specie in pericolo. | But perhaps boredom deserves to be protected, like an {endangered species=specie in pericolo}.
+? Che cosa sostiene il testo sulla noia? | Che può favorire le idee | Che va eliminata | Che è colpa della scuola
+? Che cosa mostra l'esperimento? | Un compito noioso può rendere più creativi | Gli schermi rilassano | La noia riduce la memoria
+
+# traduttore | Il mestiere di sparire | C1 | The art of disappearing
+- Un buon traduttore, si dice, è come una lastra di vetro: lo noti solo quando è sporco. | A good translator, {the saying goes=si dice}, is like a {pane of glass=lastra di vetro}: you only notice it when it's dirty.
+- Elena Marsh ha passato trent'anni a rendersi invisibile. | Elena Marsh has spent thirty years making herself {invisible=invisibile}.
+- Ha tradotto quaranta romanzi, eppure pochi lettori ne conoscono il nome. | She has translated forty novels, yet {few=pochi} readers know her name.
+- Quello che la irrita non è tanto l'anonimato quanto l'idea che il suo lavoro sia meccanico. | What {irritates=irrita} her is not so much the {anonymity=anonimato} as the idea that her work is mechanical.
+- «Ogni frase è un compromesso», spiega. «Salvi il ritmo e perdi il doppio senso, o viceversa.» | "Every sentence is a {trade-off=compromesso}," she explains. "You save the rhythm and lose the {pun=gioco di parole}, or {vice versa=viceversa}."
+- Se dovesse ricominciare, dice, rifarebbe tutto. Chiederebbe solo che il suo nome fosse in copertina. | Were she to start again, she says, she would do it all the same. She would only ask that her name be on the {cover=copertina}.
+? Che cosa irrita Elena Marsh? | Che si creda il suo lavoro meccanico | Che i romanzi siano lunghi | Che i lettori la fermino
+? Che cosa cambierebbe? | Vorrebbe il nome in copertina | Sceglierebbe un altro mestiere | Tradurrebbe solo poesia
+
+# fari | L'ultimo guardiano | C1 | The last keeper
+- Quando il faro fu automatizzato, nessuno si prese la briga di informare il guardiano. | When the {lighthouse=faro} was automated, nobody {bothered=si prese la briga} to inform the keeper.
+- Lo scoprì da un tecnico, giunto in barca con una scatola grande quanto una valigetta. | He found out from a technician, who arrived by boat with a box the size of a {briefcase=valigetta}.
+- «Fa tutto quello che fa lei», disse il giovane, «e non prende ferie.» | "It does everything you do," the young man said, "and it never takes a vacation."
+- Il guardiano non discusse. Preparò del caffè e gli mostrò il registro. | The keeper didn't argue. He made coffee and showed him the {log=registro}.
+- Per trent'anni vi aveva annotato non solo le navi, ma anche il passaggio delle balene. | For thirty years, he had recorded in it not only ships but also passing {whales=balene}.
+- Oggi quei quaderni sono la fonte più preziosa che gli scienziati abbiano su quel tratto di mare. | Today, those notebooks are the most {valuable=preziosa} source scientists have on that {stretch=tratto} of sea.
+- La scatola, dal canto suo, è stata sostituita tre volte. | The box, {for its part=dal canto suo}, has been replaced three times.
+? Perché i quaderni sono preziosi? | Registrano il passaggio delle balene | Sono scritti a mano | Raccontano naufragi famosi
+? Qual è l'ironia del finale? | La macchina è durata meno dei quaderni | Il guardiano è tornato | Il faro è stato demolito

@@ -1,0 +1,43 @@
+# trattativa | Una trattativa | Rinegozi un contratto con un fornitore storico.
+< Allora, dove eravamo rimasti? | So, where did we leave off?
+> Al nuovo listino. Temo che un aumento del quindici per cento sia fuori discussione. | At the new price list. I'm afraid a fifteen percent increase is out of the question.
+< I nostri costi sono saliti. Abbiamo le mani legate. | Our costs have gone up. Our hands are tied.
+> Lo capisco. Detto questo, siamo clienti da dodici anni. | I appreciate that. That said, we've been customers for twelve years.
+< E lo riconosciamo. A quanto pensavate? | And we acknowledge that. What did you have in mind?
+> Potremmo arrivare al sei, purché il prezzo resti bloccato per due anni. | We could go up to six, provided that the price is fixed for two years.
+< Due anni sono tanti. Diciotto mesi? | Two years is a long time. How about eighteen months?
+> Se ci anticipate la consegna di una settimana, ci sto. | If you bring delivery forward by a week, you have a deal.
+< Devo appianare un paio di dettagli, ma in linea di principio sì. | I need to iron out a few details, but in principle, yes.
+> Perfetto. Mettiamolo per iscritto finché siamo in sintonia. | Perfect. Let's put it in writing while we're on the same page.
+
+# riscontro | Un riscontro difficile | Devi dire a un collaboratore che il lavoro non va.
+> Hai un attimo? Volevo parlarti della presentazione. | Do you have a moment? I wanted to talk to you about the presentation.
+< Certo. Non è andata bene, vero? | Sure. It didn't go well, did it?
+> I contenuti c'erano. Quello che mancava era una conclusione chiara. | The content was there. What was missing was a clear conclusion.
+< Ho avuto solo due giorni per prepararla. | I only had two days to prepare it.
+> È vero, e avrei dovuto avvisarti prima. | That's true, and I should have given you more notice.
+< Con il senno di poi, avrei chiesto aiuto. | In hindsight, I would have asked for help.
+> La prossima volta guardiamola insieme il giorno prima. | Next time, let's go over it together the day before.
+< Lo apprezzerei molto. | I'd really appreciate that.
+> E non rimuginarci troppo. Il cliente ha comunque firmato. | And don't dwell on it too much. The client signed anyway.
+
+# cena | Una discussione a cena | Si parla di scuola e di telefoni.
+< Io vieterei i telefoni a scuola, punto. | I'd ban phones in schools, period.
+> In una certa misura sono d'accordo, ma un divieto non risolve tutto. | I agree to some extent, but a ban won't solve everything.
+< Perché no? I ragazzi non si concentrano più. | Why not? Kids can't concentrate anymore.
+> Si potrebbe sostenere che il problema nasca a casa. | It could be argued that the problem starts at home.
+< Quindi è colpa dei genitori? | So it's the parents' fault?
+> Non è quello che ho detto. Dico solo che diamo il cattivo esempio. | That's not what I said. I'm just saying we set a bad example.
+< Touché. Stavo guardando il mio mentre parlavi. | Touché. I was looking at mine while you were talking.
+> Appunto. Non è tanto il telefono quanto l'abitudine. | Exactly. It's not so much the phone as the habit.
+
+# scuse | Scuse sincere | Hai dimenticato un impegno importante con un amico.
+> Ti devo delle scuse. | I owe you an apology.
+< Sì, direi di sì. Ti ho aspettato un'ora. | Yes, I'd say you do. I waited for an hour.
+> Non ho scusanti. Me ne sono completamente dimenticato. | There's no excuse. It completely slipped my mind.
+< Non è tanto il ritardo. È che succede sempre. | It's not so much this one time. It's that it keeps happening.
+> Hai ragione. Ho preso troppi impegni e ci hai rimesso tu. | You're right. I've taken on too much, and you've paid the price.
+< Quello che mi ha ferito è che non hai nemmeno chiamato. | What hurt me was that you didn't even call.
+> Avrei dovuto farlo. Come posso rimediare? | I should have. How can I make it up to you?
+< Puoi cominciare offrendomi la cena. | You can start by buying me dinner.
+> Affare fatto. E stavolta arrivo in anticipo. | Deal. And this time, I'll be early.

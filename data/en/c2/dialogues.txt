@@ -1,0 +1,32 @@
+# consiglio | Una riunione tesa | Il consiglio vuole tagliare il tuo progetto.
+< Andrò dritto al punto: il progetto è in ritardo e fuori budget. | I'll cut to the chase: the project is late and over budget.
+> Non lo nego. Ma con tutto il rispetto, i numeri raccontano solo metà della storia. | I don't deny it. But with all due respect, the numbers tell only half the story.
+< E quale sarebbe l'altra metà? | And what would the other half be?
+> Per quanto lenti siamo stati, tre clienti hanno già firmato. | Slow as we've been, three clients have already signed.
+< Tre clienti non sono certo un trionfo. | Three clients is hardly a triumph.
+> D'accordo. Ma fermarci ora vorrebbe dire sperperare due anni di lavoro. | Granted. But to stop now would be to squander two years of work.
+< Quanto margine vi serve? | How much leeway do you need?
+> Sei mesi. Se non saremo in pareggio, sarò io il primo a chiuderlo. | Six months. If we haven't broken even, I'll be the first to pull the plug.
+< Mi pare ragionevole. Ma niente più sorprese. | That seems reasonable. But no more surprises.
+
+# radio | Un'intervista | Parli del tuo primo libro in una trasmissione radiofonica.
+< Il suo romanzo ha raccolto recensioni entusiaste. Se lo aspettava? | Your novel has garnered glowing reviews. Did you see that coming?
+> Affatto. Pensavo che l'avrebbe letto mia madre, e forse nemmeno lei. | Not in the least. I thought my mother would read it, and perhaps not even her.
+< Alcuni critici, però, trovano il finale forzato. | Some critics, though, find the ending contrived.
+> È una critica legittima. L'ho riscritto undici volte. | That's a fair criticism. I rewrote it eleven times.
+< Il protagonista le somiglia? | Is the main character based on you?
+> Solo nei difetti, temo. | Only in his flaws, I'm afraid.
+< E che cosa risponde a chi dice che il romanzo è morto? | And what do you say to those who claim the novel is dead?
+> Che lo ripetono da cent'anni, e intanto continuiamo a leggere. | That they've been saying so for a hundred years, and yet we keep on reading.
+
+# eredita | La casa di famiglia | Tu e tua sorella non siete d'accordo sulla vendita.
+< Dobbiamo parlare della casa, prima o poi. | We have to talk about the house sooner or later.
+> Lo so. Non sapevo come introdurre l'argomento. | I know. I didn't know how to broach the subject.
+< Io la venderei. Cade a pezzi. | I'd sell it. It's falling apart.
+> Per quanto capisca le tue ragioni, non riesco a immaginarla di qualcun altro. | Much as I see your point, I can't imagine it belonging to someone else.
+< Non è che io non le sia affezionata. | It's not that I'm not attached to it.
+> Lo so, e non intendevo insinuarlo. | I know, and I didn't mean to imply that.
+< E se la affittassimo per un anno, come soluzione tampone? | What if we rented it out for a year, as a stopgap?
+> Potrebbe funzionare. Ci darebbe il tempo di decidere a mente fredda. | That might work. It would give us time to decide with a clear head.
+< Papà avrebbe detto che stiamo solo rimandando. | Dad would have said we're just putting it off.
+> E avrebbe avuto ragione, come al solito. | And he'd have been right, as usual.

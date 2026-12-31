@@ -7,7 +7,7 @@ export const COURSES: { id: CourseId; name: string; native: string; about: strin
     load: () => import('./ja/index.ts').then((m) => m.course),
   },
   {
-    id: 'en', name: 'Inglese', native: 'English', about: 'Dal livello A2 al B2, verso il C2',
+    id: 'en', name: 'Inglese', native: 'English', about: 'Dal livello A2 al C2, con la grammatica che serve agli italiani',
     load: () => import('./en/index.ts').then((m) => m.course),
   },
 ]

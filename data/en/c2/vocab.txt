@@ -1,0 +1,94 @@
+# verbi rari e precisi
+belie | smentire, mascherare | His calm voice [belied] his anger. | La voce calma mascherava la sua rabbia.
+bolster | rafforzare | The new data [bolsters] our argument. | I nuovi dati rafforzano la nostra tesi.
+circumvent | aggirare | They found a way to [circumvent] the rules. | Hanno trovato il modo di aggirare le regole.
+concede | ammettere a malincuore, concedere | I [concede] that you were right about the cost. | Ammetto che avevi ragione sul costo.
+debunk | sfatare | The article [debunks] five myths about sleep. | L'articolo sfata cinque miti sul sonno.
+deter | dissuadere, scoraggiare | High prices [deter] many first-time buyers. | I prezzi alti scoraggiano molti acquirenti alla prima casa.
+elicit | suscitare, ottenere (una reazione) | The question failed to [elicit] a response. | La domanda non riuscì a suscitare una risposta.
+eschew | rifuggire da | The chef [eschews] fancy ingredients. | Lo chef rifugge dagli ingredienti ricercati.
+flout | violare apertamente | Drivers who [flout] the law should lose their license. | Chi viola apertamente la legge alla guida dovrebbe perdere la patente.
+galvanize | spronare, mobilitare | Her speech [galvanized] the crowd into action. | Il suo discorso spronò la folla ad agire.
+garner | raccogliere, ottenere | The film [garnered] praise from critics. | Il film ha raccolto elogi dalla critica.
+hone | affinare | He spent years [honing] his craft. | Ha passato anni ad affinare la sua arte.
+languish | languire | The bill has [languished] in the Senate for months. | Il disegno di legge langue al Senato da mesi.
+mince | misurare (le parole), tritare | She doesn't [mince] her words. | Lei non usa mezzi termini.
+placate | placare | Nothing I said could [placate] him. | Niente di quello che dicevo riusciva a placarlo.
+quell | sedare, reprimere | The army was sent in to [quell] the riots. | L'esercito fu inviato a sedare le rivolte.
+relish | gustare, assaporare | He [relishes] every chance to argue. | Assapora ogni occasione per discutere.
+scoff | farsi beffe | Critics [scoffed] at the idea, but it worked. | I critici si fecero beffe dell'idea, ma funzionò.
+squander | sperperare | He [squandered] his inheritance in two years. | Ha sperperato l'eredità in due anni.
+stifle | soffocare, reprimere | I tried to [stifle] a yawn. | Cercai di reprimere uno sbadiglio.
+supersede | soppiantare | This edition [supersedes] all earlier ones. | Questa edizione soppianta tutte le precedenti.
+vindicate | dare ragione a, scagionare | The report completely [vindicated] her. | Il rapporto le ha dato completamente ragione.
+wane | calare, svanire | Public interest began to [wane]. | L'interesse del pubblico cominciò a calare.
+broach | affrontare, introdurre (un tema delicato) | I didn't know how to [broach] the subject. | Non sapevo come introdurre l'argomento.
+
+# aggettivi
+abysmal | pessimo, disastroso | The service at that hotel was [abysmal]. | Il servizio in quell'albergo era disastroso.
+adamant | irremovibile | She was [adamant] that she wouldn't sell. | Era irremovibile: non avrebbe venduto.
+aloof | distaccato | He seems [aloof], but he's just shy. | Sembra distaccato, ma è solo timido.
+callous | insensibile, cinico | It was a [callous] remark to make at a funeral. | Era un'osservazione cinica da fare a un funerale.
+contrived | artificioso, forzato | The ending of the novel felt [contrived]. | Il finale del romanzo sembrava forzato.
+conspicuous | vistoso, evidente | He was [conspicuous] by his absence. | Brillava per la sua assenza.
+cumbersome | ingombrante, macchinoso | The process is slow and [cumbersome]. | La procedura è lenta e macchinosa.
+disingenuous | poco sincero, falso | It would be [disingenuous] to claim I didn't know. | Sarebbe poco sincero sostenere che non lo sapevo.
+ephemeral | effimero | Fame is often [ephemeral]. | La fama è spesso effimera.
+fastidious | pignolo, meticoloso | He's [fastidious] about keeping his desk clean. | È pignolo nel tenere pulita la scrivania.
+fraught | carico (di rischi), teso | The journey was [fraught] with danger. | Il viaggio era carico di pericoli.
+glib | superficiale, disinvolto | He gave a [glib] answer to a serious question. | Ha dato una risposta superficiale a una domanda seria.
+impeccable | impeccabile | Her timing was [impeccable]. | Il suo tempismo è stato impeccabile.
+innocuous | innocuo | It started with an [innocuous] comment. | Tutto è iniziato con un commento innocuo.
+ludicrous | ridicolo, assurdo | They're asking a [ludicrous] price for that car. | Chiedono un prezzo assurdo per quell'auto.
+meticulous | meticoloso | The detective kept [meticulous] notes. | Il detective teneva appunti meticolosi.
+nascent | nascente | Investors flocked to the [nascent] industry. | Gli investitori accorsero verso il settore nascente.
+poignant | toccante | The letter was a [poignant] reminder of the war. | La lettera era un toccante ricordo della guerra.
+scathing | sferzante | The play received [scathing] reviews. | Lo spettacolo ha ricevuto recensioni sferzanti.
+spurious | falso, infondato | He was fired on [spurious] grounds. | È stato licenziato con motivazioni infondate.
+stoic | stoico | She remained [stoic] throughout the trial. | È rimasta stoica per tutto il processo.
+tenuous | labile, debole | The link between the two events is [tenuous]. | Il legame tra i due eventi è labile.
+ubiquitous | onnipresente | Coffee shops are [ubiquitous] in this city. | I bar sono onnipresenti in questa città.
+unwitting | inconsapevole | He was an [unwitting] accomplice. | Era un complice inconsapevole.
+vehement | veemente | There was [vehement] opposition to the plan. | Ci fu un'opposizione veemente al progetto.
+
+# nomi
+brunt | l'impatto peggiore | Small farms bore the [brunt] of the crisis. | Le piccole aziende agricole hanno subito l'impatto peggiore della crisi.
+conundrum | dilemma, rompicapo | How to pay for it is the real [conundrum]. | Il vero rompicapo è come pagarlo.
+demise | fine, scomparsa | Streaming led to the [demise] of video stores. | Lo streaming ha portato alla fine dei videonoleggi.
+dichotomy | dicotomia | It's a false [dichotomy]: we can do both. | È una falsa dicotomia: possiamo fare entrambe le cose.
+epitome | quintessenza | She is the [epitome] of good taste. | È la quintessenza del buon gusto.
+foray | incursione, tentativo in un campo nuovo | This is her first [foray] into politics. | È la sua prima incursione in politica.
+gist | succo, senso generale | I didn't catch every word, but I got the [gist]. | Non ho colto ogni parola, ma ho capito il succo.
+havoc | scompiglio, devastazione | The strike wreaked [havoc] on our plans. | Lo sciopero ha mandato all'aria i nostri piani.
+leeway | margine di manovra | The contract gives us very little [leeway]. | Il contratto ci lascia pochissimo margine di manovra.
+onus | onere, responsabilità | The [onus] is on the seller to prove it. | L'onere di provarlo spetta al venditore.
+panacea | panacea | Technology is no [panacea] for social problems. | La tecnologia non è una panacea per i problemi sociali.
+penchant | debole, inclinazione | He has a [penchant] for terrible puns. | Ha un debole per i giochi di parole terribili.
+qualm | scrupolo | She had no [qualms] about reporting him. | Non si è fatta scrupoli a denunciarlo.
+ramification | ramificazione, conseguenza | We haven't considered every legal [ramification]. | Non abbiamo considerato ogni conseguenza legale.
+semblance | parvenza | We tried to restore some [semblance] of order. | Abbiamo cercato di ristabilire una parvenza di ordine.
+stopgap | soluzione tampone | The loan is only a [stopgap]. | Il prestito è solo una soluzione tampone.
+tirade | sfuriata, invettiva | He launched into a [tirade] about parking. | Si è lanciato in un'invettiva sui parcheggi.
+vestige | vestigio, traccia | The last [vestige] of hope was gone. | L'ultima traccia di speranza era svanita.
+
+# modi di dire e registro
+split hairs | spaccare il capello in quattro | Let's not [split hairs] over a few dollars. | Non spacchiamo il capello in quattro per qualche dollaro.
+move the goalposts | cambiare le regole in corsa | Every time we agree, they [move the goalposts]. | Ogni volta che siamo d'accordo, cambiano le regole in corsa.
+steal someone's thunder | rubare la scena a qualcuno | I didn't mean to [steal your thunder]. | Non volevo rubarti la scena.
+a foregone conclusion | un risultato scontato | Her victory was [a foregone conclusion]. | La sua vittoria era un risultato scontato.
+throw down the gauntlet | lanciare una sfida | The company [threw down the gauntlet] to its rivals. | L'azienda ha lanciato la sfida ai rivali.
+rest on your laurels | dormire sugli allori | This is no time to [rest on your laurels]. | Non è il momento di dormire sugli allori.
+a double-edged sword | un'arma a doppio taglio | Fame can be [a double-edged sword]. | La fama può essere un'arma a doppio taglio.
+in the same vein | sullo stesso tono, sulla stessa linea | He wrote three more books [in the same vein]. | Ha scritto altri tre libri sulla stessa linea.
+take umbrage | offendersi | She [took umbrage] at my joke. | Si è offesa per la mia battuta.
+nip it in the bud | stroncare sul nascere | It's a bad habit, so let's [nip it in the bud]. | È una cattiva abitudine, stronchiamola sul nascere.
+the tip of the iceberg | la punta dell'iceberg | These cases are just [the tip of the iceberg]. | Questi casi sono solo la punta dell'iceberg.
+go against the grain | andare controcorrente | It takes courage to [go against the grain]. | Ci vuole coraggio per andare controcorrente.
+
+# parole che legano
+lest | per timore che, affinché non | She whispered, [lest] she wake the baby. | Sussurrava, per timore di svegliare il bambino.
+inasmuch as | in quanto | He is guilty [inasmuch as] he knew about it. | È colpevole in quanto ne era a conoscenza.
+ostensibly | apparentemente, in teoria | He came [ostensibly] to help, but he just watched. | È venuto in teoria per aiutare, ma ha solo guardato.
+per se | di per sé | Money isn't the problem [per se]. | Il denaro non è un problema di per sé.
+to all intents and purposes | a tutti gli effetti | The war was, [to all intents and purposes], over. | La guerra era, a tutti gli effetti, finita.
+in lieu of | al posto di | They gave him extra vacation [in lieu of] a bonus. | Gli hanno dato ferie extra al posto di un premio.
