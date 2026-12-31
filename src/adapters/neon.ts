@@ -2,7 +2,7 @@ import type { RemoteRow } from '../domain/sync.ts'
 import { SignedOutError, type Account, type RemoteStore, type User } from '../ports/index.ts'
 
 /**
- * L'accesso passa dal nostro stesso dominio (vedi `vercel.json`): così il cookie è di prima parte e Safari non lo blocca.
+ * L'accesso passa dal nostro stesso dominio (vedi `api/accesso.js`): così il cookie è di prima parte e Safari non lo blocca.
  * Nessuno dei due indirizzi è un segreto: a proteggere i dati sono il token e le regole del database.
  */
 const AUTH = '/accesso'

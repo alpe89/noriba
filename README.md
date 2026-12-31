@@ -50,11 +50,11 @@ L'app lavora sempre sui dati locali. Chi entra con Google ritrova gli stessi pro
 `SyncService` manda a Neon le carte cambiate e legge quelle cambiate altrove. Le regole di unione stanno in
 `src/domain/sync.ts`: sulla stessa carta vince il ripasso più recente, i testi completati si sommano.
 
-- L'accesso è Neon Auth, raggiunto dallo stesso dominio tramite `vercel.json`, così il cookie è di prima parte.
+- L'accesso è Neon Auth, raggiunto dallo stesso dominio con la funzione `api/accesso.js`, così il cookie è di prima parte.
 - I dati passano dalla Data API di Neon. A proteggerli sono le regole in `db/schema.sql`: ognuno vede solo le sue righe
   e può scrivere solo chi è nell'elenco `noriba.allowed_people`, che si modifica dall'SQL Editor.
-- Per usare un altro progetto Neon: indirizzi in `vercel.json` e `src/adapters/neon.ts`, poi `db/schema.sql`.
-- In locale l'accesso non funziona, perché manca il passaggio di `vercel.json`.
+- Per usare un altro progetto Neon: indirizzi in `api/accesso.js` e `src/adapters/neon.ts`, poi `db/schema.sql`.
+- In locale l'accesso non funziona, perché manca quella funzione.
 
 ## Sistema grafico
 
