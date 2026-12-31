@@ -389,3 +389,6 @@ select { font: inherit; color: inherit; width: 100%; min-height: 52px; padding: 
 .page-head h1 > [lang='en'] { font-size: 36px; }
 .choose h1 { font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
 .map-end p > span { color: var(--text-2); font-size: var(--fs-s); }
+.choose section { display: grid; gap: 12px; justify-items: start; margin-top: 32px; }
+.account-name { overflow-wrap: anywhere; }
+.settings .message:empty { min-height: 0; }

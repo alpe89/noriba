@@ -29,5 +29,9 @@ export function saveCourseChoice(id: CourseId) {
   }
 }
 
-/** Ogni corso ha il suo archivio. Il giapponese tiene il nome di sempre, così non si perde niente. */
-export const storeName = (id: CourseId) => (id === 'ja' ? 'noriba' : `noriba-${id}`)
+/**
+ * Ogni corso ha il suo archivio. Il giapponese tiene il nome di sempre, così non si perde niente.
+ * `person` separa chi usa lo stesso dispositivo con un altro account.
+ */
+export const storeName = (id: CourseId, person?: string) =>
+  ['noriba', ...(id === 'ja' ? [] : [id]), ...(person ? [person] : [])].join('-')

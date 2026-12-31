@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/accesso/:path*",
+      "destination": "https://ep-billowing-scene-bg3ptebi.neonauth.c-9.eu-central-1.aws.neon.tech/noriba-db/auth/:path*"
+    }
+  ]
+}

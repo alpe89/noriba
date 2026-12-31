@@ -13,11 +13,18 @@ interface Undoable {
   previous: CardState | undefined
 }
 
+/** Un cambiamento fatto qui, da mandare agli altri dispositivi. */
+export type LocalChange =
+  | { kind: 'cards'; ids: string[]; undoneAt?: number }
+  | { kind: 'settings' }
+
 /** Casi d'uso dell'app. Tiene lo stato in memoria e scrive ogni cambiamento sullo store. */
 export class StudyService {
   private snapshot: Snapshot = { cards: new Map(), settings: DEFAULT_SETTINGS }
   private listeners = new Set<() => void>()
   private last: Undoable | undefined
+  /** Avvisa la sincronizzazione. Non scatta per i dati che arrivano da fuori. */
+  onLocalChange: ((change: LocalChange) => void) | undefined
   private readonly store: ReviewStore
   private readonly scheduler: Scheduler
   private readonly clock: () => number
@@ -60,6 +67,7 @@ export class StudyService {
     await this.store.saveReview(card, entry)
     this.last = { entry, previous }
     this.set({ cards: new Map(this.snapshot.cards).set(id, card) })
+    this.onLocalChange?.({ kind: 'cards', ids: [id] })
     return card
   }
 
@@ -72,6 +80,7 @@ export class StudyService {
     if (last.previous) cards.set(last.previous.id, last.previous)
     else cards.delete(last.entry.cardId)
     this.set({ cards })
+    this.onLocalChange?.({ kind: 'cards', ids: [last.entry.cardId], undoneAt: last.entry.at })
     return last.entry.cardId
   }
 
@@ -79,6 +88,22 @@ export class StudyService {
     const settings = { ...this.snapshot.settings, ...patch }
     await this.store.saveSettings(settings)
     this.set({ settings })
+    // La voce vale solo su questo dispositivo.
+    if (Object.keys(patch).some((k) => k !== 'voice')) this.onLocalChange?.({ kind: 'settings' })
+  }
+
+  /** Scrive quello che è cambiato su un altro dispositivo. */
+  async applyRemote(put: CardState[], remove: string[], settings: Settings | undefined) {
+    if (put.length) await this.store.importAll(put, [])
+    if (remove.length) await this.store.removeCards(remove)
+    if (settings) await this.store.saveSettings(settings)
+    const cards = new Map(this.snapshot.cards)
+    put.forEach((c) => cards.set(c.id, c))
+    remove.forEach((id) => cards.delete(id))
+    // Dopo un cambiamento da fuori, annullare rimetterebbe uno stato vecchio.
+    const last = this.last?.entry.cardId
+    if (last && (remove.includes(last) || put.some((c) => c.id === last))) this.last = undefined
+    this.set({ cards, settings: settings ?? this.snapshot.settings })
   }
 
   async exportBackup(): Promise<string> {
@@ -109,6 +134,7 @@ export class StudyService {
       written: union(settings.written, backup.settings?.written),
     })
     this.set({ cards: new Map(cards.map((c) => [c.id, c])) })
+    this.onLocalChange?.({ kind: 'cards', ids: cards.map((c) => c.id) })
     return backup.cards.length
   }
 }

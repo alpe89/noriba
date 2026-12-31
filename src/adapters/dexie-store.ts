@@ -1,4 +1,5 @@
 import { Dexie, type EntityTable } from 'dexie'
+import type { SyncState } from '../domain/sync.ts'
 import type { CardState, ReviewEntry, Settings } from '../domain/types.ts'
 import type { ReviewStore } from '../ports/index.ts'
 
@@ -6,11 +7,13 @@ type Db = Dexie & {
   cards: EntityTable<CardState, 'id'>
   reviews: EntityTable<ReviewEntry, 'id'>
   settings: EntityTable<Settings & { id: string }, 'id'>
+  sync: EntityTable<SyncState & { id: string }, 'id'>
 }
 
 export async function createDexieStore(name = 'noriba'): Promise<ReviewStore> {
   const db = new Dexie(name) as Db
   db.version(1).stores({ cards: 'id, due', reviews: 'id, cardId, at', settings: 'id' })
+  db.version(2).stores({ sync: 'id' })
   await db.open()
   return {
     async load() {
@@ -41,6 +44,14 @@ export async function createDexieStore(name = 'noriba'): Promise<ReviewStore> {
         await db.cards.bulkPut(cards)
         await db.reviews.bulkPut(reviews)
       })
+    },
+    removeCards: (ids) => db.cards.bulkDelete(ids),
+    async loadSync() {
+      const saved = await db.sync.get('sync')
+      return saved && { cursor: saved.cursor, pending: saved.pending, settings: saved.settings }
+    },
+    async saveSync(state) {
+      await db.sync.put({ ...state, id: 'sync' })
     },
   }
 }

@@ -1,3 +1,4 @@
+import type { SyncState } from '../domain/sync.ts'
 import type { CardState, ReviewEntry, Settings } from '../domain/types.ts'
 import type { ReviewStore } from '../ports/index.ts'
 
@@ -6,6 +7,7 @@ export function createMemoryStore(): ReviewStore {
   const cards = new Map<string, CardState>()
   const reviews = new Map<string, ReviewEntry>()
   let settings: Settings | undefined
+  let sync: SyncState | undefined
   return {
     load: async () => ({ cards: [...cards.values()], settings }),
     async saveReview(card, entry) {
@@ -24,6 +26,13 @@ export function createMemoryStore(): ReviewStore {
     async importAll(newCards, newReviews) {
       newCards.forEach((c) => cards.set(c.id, c))
       newReviews.forEach((r) => reviews.set(r.id, r))
+    },
+    async removeCards(ids) {
+      ids.forEach((id) => cards.delete(id))
+    },
+    loadSync: async () => sync,
+    async saveSync(next) {
+      sync = structuredClone(next)
     },
   }
 }

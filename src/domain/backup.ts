@@ -14,7 +14,7 @@ export interface Backup {
 
 const isNumber = (x: unknown) => typeof x === 'number' && Number.isFinite(x)
 
-function isCard(x: any): x is CardState {
+export function isCard(x: any): x is CardState {
   return (
     typeof x?.id === 'string' &&
     ['introducedAt', 'due', 'stability', 'difficulty', 'scheduledDays', 'learningSteps', 'reps', 'lapses', 'lastReview']

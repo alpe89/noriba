@@ -6,8 +6,8 @@ PWA in italiano per studiare giapponese verso il JLPT, partendo da zero, e ingle
 frasi da comporre e dire ad alta voce, 8 dialoghi (konbini, ristorante, stazione e altri), 10 testi da leggere in cui
 ogni parola e ogni kanji si tocca per vederne la lettura e ogni riga si trascrive in romaji, esercizi di scrittura a mano che controllano forma, ordine e
 verso dei tratti. Chi non può parlare in quel momento scrive le frasi in romaji invece di dirle. Le carte tornano con la
-ripetizione spaziata [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Funziona offline e i progressi restano
-sul dispositivo.
+ripetizione spaziata [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). Funziona offline: i progressi restano
+sul dispositivo e, con un account Google, si ritrovano sugli altri.
 
 **Inglese americano.** Cinque livelli, da A2 a C2: 617 parole da completare dentro una frase, con pronuncia in alfabeto
 fonetico, 60 lezioni di grammatica con 360 frasi, 26 dialoghi e 27 testi da leggere e riscrivere sotto dettatura. Ogni lingua ha un archivio suo; `?corso=ja` o `?corso=en` nel link la sceglie da solo.
@@ -36,13 +36,25 @@ Esagonale, con le dipendenze che puntano verso il dominio.
 | Cartella | Contenuto |
 | --- | --- |
 | `src/domain` | Regole pure: piano del giorno, coda, risposte, giudizio sui tratti scritti, linee e stazioni, unione dei backup |
-| `src/ports` | Interfacce verso l'esterno: `Scheduler`, `ReviewStore`, `Speaker`, `Recognizer` |
-| `src/application` | `StudyService`, i casi d'uso |
-| `src/adapters` | FSRS, IndexedDB (Dexie), memoria, sintesi e riconoscimento vocale del browser |
+| `src/ports` | Interfacce verso l'esterno: `Scheduler`, `ReviewStore`, `RemoteStore`, `Account`, `Speaker`, `Recognizer` |
+| `src/application` | `StudyService`, i casi d'uso, e `SyncService` |
+| `src/adapters` | FSRS, IndexedDB (Dexie), memoria, Neon, sintesi e riconoscimento vocale del browser |
 | `src/content` | I corsi: `ja` e `en`, dietro l'interfaccia `Course`, caricati solo quando servono |
 | `src/ui` | `styles` (token e CSS), `components` (codici, tratte, icone, voce), `screens` |
 
-Solo `src/main.tsx` conosce gli adapter concreti. Un backend di sincronizzazione sarebbe un altro `ReviewStore`.
+Solo `src/main.tsx` conosce gli adapter concreti.
+
+## Account e sincronizzazione
+
+L'app lavora sempre sui dati locali. Chi entra con Google ritrova gli stessi progressi sugli altri dispositivi:
+`SyncService` manda a Neon le carte cambiate e legge quelle cambiate altrove. Le regole di unione stanno in
+`src/domain/sync.ts`: sulla stessa carta vince il ripasso più recente, i testi completati si sommano.
+
+- L'accesso è Neon Auth, raggiunto dallo stesso dominio tramite `vercel.json`, così il cookie è di prima parte.
+- I dati passano dalla Data API di Neon. A proteggerli sono le regole in `db/schema.sql`: ognuno vede solo le sue righe
+  e può scrivere solo chi è nell'elenco `noriba.allowed_people`, che si modifica dall'SQL Editor.
+- Per usare un altro progetto Neon: indirizzi in `vercel.json` e `src/adapters/neon.ts`, poi `db/schema.sql`.
+- In locale l'accesso non funziona, perché manca il passaggio di `vercel.json`.
 
 ## Sistema grafico
 
@@ -82,7 +94,7 @@ Traduzioni, spiegazioni, frasi, dialoghi e testi sono stati scritti da un'IA e n
 - La scrittura giudica un tratto alla volta e segue l'ordine di KanjiVG: due tratti uniti in uno non vengono accettati.
 - I testi sono brevi e le domande sono in italiano: all'esame sono in giapponese.
 - Il tasto «Microfono» usa il riconoscimento vocale del browser, che invia l'audio a Google o Apple. Non dà voti.
-- Nessuna sincronizzazione tra dispositivi: c'è un backup da esportare e importare.
+- La sincronizzazione porta lo stato delle carte e le opzioni, non lo storico dei singoli ripassi: quello è nel backup.
 - L'audio usa la voce giapponese del dispositivo, quando c'è.
 
 ## Licenze

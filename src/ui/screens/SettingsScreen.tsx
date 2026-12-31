@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { COURSES } from '../../content/courses.ts'
+import { AccountSection } from '../components/AccountSection.tsx'
 import { PageHead } from '../components/layout.tsx'
 import { AudioButton } from '../components/voice.tsx'
 import { useApp, useVoice } from '../context.ts'
@@ -7,7 +8,7 @@ import { useApp, useVoice } from '../context.ts'
 const isPreview = import.meta.env.MODE === 'preview'
 
 export function SettingsScreen() {
-  const { service, settings, cards, speaker, course, changeCourse } = useApp()
+  const { service, settings, cards, speaker, course, changeCourse, account } = useApp()
   // Le voci arrivano in ritardo: quando ci sono, la schermata si aggiorna.
   const voice = useVoice()
   const [backup, setBackup] = useState('')
@@ -44,6 +45,7 @@ export function SettingsScreen() {
   return (
     <div className="settings">
       <PageHead native="設定" title="Opzioni" />
+      {account && <AccountSection {...account} />}
       <section>
       <h2>Lingua da studiare</h2>
       <div className="picker" role="group" aria-label="Lingua da studiare">
@@ -104,8 +106,9 @@ export function SettingsScreen() {
       <section>
       <h2>Backup</h2>
       <p>
-        I progressi ({cards.size} carte) stanno solo su questo dispositivo. Per portarli su un altro, esportali qui e
-        importali là.
+        {account?.user
+          ? `Una copia di riserva delle tue ${cards.size} carte, da tenere dove vuoi.`
+          : `I progressi (${cards.size} carte) stanno solo su questo dispositivo. Per portarli su un altro, esportali qui e importali là.`}
       </p>
       <div className="pair">
         <button type="button" className="secondary" onClick={exportText}>Copia il backup</button>

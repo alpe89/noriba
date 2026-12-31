@@ -1,3 +1,5 @@
+import type { CourseId } from '../domain/course.ts'
+import type { RemoteRow, SyncState } from '../domain/sync.ts'
 import type { CardState, Grade, ReviewEntry, Settings } from '../domain/types.ts'
 
 export interface Scheduler {
@@ -12,7 +14,33 @@ export interface ReviewStore {
   saveSettings(settings: Settings): Promise<void>
   allReviews(): Promise<ReviewEntry[]>
   importAll(cards: CardState[], reviews: ReviewEntry[]): Promise<void>
+  removeCards(ids: string[]): Promise<void>
+  loadSync(): Promise<SyncState | undefined>
+  saveSync(state: SyncState): Promise<void>
 }
+
+export interface User {
+  id: string
+  email: string
+  name: string
+}
+
+/** Chi sta usando l'app. */
+export interface Account {
+  /** Porta alla pagina di Google; al ritorno l'app si riapre. */
+  signIn(): Promise<void>
+  signOut(): Promise<void>
+}
+
+/** I progressi dell'utente collegato, conservati fuori dal dispositivo. */
+export interface RemoteStore {
+  /** Righe cambiate da `since` in poi, dalla più vecchia. */
+  pull(course: CourseId, since: number): Promise<RemoteRow[]>
+  push(course: CourseId, rows: Omit<RemoteRow, 'updated'>[]): Promise<void>
+}
+
+/** L'accesso è scaduto o è stato revocato: serve rientrare. */
+export class SignedOutError extends Error {}
 
 export interface Recognizer {
   readonly available: boolean
