@@ -1,0 +1,55 @@
+# aumento | Chiedere un aumento | Hai preparato i tuoi argomenti e parli con la tua responsabile.
+> Grazie di avermi ricevuto. Vorrei parlare del mio stipendio. | Thanks for seeing me. I'd like to discuss my salary.
+< Va bene. A che cosa stava pensando? | All right. What did you have in mind?
+> Da quando gestisco il team, i ricavi sono cresciuti del dodici per cento. | Since I started running the team, revenue has grown by twelve percent.
+< È vero, e lo apprezziamo. Ma il budget è limitato. | That's true, and we appreciate it. But the budget is tight.
+> Lo capisco. Tuttavia, il mio carico di lavoro è raddoppiato. | I understand that. However, my workload has doubled.
+< Che cifra avrebbe in mente? | What figure were you thinking of?
+> Mi aspettavo qualcosa intorno al dieci per cento. | I was hoping for something around ten percent.
+< Non posso prometterlo. Potremmo arrivare al sei. | I can't promise that. We might be able to do six.
+> Sarei disposto ad accettare, a condizione di rivederlo a giugno. | I'd be willing to accept that, provided that we review it in June.
+< Mi sembra ragionevole. Lo metto per iscritto. | That sounds reasonable. I'll put it in writing.
+
+# reclamo | Un reclamo in albergo | La camera non è quella che avevi prenotato.
+> Mi scusi, temo che ci sia un problema con la mia camera. | Excuse me, I'm afraid there's a problem with my room.
+< Mi dispiace. Di che si tratta? | I'm sorry to hear that. What seems to be the issue?
+> Avevo chiesto una camera tranquilla, e dà sulla strada. | I asked for a quiet room, and it faces the street.
+< Purtroppo siamo al completo stanotte. | Unfortunately, we're fully booked tonight.
+> Lo capisco, ma l'avevo confermato per email. | I understand, but I had it confirmed by email.
+< Vediamo che cosa posso fare. Potrei spostarla domani. | Let me see what I can do. I could move you tomorrow.
+> Lo apprezzo. E per stanotte? | I appreciate that. And what about tonight?
+< Le toglieremo una notte dal conto. | We'll take one night off your bill.
+> È giusto. Grazie per averlo risolto. | That's fair. Thank you for sorting it out.
+
+# dibattito | Lavorare da casa | Un collega non la pensa come te.
+< Secondo me dovremmo tornare tutti in ufficio. | If you ask me, we should all go back to the office.
+> Non ne sono così sicuro. Rendo di più a casa. | I'm not so sure. I get more done at home.
+< Può darsi, ma si perde il contatto con gli altri. | Maybe, but you lose touch with people.
+> Hai ragione su questo. Però passo due ore in meno nel traffico. | You have a point there. But I spend two hours less in traffic.
+< E come fanno i nuovi a imparare? | And how are new people supposed to learn?
+> Basterebbero due giorni insieme alla settimana. | Two days a week together would be enough.
+< Su quello potrei essere d'accordo. | I could agree with that.
+> Quello che conta è scegliere gli stessi giorni. | What matters is choosing the same days.
+< Vero, altrimenti non ha senso. | True, otherwise there's no point.
+
+# vicini | Una festa rumorosa | È l'una di notte e bussi alla porta accanto.
+< Oh, ciao! È tutto a posto? | Oh, hi! Is everything okay?
+> Mi dispiace disturbarti, ma la musica è piuttosto alta. | I'm sorry to bother you, but the music is pretty loud.
+< Davvero? Non pensavo si sentisse. | Really? I didn't think you could hear it.
+> I muri sono sottili, e domani mi alzo alle cinque. | The walls are thin, and I have to be up at five.
+< Avresti dovuto dirmelo prima! | You should have told me sooner!
+> Non volevo rovinarti la festa. | I didn't want to spoil your party.
+< Ma figurati. La abbassiamo subito. | Not at all. We'll turn it down right away.
+> Grazie, lo apprezzo davvero. Buon compleanno, comunque! | Thanks, I really appreciate it. Happy birthday, by the way!
+
+# occasione | Un'offerta all'estero | Un'amica deve decidere se trasferirsi.
+< Mi hanno offerto un posto a Toronto. | They've offered me a job in Toronto.
+> Ma è fantastico! Perché quella faccia? | But that's terrific! Why the long face?
+< Se accetto, dovrò lasciare tutto entro un mese. | If I take it, I'll have to leave everything within a month.
+> Che cosa ti trattiene davvero? | What's really holding you back?
+< Ho paura che si riveli un errore. | I'm afraid it'll turn out to be a mistake.
+> Se non ci provi, potresti pentirtene. | If you don't try, you might regret it.
+< E se odio il freddo? | What if I hate the cold?
+> Ti ci abituerai. E puoi sempre tornare. | You'll get used to it. And you can always come back.
+< Hai centrato il punto. Non è per sempre. | You've hit the nail on the head. It's not forever.
+> Esatto. Pensaci su, ma non troppo a lungo. | Exactly. Think it over, but not for too long.

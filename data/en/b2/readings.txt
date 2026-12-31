@@ -1,0 +1,51 @@
+# riparare | Il diritto di riparare | B2 | The right to repair
+- Quando il telefono di Mia ha smesso di caricarsi, il negozio le ha detto di comprarne uno nuovo. | When Mia's phone stopped {charging=caricarsi}, the store told her to buy a new one.
+- La riparazione sarebbe costata quasi quanto il telefono stesso. | The {repair=riparazione} would have cost almost as much as the phone {itself=stesso}.
+- Insoddisfatta della risposta, ha ordinato un pezzo da nove dollari e l'ha aggiustato da sola. | {Dissatisfied=insoddisfatta} with that answer, she ordered a nine-dollar {part=pezzo} and fixed it herself.
+- Oggi gestisce un laboratorio in cui sconosciuti imparano a riparare quello che possiedono. | Today she runs a {workshop=laboratorio} where strangers learn to repair what they {own=possiedono}.
+- I produttori sostengono che le riparazioni fai da te siano pericolose. | {Manufacturers=produttori} {claim=sostengono} that do-it-yourself repairs are dangerous.
+- I critici ribattono che i prodotti vengono progettati per non durare. | {Critics=critici} reply that products are {designed=progettati} not to {last=durare}.
+- «Se non puoi aprirlo, non è davvero tuo», dice Mia. | "If you can't open it, you don't really own it," Mia says.
+? Perché Mia ha riparato il telefono da sola? | La riparazione costava troppo | Il negozio era chiuso | Voleva imparare un mestiere
+? Che cosa dicono i critici? | Che i prodotti sono fatti per non durare | Che riparare è pericoloso | Che i pezzi sono introvabili
+
+# memoria | Ricordi che non sono nostri | B2 | Memories that aren't ours
+- Chiedete a due fratelli della stessa vacanza e sentirete due storie diverse. | Ask two {siblings=fratelli} about the same vacation and you'll hear two different stories.
+- Ogni volta che ricordiamo qualcosa, in parte lo ricostruiamo. | {Every time=ogni volta che} we remember something, we partly {rebuild=ricostruiamo} it.
+- In uno studio famoso, i ricercatori hanno convinto alcuni adulti di essersi persi in un centro commerciale da bambini. | In a famous study, {researchers=ricercatori} convinced some adults that they had been lost in a mall as children.
+- Non era mai successo, eppure alcuni hanno aggiunto dettagli vividi. | It had never happened, {yet=eppure} some added {vivid=vividi} details.
+- Questo non significa che la memoria sia inutile. | This doesn't mean that memory is {useless=inutile}.
+- Significa che la sicurezza con cui ricordiamo non è una prova. | It means that how {confident=sicuri} we feel is not {evidence=prova}.
+? Che cosa ha mostrato lo studio? | Che si possono creare ricordi falsi | Che i bambini si perdono spesso | Che gli adulti dimenticano l'infanzia
+? Che cosa conclude il testo? | Essere sicuri non è una prova | La memoria non serve a niente | I fratelli mentono
+
+# turisti | Troppi turisti | B2 | Too many visitors
+- Vent'anni fa il villaggio faceva di tutto per attirare visitatori. | Twenty years ago, the village did everything it could to {attract=attirare} visitors.
+- Oggi molti abitanti vorrebbero che non fossero mai arrivati. | Today, many {residents=abitanti} wish they had never come.
+- Gli affitti sono triplicati, e la panetteria è diventata un negozio di souvenir. | Rents have {tripled=triplicati}, and the {bakery=panetteria} has turned into a gift shop.
+- Il sindaco ha proposto una tassa d'ingresso, il che ha diviso il paese. | The {mayor=sindaco} suggested an {entrance fee=tassa d'ingresso}, which divided the town.
+- Gli albergatori temono che la gente vada altrove. | Hotel owners fear that people will go {elsewhere=altrove}.
+- Altri ribattono che un luogo senza abitanti è solo una scenografia. | Others argue that a place without locals is just a {stage set=scenografia}.
+- Comunque vada il voto, qualcuno ne uscirà deluso. | {Whatever=comunque} the vote decides, somebody will end up {disappointed=deluso}.
+? Che cosa rimpiangono molti abitanti? | L'arrivo dei turisti | La vecchia tassa | La chiusura degli alberghi
+? Che effetto ha avuto la proposta del sindaco? | Ha diviso il paese | Ha messo tutti d'accordo | Ha fatto chiudere i negozi
+
+# fallire | Elogio degli errori | B2 | In praise of mistakes
+- In una scuola di musica di Chicago, ogni studente deve suonare un pezzo che non sa ancora suonare. | At a music school in Chicago, every student has to {perform=eseguire} a piece they can't play yet.
+- Il pubblico è avvertito, e applaude soprattutto gli errori. | The {audience=pubblico} is {warned=avvertito}, and claps loudest for the mistakes.
+- L'idea è nata quando un'insegnante si è accorta che i suoi allievi migliori evitavano i brani difficili. | The idea was born when a teacher noticed that her best students were {avoiding=evitavano} difficult pieces.
+- Avendo sempre ricevuto lodi, erano terrorizzati all'idea di sbagliare. | Having always been {praised=lodati}, they were {terrified=terrorizzati} of getting something wrong.
+- Dopo un anno suonavano peggio ai concerti, ma imparavano due volte più in fretta. | After a year, they played worse at concerts, but learned {twice as fast=due volte più in fretta}.
+- Se avesse continuato a proteggerli, dice, si sarebbero fermati lì. | If she had kept {protecting=proteggere} them, she says, they would have stopped there.
+? Perché gli allievi migliori evitavano i brani difficili? | Avevano paura di sbagliare | Li trovavano noiosi | Non avevano tempo
+? Che cosa è cambiato dopo un anno? | Imparavano più in fretta | Suonavano meglio ai concerti | Hanno smesso di suonare
+
+# vicinato | L'orologio del quartiere | B2 | The clock on the corner
+- L'orologio all'angolo di Mill Street era fermo da undici anni. | The clock on the corner of Mill Street had been stuck for eleven years.
+- La gente ci si era abituata al punto da darsi appuntamento «sotto le quattro e dieci». | People had got so used to it that they would meet "under ten past four."
+- Poi, senza dirlo a nessuno, un pensionato lo ha riparato. | Then, without telling anyone, a {retired man=pensionato} fixed it.
+- Si aspettava un ringraziamento. Ha ricevuto lamentele. | He expected {gratitude=ringraziamento}. What he got was {complaints=lamentele}.
+- «Era sbagliato, ma era nostro», ha scritto una donna al giornale. | "It was wrong, but it was ours," one woman wrote to the {newspaper=giornale}.
+- Alla fine si è trovato un compromesso: l'orologio funziona, ma il bar sotto si chiama Quattro e Dieci. | {In the end=alla fine}, they reached a {compromise=compromesso}: the clock works, but the café below is called Ten Past Four.
+? Come ha reagito il quartiere alla riparazione? | Si è lamentato | Ha festeggiato | Non se n'è accorto
+? Qual è stato il compromesso? | Il bar ha preso il nome dell'ora ferma | L'orologio è stato fermato di nuovo | Hanno messo un secondo orologio
